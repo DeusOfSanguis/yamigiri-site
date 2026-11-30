@@ -1,0 +1,3827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка — Культ Вечного Рая</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050c18;
+    --panel: #0a1a2a;
+    --panel2: #0c2234;
+    --panel3: #10293e;
+    --line: rgba(224,240,248, 0.14);
+    --text: #e0f0f8;
+    --muted: #8ab0c2;
+    --red: #3ab4e0;
+    --red2: #5ac8e8;
+    --gold: #d2b500;
+    --ok: #3ecf6e;
+    --err: #ff5c5c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 10% -10%, rgba(184,30,44,.12), transparent 42%), var(--bg);
+    color: var(--text);
+    font: 14.5px/1.55 Manrope, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 140px; }
+  h1 { font: 600 24px/1.2 Unbounded, Manrope, sans-serif; margin: 0 0 6px; letter-spacing: .04em; }
+  h1 .kanji { color: var(--red2); }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 0 0 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 17px; letter-spacing: .03em; }
+  .card h3 { margin: 16px 0 8px; font-size: 14.5px; color: var(--gold); }
+  label { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
+  input[type=text], input[type=password], input[type=search], textarea, select {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font: inherit;
+    font-size: 13.5px;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid rgba(227,49,63,.42); outline-offset: 1px; border-color: var(--red2); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  input[type=checkbox] { accent-color: var(--red2); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .row > div { flex: 1 1 200px; min-width: 160px; }
+  .row .narrow { flex: 0 0 auto; }
+  button, .btn {
+    background: var(--red);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font: 600 12px/1 Manrope, sans-serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  button:hover { background: var(--red2); }
+  button.ghost, .btn.ghost {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  button.ghost:hover { border-color: var(--red2); color: var(--red2); }
+  button.mini { padding: 5px 9px; font-size: 11px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .hint { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .hint a { color: var(--red2); }
+  .status { margin: 12px 0 0; font-size: 13.5px; min-height: 20px; }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--err); }
+  .status a { color: var(--red2); }
+  
+  /* Группы вкладок навигации */
+  .nav-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .nav-group { display: flex; flex-direction: column; gap: 6px; }
+  .nav-group__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .nav-group__btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-group__btns button {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    text-transform: none;
+    font-weight: 500;
+  }
+  .nav-group__btns button:hover {
+    border-color: var(--red2);
+    color: var(--text);
+  }
+  .nav-group__btns button.on {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(184, 30, 44, 0.45);
+  }
+  .nav-group__btns button i {
+    font-style: normal;
+    color: var(--gold);
+    margin-right: 4px;
+    font-weight: 700;
+  }
+  .nav-group__btns button.on i { color: #fff; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    flex-wrap: wrap;
+  }
+  .quick-tools {
+    display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 10px;
+    align-items: center; margin: 0 0 12px; padding: 10px;
+    background: linear-gradient(110deg, rgba(184,30,44,.10), rgba(19,13,16,.95) 45%);
+    border: 1px solid var(--line); border-radius: 12px;
+  }
+  .quick-search-wrap { display:flex; align-items:center; gap:8px; min-width:0; position:relative; }
+  .quick-search-wrap input { padding:9px 58px 9px 34px; }
+  .quick-search-icon { position:absolute; left:12px; color:var(--gold); font-size:20px; line-height:1; pointer-events:none; }
+  .quick-search-wrap kbd { position:absolute; right:9px; color:var(--muted); font:11px Manrope,sans-serif; border:1px solid var(--line); border-radius:4px; padding:2px 5px; }
+  .quick-hint { color:var(--muted); font-size:11px; white-space:nowrap; }
+  .quick-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
+  .quick-actions button { white-space:nowrap; }
+  .who { color: var(--muted); font-size: 13px; }
+  .who b { color: var(--text); }
+  .savebar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 90;
+    background: rgba(9, 6, 7, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding: 12px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .savebar .status { margin: 0; flex: 1 1 260px; font-size: 13px; }
+  .savebar button:disabled { filter:saturate(.35); }
+  details.block, .card, .pair { transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+  details.block:hover { border-color: rgba(227,49,63,.36); }
+  .pair:hover { border-color: rgba(210,181,0,.30); }
+  .savebar { box-shadow: 0 -12px 32px rgba(0,0,0,.24); }
+  details.block {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px 14px;
+    margin: 0 0 12px;
+    background: var(--panel2);
+  }
+  details.block > summary {
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: .03em;
+    padding: 4px 0;
+    color: var(--text);
+    list-style: none;
+  }
+  details.block > summary::before { content: "▸ "; color: var(--red2); }
+  details.block[open] > summary::before { content: "▾ "; }
+  details.block.sub-card {
+    margin: 10px 0 10px 18px;
+    border-left: 3px solid var(--red);
+    background: rgba(184, 30, 44, 0.06);
+  }
+  details.block.sub-card > summary::before { content: "▸ "; color: var(--gold); }
+  details.block.sub-card[open] > summary::before { content: "▾ "; }
+  .grp-toolbar, .item-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  .pair { border: 1px dashed var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; background: var(--panel3); }
+  .pair .item-toolbar { margin: 6px 0 0; }
+  .checkline { display: flex; gap: 8px; align-items: center; margin: 10px 0; color: var(--muted); font-size: 13px; }
+  .checkline input { width: auto; }
+  .hidden { display: none !important; }
+  
+  /* Переключатель режимов редактора страницы */
+  .mode-switch {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 16px;
+    align-items: center;
+    background: var(--panel2);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .mode-switch button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 5px 12px;
+    font-size: 11.5px;
+    border-radius: 6px;
+  }
+  .mode-switch button.on {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .html-code-area {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    min-height: 420px;
+    white-space: pre;
+    tab-size: 2;
+  }
+  .toolbar-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 6px 0 12px;
+  }
+  .toolbar-chips button {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 4px 8px;
+    font-size: 11px;
+    text-transform: none;
+    font-family: ui-monospace, monospace;
+  }
+  .toolbar-chips button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .badge-sigil {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(184, 30, 44, 0.25);
+    color: var(--red2);
+    font-weight: 700;
+    font-size: 13px;
+    margin-right: 6px;
+  }
+  .brand-line { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  .brand-line .kanji { color: var(--red2); }
+  
+  /* Встроенный предпросмотр вкладки */
+  .live-preview {
+    background: #000;
+    border: 1px solid rgba(58,180,224, 0.35);
+    border-radius: 10px;
+    padding: 24px 20px;
+    color: #ede4d6;
+    font-family: Manrope, sans-serif;
+    min-height: 280px;
+    max-height: 600px;
+    overflow-y: auto;
+  }
+  .live-preview h2, .live-preview h3, .live-preview h4 {
+    font-family: Unbounded, sans-serif;
+    color: #ede4d6;
+    margin: 18px 0 8px;
+  }
+  .live-preview p.lead { font-size: 16px; font-weight: 500; color: #ede4d6; border-left: 2px solid var(--red); padding-left: 12px; }
+  .live-preview .note {
+    background: rgba(58,180,224, 0.08);
+    border-left: 2px solid var(--red);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #d8cec0;
+  }
+  .live-preview ul, .live-preview ol { padding-left: 20px; }
+  .live-preview li { margin-bottom: 4px; }
+  .live-preview hr { border: 0; border-top: 1px solid rgba(224,240,248, 0.12); margin: 20px 0; }
+  
+  @media (max-width: 760px) {
+    .quick-tools { grid-template-columns: 1fr; }
+    .quick-actions { justify-content:flex-start; }
+    .quick-hint { display:none; }
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 20px; }
+    .row > div { flex: 1 1 100%; }
+    .nav-groups { padding: 10px; }
+  }
+
+  /* Единая визуальная система редактора */
+  :root {
+    --bg:#050c18; --panel:#0a1a2a; --panel2:#0c2234; --panel3:#10293e;
+    --line:rgba(224,240,248,.13); --text:#e0f0f8; --muted:#8ab0c2;
+    --red:#3ab4e0; --red2:#5ac8e8; --gold:#d8bc52;
+  }
+  .wrap { max-width:1180px; padding:28px 22px 150px; }
+  .card, .nav-groups, .mode-switch, details.block, .pair {
+    border:1px solid var(--line); border-radius:14px; background:var(--panel);
+    box-shadow:0 10px 34px rgba(0,0,0,.16);
+  }
+  .card { padding:22px; margin-bottom:18px; }
+  .card h2 { font:600 16px/1.35 Unbounded,Manrope,sans-serif; letter-spacing:.015em; }
+  .card h3 { font:600 13px/1.4 Unbounded,Manrope,sans-serif; }
+  .nav-groups { padding:16px; gap:15px; }
+  .nav-group { padding:0 0 12px; border-bottom:1px solid rgba(224,240,248,.07); }
+  .nav-group:last-child { padding-bottom:0; border:0; }
+  .nav-group__head { margin-bottom:3px; }
+  .nav-group__btns { gap:8px; }
+  button, .btn { min-height:36px; border-radius:9px; text-transform:none; letter-spacing:.01em; }
+  button.mini { min-height:30px; border-radius:8px; }
+  .nav-group__btns button { min-height:36px; border-radius:9px; padding:8px 13px; }
+  .nav-group__btns button.on { box-shadow:0 5px 18px rgba(184,30,44,.25); }
+  input[type=text], input[type=password], input[type=search], textarea, select {
+    border-radius:9px; padding:10px 12px; background:#100c0e; border-color:rgba(224,240,248,.15);
+  }
+  input[type=text], input[type=password], input[type=search], select { min-height:40px; }
+  textarea { min-height:94px; }
+  label { margin-top:12px; font-size:10px; letter-spacing:.09em; }
+  .pair { background:var(--panel2); padding:14px; margin:10px 0; border-style:solid; }
+  details.block { background:var(--panel2); padding:14px 16px; }
+  details.block.sub-card { background:rgba(169,29,42,.055); }
+  details.block > summary { padding:4px 0 8px; }
+  .quick-tools { border-radius:14px; padding:12px; }
+  .mode-switch { border-radius:12px; padding:8px; }
+  .mode-switch button { min-height:34px; }
+  .toolbar-chips button { border-radius:8px; }
+  .live-preview { border-radius:14px; background:linear-gradient(160deg,#130d10,#090708); }
+  .html-code-area { border-radius:12px; }
+  .savebar { padding:13px max(18px,calc((100vw - 1140px)/2)); }
+  .savebar .status { line-height:1.4; }
+  .preview-banner { display:flex; align-items:center; gap:12px; padding:13px 16px; margin:0 0 12px; border:1px solid rgba(216,188,82,.32); border-radius:14px; background:rgba(216,188,82,.07); color:var(--muted); font-size:12px; }
+  .preview-banner strong { color:var(--gold); }
+  .preview-banner__sigil { display:grid; place-items:center; width:30px; height:30px; flex:0 0 30px; border-radius:9px; background:rgba(216,188,82,.12); color:var(--gold); font-size:18px; }
+  .moon-editor__message:empty { display:none; }
+  .moon-person { display:flex; align-items:center; gap:8px; margin:7px 0; }
+  .moon-person input { flex:1; min-width:0; }
+  .moon-person button { flex:0 0 auto; }
+  .li-rich {
+    min-height:40px; width:100%; padding:9px 11px; border:1px solid var(--line);
+    border-radius:9px; background:#100c0e; color:var(--text); outline:none; line-height:1.5;
+  }
+  .li-rich:focus { border-color:var(--red2); box-shadow:0 0 0 2px rgba(227,59,73,.18); }
+  .li-rich strong, .li-rich b { color:#fff1c2; }
+  .li-rich a { color:#f08088; }
+  @media (max-width:760px) {
+    .wrap { padding:18px 14px 150px; }
+    .card { padding:16px; }
+    .savebar { padding:10px 12px; }
+  }
+
+  /* ---------- Кланы: схема с перетаскиванием ---------- */
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px; }
+  .card-head h2 { margin:0; }
+  .seg {
+    display:inline-flex; gap:3px; padding:3px;
+    border:1px solid var(--line); border-radius:10px; background:#0d090b;
+  }
+  .seg button {
+    min-height:30px; padding:5px 11px; font-size:11.5px; border-radius:7px;
+    background:transparent; border:1px solid transparent; color:var(--muted);
+  }
+  .seg button:hover { background:rgba(224,240,248,.06); color:var(--text); }
+  .seg button.on { background:var(--red); border-color:var(--red); color:#fff; }
+  .seg button.on:hover { background:var(--red2); border-color:var(--red2); }
+
+  .board__top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 10px; }
+  .board__top-title { font:600 14px/1.3 Unbounded, Manrope, sans-serif; letter-spacing:.02em; }
+  .board__top-stats { font-size:11.5px; color:var(--muted); }
+  .board__promote {
+    display:flex; align-items:center; gap:10px;
+    padding:12px 14px; margin:0 0 12px;
+    border:1px dashed rgba(216,188,82,.35); border-radius:12px;
+    color:var(--muted); font-size:12.5px; line-height:1.45;
+    transition:border-color .15s, background .15s, color .15s, border-style .15s;
+  }
+  .board__promote b { color:var(--gold); }
+  .board__promote-sigil {
+    display:grid; place-items:center; width:30px; height:30px; flex:0 0 30px;
+    border-radius:9px; background:rgba(216,188,82,.12); color:var(--gold); font-size:16px;
+  }
+  .board__promote.is-ready { border-style:solid; border-color:rgba(216,188,82,.5); }
+  .board__promote.drop-over { border-color:var(--gold); background:rgba(216,188,82,.1); color:var(--text); }
+  .board__grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
+  .board__col {
+    display:flex; flex-direction:column; min-height:110px;
+    border:1px solid var(--line); border-radius:12px; background:var(--panel2);
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .board__col.drop-target { border-color:var(--gold); box-shadow:0 0 0 2px rgba(216,188,82,.16); }
+  .board__col.drop-over { border-color:var(--gold); background:rgba(216,188,82,.04); }
+  .board__head {
+    display:flex; align-items:center; gap:8px; padding:10px 12px;
+    border-bottom:1px solid var(--line); cursor:grab; user-select:none;
+  }
+  .board__head:active { cursor:grabbing; }
+  .board__grip { color:var(--muted); font-size:13px; letter-spacing:-1px; }
+  .board__title { flex:1 1 auto; min-width:0; font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .board__count { flex:0 0 auto; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:1px 7px; }
+  .board__chips {
+    display:flex; flex-direction:column; gap:6px; flex:1 1 auto;
+    padding:10px; min-height:64px; border-radius:0 0 12px 12px; transition:background .15s;
+  }
+  .board__chips:empty::after {
+    content:"Перетащите сюда поглощённый клан";
+    display:block; padding:10px; text-align:center;
+    font-size:11.5px; color:var(--muted);
+    border:1px dashed var(--line); border-radius:9px;
+  }
+  .board__chips.drop-over { background:rgba(216,188,82,.06); }
+  .chip {
+    display:flex; align-items:center; gap:6px;
+    padding:6px 8px; border:1px solid var(--line); border-radius:9px;
+    background:var(--panel3); font-size:12.5px; cursor:grab; user-select:none;
+    transition:border-color .15s, background .15s, opacity .15s;
+  }
+  .chip:hover { border-color:rgba(227,59,73,.45); background:rgba(169,29,42,.18); }
+  .chip:active { cursor:grabbing; }
+  .chip.dragging { opacity:.38; }
+  .chip__grip { color:var(--muted); font-size:10px; }
+  .chip__name {
+    flex:1 1 auto; min-width:0; padding:2px 0; cursor:pointer;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .chip__name:hover, .chip__name:focus-visible { color:var(--gold); outline:none; }
+  .chip__btn {
+    flex:0 0 auto; width:24px; height:24px; min-height:0; padding:0;
+    display:grid; place-items:center; border-radius:6px;
+    background:transparent; border:1px solid var(--line); color:var(--muted);
+    font-size:12px; line-height:1;
+  }
+  .chip__btn:hover { border-color:var(--gold); color:var(--gold); background:transparent; }
+  .drop-marker { height:0; border-top:2px solid var(--gold); border-radius:2px; margin:1px 0; box-shadow:0 0 10px rgba(216,188,82,.55); }
+  .board__flash { margin:10px 0 0; min-height:18px; font-size:12.5px; color:var(--gold); opacity:0; transition:opacity .2s; }
+  .board__flash.on { opacity:1; }
+
+  .clan-type {
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:8px 0 10px; padding:8px 10px;
+    border:1px solid var(--line); border-radius:10px; background:rgba(224,240,248,.03);
+  }
+  .clan-type__label { font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .clan-type__hint { font-size:11.5px; color:var(--muted); }
+  .clan-owner { margin:0 0 8px; }
+  .clan-owner__field { max-width:420px; }
+  .clan-owner .hint { margin:6px 0 0; }
+  .clan-picker {
+    display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;
+    margin:0 0 12px; padding:12px;
+    border:1px solid rgba(216,188,82,.4); border-radius:12px; background:rgba(216,188,82,.06);
+  }
+  .clan-picker > div { flex:1 1 220px; min-width:170px; }
+  .clan-picker label { margin-top:0; }
+  .clan-picker > .clan-picker__actions { flex:0 0 auto; min-width:0; display:flex; gap:8px; }
+  .subs-flat__head {
+    display:flex; align-items:center; gap:8px;
+    margin:16px 0 8px; font-size:12.5px; font-weight:700; color:var(--text);
+  }
+  .subs-flat__head:first-child { margin-top:0; }
+  .subs-flat__sigil { color:var(--red2); }
+  .subs-flat__count { font-size:11px; font-weight:500; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:1px 7px; }
+  details.block.flash-card { border-color:var(--gold); box-shadow:0 0 0 2px rgba(216,188,82,.18); }
+
+  /* Полка лун: перетаскивание на клан в схеме */
+  .moonpal {
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    margin:0 0 14px; padding:10px 12px;
+    border:1px dashed rgba(216,188,82,.3); border-radius:12px;
+    background:rgba(216,188,82,.04);
+  }
+  .moonpal__cap {
+    flex:0 0 100%; margin:0 0 2px;
+    font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+  }
+  .moonpal__item {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 9px; border:1px solid var(--line); border-radius:9px;
+    background:var(--panel3); font-size:12px; cursor:grab; user-select:none;
+    transition:border-color .15s, background .15s, opacity .15s;
+  }
+  .moonpal__item:hover { border-color:rgba(227,59,73,.45); }
+  .moonpal__item.dragging { opacity:.4; }
+  .moonpal__k { color:var(--gold); font-size:11px; }
+  .moonpal__rank { color:var(--muted); font-size:11px; }
+  .moonpal__count { color:var(--gold); font-size:11px; opacity:.85; }
+  .moonpal__num { color:var(--red2); font-weight:700; }
+  .chip.drop-over, .board__col.drop-over { border-color:var(--gold); }
+  .moonpal__group { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .moonpal__group + .moonpal__group { margin-top:6px; }
+  .moonpal__group .moonpal__cap { margin:0 0 2px; }
+
+  /* Луны на карточках кланов в схеме */
+  .chip { flex-wrap:wrap; }
+  .board__moons { display:flex; flex-wrap:wrap; gap:4px; padding:8px 10px 0; }
+  .chip__moons { flex:1 0 100%; display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+  .moon-tag {
+    display:inline-flex; align-items:center; gap:4px;
+    padding:2px 6px; border:1px solid rgba(216,188,82,.35); border-radius:7px;
+    background:rgba(216,188,82,.08); font-size:11px; line-height:1.4;
+    cursor:grab; user-select:none; white-space:nowrap;
+    transition:border-color .15s, background .15s, opacity .15s;
+  }
+  .moon-tag:hover { border-color:rgba(227,59,73,.5); }
+  .moon-tag.dragging { opacity:.4; }
+  .moon-tag--upper { border-color:rgba(227,59,73,.45); background:rgba(227,59,73,.1); }
+  .moon-tag--lower { border-color:rgba(120,140,200,.4); background:rgba(120,140,200,.1); }
+  .board__special { margin-top:18px; }
+  .board__col--special { border-style:dashed; border-color:rgba(216,188,82,.28); }
+  .board__col--special .board__head { cursor:default; }
+
+  /* Перетаскивание лун мышью */
+  body.is-moon-dragging { cursor:grabbing; user-select:none; }
+  .moon-ghost {
+    position:fixed; z-index:9999; pointer-events:none;
+    padding:5px 10px; border:1px solid var(--gold); border-radius:9px;
+    background:rgba(20,12,18,.95); color:var(--text); font-size:12px;
+    box-shadow:0 8px 24px rgba(0,0,0,.45); transform:translate(0,0);
+  }
+  .moon-trash {
+    position:fixed; right:20px; bottom:20px; z-index:9998;
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; border:1px dashed rgba(255,92,92,.55); border-radius:12px;
+    background:rgba(40,10,14,.92); color:#ffb4b4; font-size:12.5px;
+    opacity:0; transform:translateY(10px); pointer-events:none;
+    transition:opacity .15s, transform .15s, border-color .15s, background .15s;
+  }
+  body.is-moon-dragging .moon-trash { opacity:1; transform:none; pointer-events:auto; }
+  .moon-trash.over { border-color:#ff6b6b; border-style:solid; background:rgba(90,16,22,.95); color:#fff; }
+  .moon-trash__k { font-size:14px; }
+
+  @media (max-width:640px) {
+    .board__grid { grid-template-columns:1fr; }
+    .seg { width:100%; }
+    .seg button { flex:1 1 auto; }
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== ВХОД ===================== -->
+  <section id="login-view">
+    <h1><span class="kanji">血</span> Админка «Пакт крови»</h1>
+    <p class="brand-line">Управление всеми вкладками и текстами сайта · вход только для админов</p>
+
+    <div class="card">
+      <h2>Вход через GitHub</h2>
+      <p class="hint">
+        Админка работает через GitHub API: изменения сохраняются прямо в репозиторий, а сайт
+        пересобирается автоматически. Право на изменения есть только у тех, у кого есть
+        <b>доступ на запись</b> к репозиторию.
+      </p>
+      <label for="token">Токен GitHub (Personal Access Token)</label>
+      <input type="password" id="token" placeholder="github_pat_... или ghp_..." autocomplete="off">
+      <label for="branch">Ветка репозитория</label>
+      <input type="text" id="branch" placeholder="main" autocomplete="off">
+      <p class="hint" style="margin:10px 0 14px">
+        Обычно <b>main</b> — в неё пишутся правки и её публикует GitHub Pages.<br>
+        Токен хранится только в вашем браузере (localStorage) и не передаётся третьим лицам.<br>
+        Как создать: <a href="https://github.com/settings/personal-access-tokens/new?name=yamigiri-admin&permissions=contents:read_write" target="_blank" rel="noopener">Fine-grained token</a> →
+        Repository access: <b>только DeusOfSanguis/yamigiri-site</b> → Permissions → Contents: <b>Read and write</b>.
+      </p>
+      <button id="login-btn">Войти</button>
+      <p class="status" id="login-status"></p>
+    </div>
+  </section>
+
+  <!-- ===================== ПРИЛОЖЕНИЕ ===================== -->
+  <section id="app-view" class="hidden">
+    <div class="topbar">
+      <h1><span class="kanji">血</span> Админка сайта</h1>
+      <div class="who">Вошли как: <b id="user-login">…</b> &nbsp;·&nbsp;
+        <button class="ghost mini" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+
+    <div id="local-preview-banner" class="preview-banner hidden" role="status">
+      <span class="preview-banner__sigil">眼</span>
+      <span><strong>Локальный предпросмотр</strong> · данные загружаются из текущей версии файлов. Запись в GitHub отключена; для проверки используйте «Скачать копию».</span>
+    </div>
+    <div class="quick-tools" aria-label="Быстрые действия">
+      <div class="quick-search-wrap">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="quick-filter" placeholder="Найти раздел…" autocomplete="off" aria-label="Фильтр разделов">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <span id="filter-count" class="quick-hint">Фильтр разделов</span>
+      <div class="quick-actions">
+        <button class="ghost mini" id="expand-all">Раскрыть всё</button>
+        <button class="ghost mini" id="collapse-all">Свернуть всё</button>
+        <button class="ghost mini hidden" id="rebuild-btn">Пересобрать сайт</button>
+        <button class="ghost mini" id="export-current">Скачать копию</button>
+      </div>
+    </div>
+
+    <!-- Навигация по всем вкладкам/разделам сайта (динамически строится из pages.json) -->
+    <div class="nav-groups" id="tabs">
+      <div class="nav-group">
+        <div class="nav-group__head">
+          <span>Списки и настройки</span>
+          <button class="ghost mini" id="open-new-tab-modal" style="padding:2px 8px;font-size:10.5px">+ Новая вкладка / страница</button>
+        </div>
+        <div class="nav-group__btns" id="nav-system-btns">
+          <button data-tab="quotes"><i>言</i> Цитаты</button>
+          <button data-tab="pages"><i>頁</i> Управление вкладками и обложками</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group__head">Свитки и разделы сайта</span>
+        <div class="nav-group__btns" id="nav-pages-btns">
+          <!-- Генерируется динамически из pages.json -->
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group__head">Служебное</span>
+        <div class="nav-group__btns">
+          <button data-tab="files"><i>📁</i> Все файлы (код)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно создания новой вкладки -->
+    <div id="new-tab-modal" class="card hidden" style="border-color:var(--red2);box-shadow:0 0 30px rgba(184,30,44,0.35);margin-bottom:20px">
+      <h2>+ Создание новой вкладки / страницы сайта</h2>
+      <p class="hint">Новая страница сразу появится в верхнем меню сайта и станет доступна для редактирования.</p>
+      <div class="row">
+        <div>
+          <label>Слаг (адрес страницы, на латинице: <code>rules</code>, <code>events</code>)</label>
+          <input type="text" id="new-slug" placeholder="events">
+        </div>
+        <div>
+          <label>Название в верхнем меню (например «Ивенты»)</label>
+          <input type="text" id="new-nav" placeholder="Ивенты">
+        </div>
+        <div style="flex:0 0 80px;min-width:70px">
+          <label>Печать</label>
+          <input type="text" id="new-sigil" placeholder="祭" value="鬼">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Заголовок страницы (title)</label>
+          <input type="text" id="new-title" placeholder="Ивенты фракции">
+        </div>
+        <div>
+          <label>Главный заголовок на обложке</label>
+          <input type="text" id="new-covertitle" placeholder="Ивенты и турниры">
+        </div>
+        <div>
+          <label>Подзаголовок на обложке</label>
+          <input type="text" id="new-uptitle" value="Пакт крови">
+        </div>
+      </div>
+      <div class="item-toolbar" style="margin-top:14px">
+        <button id="create-tab-btn">Создать страницу</button>
+        <button id="cancel-new-tab-btn" class="ghost">Отмена</button>
+      </div>
+    </div>
+
+    <!-- Контейнер динамических страниц (создаются на лету) -->
+    <div id="dynamic-tab-pages"></div>
+
+    <!-- ---------- 1. КЛАНЫ ---------- -->
+    <div class="tab-page" id="tab-squads">
+      <div class="card">
+        <h2>Схема кланов</h2>
+        <p class="hint">Колонка — основной клан, внутри — его поглощённые кланы.
+          Перетащите поглощённый клан в колонку другого основного клана, чтобы сменить владельца, или в зону «Высшие кланы», чтобы сделать его основным.
+          Внутри колонки кланы так же меняются местами перетаскиванием, а заголовок колонки меняет порядок основных кланов.
+          Клик по названию клана открывает его карточку в редакторе.</p>
+        <div class="moonpal" id="moon-palette" aria-label="Луны: перетащите луну на клан в схеме"></div>
+        <div id="squad-board" class="board"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Редактор кланов (данные <code>content/data/squads.json</code>)</h2>
+          <div class="seg" id="squad-filter" role="group" aria-label="Показать кланы">
+            <button type="button" data-filter="all" class="on">Все</button>
+            <button type="button" data-filter="main">Основные</button>
+            <button type="button" data-filter="sub">Поглощённые</button>
+            <button type="button" data-filter="special">Особые</button>
+          </div>
+        </div>
+        <p class="hint">В карточке выберите тип: «Основной», «Поглощённый» или «Особое объединение». Особые объединения находятся вне схемы кланов. Тип можно изменить обратно; описание и задачи сохраняются и при необходимости редактируются вручную. При отделении подчинение сбрасывается, а поглощённые кланы станут основными после подтверждения.</p>
+        <div id="squads-list"></div>
+        <button class="ghost" id="add-squad">+ Добавить основной клан</button>
+        <button class="ghost" id="add-special">+ Добавить особое объединение</button>
+      </div>
+    </div>
+
+    <!-- ---------- 2. РЕЙТИНГИ ---------- -->
+    <div class="tab-page hidden" id="tab-ranking">
+      <div class="card">
+        <h2>Личный рейтинг</h2>
+        <p class="hint">Данные личного рейтинга и Чемпиона VIC.</p>
+        <div class="row">
+          <div><label>Имя чемпиона VIC</label><input type="text" data-path="personal.champion.name"></div>
+          <div><label>Подпись на печати</label><input type="text" data-path="personal.champion.status" placeholder="Место свободно"></div>
+        </div>
+        <div class="checkline"><input type="checkbox" data-path="personal.champion.free" data-type="bool" id="personal-free"><span>Место чемпиона свободно</span></div>
+        <div id="personal-ranking-entries"></div>
+        <button class="ghost" data-ranking-add="personal">+ Добавить позицию</button>
+      </div>
+      <div class="card">
+        <h2>Рейтинг Кланов</h2>
+        <p class="hint">Первое место и таблица вызовов между кланами.</p>
+        <div class="row">
+          <div><label>Название сильнейшего клана</label><input type="text" data-path="clans.champion.name"></div>
+          <div><label>Подпись на печати</label><input type="text" data-path="clans.champion.status" placeholder="Первое место свободно"></div>
+        </div>
+        <div class="checkline"><input type="checkbox" data-path="clans.champion.free" data-type="bool" id="clans-free"><span>Первое место свободно</span></div>
+        <div id="clan-ranking-entries"></div>
+        <button class="ghost" data-ranking-add="clans">+ Добавить позицию</button>
+      </div>
+    </div>
+
+    <!-- ---------- 3. ЦИТАТЫ ---------- -->
+    <div class="tab-page hidden" id="tab-quotes">
+      <div class="card">
+        <h2>Бегущая строка цитат (<code>content/pages.json</code>)</h2>
+        <p class="hint">Цитаты в бегущей строке по всему сайту. Можно добавлять, убирать и менять местами.</p>
+        <div id="marquee-quotes"></div>
+        <button class="ghost" id="add-marquee">+ Добавить цитату</button>
+      </div>
+      <div class="card">
+        <h2>Цитата в подвале сайта</h2>
+        <div class="row">
+          <div><label>Текст</label><input type="text" data-path="footer.text"></div>
+          <div><label>Автор</label><input type="text" data-path="footer.author"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Цитата на странице 404</h2>
+        <div class="row">
+          <div><label>Текст</label><input type="text" data-path="not_found.text"></div>
+          <div><label>Автор</label><input type="text" data-path="not_found.author"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 4. ОБЛОЖКИ И УПРАВЛЕНИЕ ВКЛАДКАМИ ---------- -->
+    <div class="tab-page hidden" id="tab-pages">
+      <div class="card">
+        <h2>Настройки сайта (<code>content/pages.json → site</code>)</h2>
+        <div class="row">
+          <div><label>Название сайта</label><input type="text" data-path="site.name"></div>
+          <div><label>Домен</label><input type="text" data-path="site.domain"></div>
+          <div><label>Надпись логотипа</label><input type="text" data-path="site.home_label"></div>
+        </div>
+        <label>Мета-описание (SEO)</label>
+        <textarea data-path="site.description"></textarea>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0">Все вкладки сайта (порядок, обложки, меню)</h2>
+          <button class="ghost mini" id="add-tab-from-manager">+ Добавить новую вкладку</button>
+        </div>
+        <p class="hint">Здесь можно переименовывать разделы, менять порядок кнопок в меню (↑/↓), скрывать их из меню или удалять.</p>
+        <div id="pages-list"></div>
+      </div>
+    </div>
+
+    <!-- ---------- 14. ФАЙЛЫ ---------- -->
+    <div class="tab-page hidden" id="tab-files">
+      <div class="card">
+        <h2>Прямой редактор файлов (<code>content/**</code>)</h2>
+        <p class="hint">
+          Здесь можно открыть и отредактировать любой файл напрямую в исходном коде.
+        </p>
+        <label>Выберите файл</label>
+        <select id="file-select"><option value="">— выберите файл —</option></select>
+        <label>Содержимое файла</label>
+        <textarea id="file-text" style="min-height:380px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px"></textarea>
+        <div class="item-toolbar">
+          <button id="file-reload" class="ghost">Перезагрузить файл</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Фиксированная нижняя панель сохранения -->
+    <div class="savebar">
+      <button id="save-btn" disabled>Сохранить</button>
+      <button id="discard-btn" class="ghost" disabled>Отменить изменения</button>
+      <p class="status" id="save-status"></p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+/* ================== конфигурация ================== */
+const LOCAL_PREVIEW = location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname.endsWith(".e2b.app");
+// Локальный сервер serve.py умеет писать файлы на диск. Проверяем его при старте:
+// есть — сохранение идёт в файлы на ПК, нет — только чтение, как раньше.
+let LOCAL_WRITE = false;
+const LOCAL_API = "/__local";
+
+async function localFetch(what, opts) {
+  const res = await fetch(LOCAL_API + what, opts || {});
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!res.ok) {
+    const err = new Error((data && data.error) || ("Локальный сервер: HTTP " + res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+async function detectLocalServer() {
+  if (!LOCAL_PREVIEW) return false;
+  try {
+    const ping = await localFetch("/ping");
+    return !!(ping && ping.writes);
+  } catch (e) {
+    return false;
+  }
+}
+
+const CONFIG = {
+  owner: "DeusOfSanguis",
+  repo: "yamigiri-site",
+  defaultBranch: "main",
+  actionsUrl: "https://github.com/DeusOfSanguis/yamigiri-site/actions",
+  files: {
+    pages: "content/pages.json",
+    quotes: "content/pages.json",
+  },
+};
+
+const BRANCH_KEY = "bp_admin_branch";
+function getBranch() {
+  try { return localStorage.getItem(BRANCH_KEY) || CONFIG.defaultBranch; }
+  catch (e) { return CONFIG.defaultBranch; }
+}
+function setBranch(b) {
+  b = (b || "").trim() || CONFIG.defaultBranch;
+  try { localStorage.setItem(BRANCH_KEY, b); } catch (e) {}
+  return b;
+}
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+/* ================== токен ================== */
+const TOKEN_KEY = "bp_admin_token";
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+function setToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
+function clearToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+/* ================== base64 / utf-8 ================== */
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+function b64decode(b64) {
+  const bin = atob(b64.replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escapeAttr(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
+/* ================== GitHub API ================== */
+async function gh(path, opts) {
+  opts = opts || {};
+  const headers = Object.assign({
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+  }, opts.headers || {});
+  const token = getToken();
+  if (token) headers["Authorization"] = "Bearer " + token;
+  const res = await fetch("https://api.github.com" + path, { method: opts.method || "GET", headers, body: opts.body });
+  if (res.status === 401) {
+    clearToken();
+    showLogin("Сессия истекла или токен недействителен — войдите снова.");
+    throw new Error("401 unauthorized");
+  }
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!res.ok) {
+    const msg = (data && data.message) ? data.message : res.statusText;
+    const err = new Error("GitHub API " + res.status + ": " + msg);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+async function getFile(path) {
+  if (LOCAL_PREVIEW) {
+    if (LOCAL_WRITE) {
+      const data = await localFetch(`/file?path=${encodeURIComponent(path)}`);
+      return { sha: "", text: data.text };
+    }
+    const localUrl = "../" + path.split("/").map(encodeURIComponent).join("/");
+    const res = await fetch(localUrl, { cache: "no-store" });
+    if (!res.ok) {
+      const err = new Error(`Локальный файл ${path}: HTTP ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    return { sha: "", text: await res.text() };
+  }
+  const data = await gh(`/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${encodeURIComponent(state.branch || getBranch())}`);
+  return { sha: data.sha, text: data.content ? b64decode(data.content) : "" };
+}
+
+async function getFileOrDefault(path, defaultText) {
+  try {
+    return await getFile(path);
+  } catch (e) {
+    if (e.status === 404) {
+      noteMissing(path);
+      return { sha: "", text: defaultText };
+    }
+    throw e;
+  }
+}
+
+function noteMissing(path) {
+  if (state.missingNoted[path]) return;
+  state.missingNoted[path] = true;
+  const s = $("#save-status");
+  s.className = "status";
+  s.style.color = "#e8b34b";
+  s.textContent = LOCAL_PREVIEW
+    ? "Файла " + path + " нет на диске — он будет создан при первом сохранении."
+    : "Файла " + path + " нет на ветке «" + (state.branch || getBranch()) +
+      "» — он будет создан при первом сохранении.";
+}
+
+async function saveFile(path, text, message, sha) {
+  if (LOCAL_PREVIEW) {
+    if (!LOCAL_WRITE) {
+      throw new Error("Локальный сервер не умеет писать файлы. Запустите сайт через preview.cmd (serve.py) — тогда админка сможет сохранять правки на диск.");
+    }
+    const res = await localFetch(`/file?path=${encodeURIComponent(path)}&build=1`, {
+      method: "PUT",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: text,
+    });
+    if (res && res.build && res.build.ok === false) {
+      const tail = String(res.build.output || "").trim().split("\n").slice(-4).join(" ");
+      const err = new Error("Файл сохранён, но сборка упала: " + tail);
+      err.savedLocally = true;
+      throw err;
+    }
+    return { content: { sha: "" }, local: true, build: (res && res.build) || null };
+  }
+  const body = {
+    message: message,
+    content: b64encode(text),
+    branch: state.branch || getBranch(),
+  };
+  if (sha) body.sha = sha;
+  return await gh(`/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+/* ================== состояние ================== */
+const state = {
+  user: null,
+  branch: "",
+  tab: "pages",
+  models: {},
+  raw: {},
+  shas: {},
+  pageModes: {}, // 'blocks' | 'code' | 'preview'
+  dirty: false,
+  dirtyFiles: new Set(),
+  filePath: null,
+  fileSha: "",
+  fileDirty: false,
+  missingNoted: {},
+  squadUI: { filter: "all" }, // фильтр карточек кланов: all | main | sub
+  moonQuery: "", // поиск по вкладке «Луны»
+};
+
+function markDirty(key) {
+  state.dirty = true;
+  if (key) state.dirtyFiles.add(key);
+  const save = $("#save-btn");
+  const discard = $("#discard-btn");
+  if (save) save.disabled = LOCAL_PREVIEW && !LOCAL_WRITE;
+  if (discard) discard.disabled = false;
+  const names = [...state.dirtyFiles].join(", ");
+  $("#save-status").className = "status";
+  $("#save-status").textContent = LOCAL_PREVIEW && !LOCAL_WRITE
+    ? `Предпросмотр · локальные изменения${names ? ` · ${names}` : ""} · запись выключена, скачайте копию`
+    : `Есть несохранённые изменения${names ? ` · ${names}` : ""}`;
+}
+
+
+function exportCurrentDraft() {
+  let content, extension = "json", filename = state.tab || "draft";
+  if (state.tab === "files") {
+    if (!state.filePath) { alert("Сначала выберите файл во вкладке «Все файлы». "); return; }
+    content = $("#file-text").value;
+    filename = state.filePath.replace(/[^a-zA-Z0-9._-]+/g, "-");
+    extension = filename.split(".").pop() || "txt";
+    filename = filename.replace(/\.[^.]+$/, "");
+  } else if (state.models[state.tab] && typeof state.models[state.tab].html === "string") {
+    content = state.models[state.tab].html;
+    extension = "html";
+  } else {
+    const model = currentModel();
+    if (!model) { alert("Данные ещё не загружены."); return; }
+    content = JSON.stringify(model, null, 2) + "\n";
+    extension = "json";
+  }
+  const blob = new Blob([content], { type: extension === "json" ? "application/json;charset=utf-8" : "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${filename}-draft.${extension}`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function applyNavFilter() {
+  const q = ($("#quick-filter").value || "").trim().toLocaleLowerCase("ru");
+  let visible = 0;
+  $$("#tabs .nav-group").forEach(group => {
+    const buttons = $$(".nav-group__btns button[data-tab]", group);
+    buttons.forEach(btn => {
+      const match = !q || btn.textContent.toLocaleLowerCase("ru").includes(q) || btn.dataset.tab.toLocaleLowerCase("ru").includes(q);
+      btn.hidden = !match;
+      if (match) visible++;
+    });
+    const list = group.querySelector(".nav-group__btns");
+    if (list) list.hidden = buttons.length > 0 && !buttons.some(btn => !btn.hidden);
+  });
+  $("#filter-count").textContent = q ? `Найдено разделов: ${visible}` : "Фильтр разделов";
+}
+
+function discardCurrentDraft() {
+  const tab = state.tab;
+  if (tab === "files") {
+    state.fileDirty = false;
+    if (state.filePath) { $("#file-select").value = state.filePath; $("#file-select").dispatchEvent(new Event("change")); }
+  } else if (tab === "squads" && state.raw.squads) {
+    state.models.squads = JSON.parse(state.raw.squads); renderSquads();
+  } else if (tab === "ranking" && state.raw.ranking) {
+    state.models.ranking = JSON.parse(state.raw.ranking); renderRanking();
+  } else if (tab === "quotes" && state.raw.pages) {
+    state.models._pages = JSON.parse(state.raw.pages); state.models.quotes = state.models._pages.quotes; renderQuotes();
+  } else if (tab === "pages" && state.raw.pages) {
+    state.models._pages = JSON.parse(state.raw.pages); renderPagesList(); renderNavPageButtons();
+  } else if (state.raw[tab] !== undefined) {
+    state.models[tab] = { html: state.raw[tab] }; renderPageEditor(tab);
+  }
+  state.dirty = false; state.dirtyFiles.clear();
+  $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
+  $("#save-status").className = "status"; $("#save-status").textContent = "Черновик отменён.";
+}
+
+function getPath(obj, path) {
+  return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+}
+function setPath(obj, path, value) {
+  const keys = path.split(".");
+  let o = obj;
+  for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+  o[keys[keys.length - 1]] = value;
+}
+
+/* ================== экраны ================== */
+function showLogin(msg) {
+  $("#app-view").classList.add("hidden");
+  $("#login-view").classList.remove("hidden");
+  if (msg) {
+    const s = $("#login-status");
+    s.className = "status err";
+    s.textContent = msg;
+  }
+}
+function showApp() {
+  $("#login-view").classList.add("hidden");
+  $("#app-view").classList.remove("hidden");
+  $("#user-login").textContent = state.user ? (state.user.name || state.user.login) + " (" + state.user.login + ")" : "…";
+}
+
+/* ================== инициализация ================== */
+async function boot() {
+  const urlBranch = new URLSearchParams(location.search).get("branch");
+  if (urlBranch) setBranch(urlBranch);
+  state.branch = getBranch();
+  const bi = $("#branch");
+  if (bi) bi.value = state.branch;
+  if (LOCAL_PREVIEW) {
+    LOCAL_WRITE = await detectLocalServer();
+    state.user = LOCAL_WRITE
+      ? { login: "локальный режим", name: "Файлы на ПК" }
+      : { login: "локальный предпросмотр", name: "Предпросмотр" };
+    await enterApp();
+    return;
+  }
+  const token = getToken();
+  if (!token) { showLogin(); return; }
+  try {
+    state.user = await gh("/user");
+    await enterApp();
+  } catch (e) {
+    showLogin("Не удалось войти: " + e.message);
+  }
+}
+
+async function enterApp() {
+  showApp();
+  renderLocalBanner();
+  await ensurePagesJson();
+  renderNavPageButtons();
+  await loadTab(state.tab || "squads");
+}
+
+function renderLocalBanner() {
+  const banner = $("#local-preview-banner");
+  if (banner) banner.classList.toggle("hidden", !LOCAL_PREVIEW);
+  const rebuild = $("#rebuild-btn");
+  if (rebuild) rebuild.classList.toggle("hidden", !(LOCAL_PREVIEW && LOCAL_WRITE));
+  if (!LOCAL_PREVIEW || !banner) return;
+  banner.innerHTML = LOCAL_WRITE
+    ? '<span class="preview-banner__sigil">墨</span><span><strong>Локальный режим</strong> · «Сохранить» пишет правки прямо в файлы на этом компьютере и пересобирает сайт. В GitHub ничего не уходит, yamigiri.yamigiri.bloodpact.su не меняется.</span>'
+    : '<span class="preview-banner__sigil">眼</span><span><strong>Локальный предпросмотр</strong> · данные читаются из файлов на ПК, но запись выключена. Запустите сайт через <b>preview.cmd</b> (он поднимает <code>serve.py</code>) — тогда админка сможет сохранять.</span>';
+}
+
+function renderNavPageButtons() {
+  const pData = state.models._pages;
+  const container = $("#nav-pages-btns");
+  if (!container || !pData || !pData.pages) return;
+  container.innerHTML = "";
+  pData.pages.forEach(p => {
+    const isIndex = p.slug === "index";
+    const label = p.nav || (isIndex ? "Главная" : p.slug);
+    const sigil = p.sigil || (isIndex ? "血" : "鬼");
+    const btn = document.createElement("button");
+    btn.dataset.tab = "page-" + p.slug;
+    btn.className = (state.tab === "page-" + p.slug) ? "on" : "";
+    btn.innerHTML = `<i>${escapeHtml(sigil)}</i> ${escapeHtml(label)}`;
+    container.appendChild(btn);
+  });
+}
+
+$("#login-btn").addEventListener("click", async () => {
+  const token = $("#token").value.trim();
+  if (!token) {
+    const s = $("#login-status");
+    s.className = "status err";
+    s.textContent = "Вставьте токен GitHub.";
+    return;
+  }
+  setToken(token);
+  state.branch = setBranch($("#branch").value);
+  const btn = $("#login-btn");
+  btn.disabled = true;
+  try {
+    state.user = await gh("/user");
+    $("#login-status").textContent = "";
+    await enterApp();
+  } catch (e) {
+    clearToken();
+    const s = $("#login-status");
+    s.className = "status err";
+    s.textContent = "Не удалось войти: " + e.message + ". Проверьте, что токен действителен и имеет доступ к репозиторию.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#quick-filter").addEventListener("input", applyNavFilter);
+$("#expand-all").addEventListener("click", () => $$(".tab-page:not(.hidden) details.block").forEach(d => d.open = true));
+$("#collapse-all").addEventListener("click", () => $$(".tab-page:not(.hidden) details.block").forEach(d => d.open = false));
+$("#export-current").addEventListener("click", exportCurrentDraft);
+$("#rebuild-btn").addEventListener("click", async () => {
+  const btn = $("#rebuild-btn");
+  const s = $("#save-status");
+  btn.disabled = true;
+  s.style.color = "";
+  s.className = "status";
+  s.textContent = "Пересборка…";
+  try {
+    const r = await localFetch("/build", { method: "POST" });
+    if (r && r.ok) {
+      s.className = "status ok";
+      s.textContent = "Сайт пересобран локально. Обновите вкладку с сайтом (F5).";
+    } else {
+      s.className = "status err";
+      s.textContent = "Сборка упала: " + String((r && r.output) || "").trim().split("\n").slice(-4).join(" ");
+    }
+  } catch (e) {
+    s.className = "status err";
+    s.textContent = "Ошибка пересборки: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+window.addEventListener("beforeunload", (e) => {
+  if (!state.dirty) return;
+  e.preventDefault(); e.returnValue = "";
+});
+document.addEventListener("keydown", (e) => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); if (!$("#save-btn").disabled) $("#save-btn").click(); }
+  else if (mod && e.key.toLowerCase() === "k") { e.preventDefault(); $("#quick-filter").focus(); $("#quick-filter").select(); }
+  else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); $("#quick-filter").focus(); }
+  else if (e.key === "Escape" && document.activeElement === $("#quick-filter")) { $("#quick-filter").value = ""; applyNavFilter(); $("#quick-filter").blur(); }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.matches("textarea:not(.html-code-area)")) { e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 520) + "px"; }
+});
+
+$("#logout-btn").addEventListener("click", () => {
+  clearToken();
+  state.user = null;
+  location.reload();
+});
+
+/* ================== переключение вкладок ================== */
+$("#tabs").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-tab]");
+  if (!btn) return;
+  if (state.dirty && !confirm("Есть несохранённые изменения. Отменить их и перейти?")) return;
+  if (state.dirty) discardCurrentDraft();
+  state.tab = btn.dataset.tab;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b === btn));
+  $$(".tab-page").forEach(p => p.classList.add("hidden"));
+  
+  ensureDynamicPageContainer(state.tab);
+  const targetPage = $("#tab-" + state.tab);
+  if (targetPage) targetPage.classList.remove("hidden");
+  $("#save-status").textContent = "";
+  await loadTab(state.tab);
+});
+
+/* ================== 1.1 ЛУНЫ И ИХ КЛАНЫ (динамический список) ================== */
+// Собирается из тех же данных, что и «Кланы»: любое изменение в карточке клана
+// сразу перерисовывает список, отдельного сохранения не требуется.
+const MOON_ORDINALS = {
+  первая: 1, первой: 1, вторая: 2, второй: 2, третья: 3, третьей: 3,
+  четвертая: 4, четвёртая: 4, четвертой: 4, четвёртой: 4,
+  пятая: 5, пятой: 5, шестая: 6, шестой: 6,
+};
+const MOON_ORD_WORDS = ["", "Первая", "Вторая", "Третья", "Четвёртая", "Пятая", "Шестая"];
+
+function moonRank(text) {
+  const t = String(text || "").toLocaleLowerCase("ru");
+  const kind = /высш/.test(t) ? "upper" : /низш/.test(t) ? "lower" : "";
+  let num = 0;
+  const digits = t.match(/\d+/);
+  if (digits) num = parseInt(digits[0], 10);
+  if (!num) {
+    for (const word in MOON_ORDINALS) {
+      if (t.includes(word)) { num = MOON_ORDINALS[word]; break; }
+    }
+  }
+  if (!(num >= 1 && num <= 12)) num = 0;
+  return { kind, num };
+}
+
+function moonLabel(kind, num) {
+  const ord = num ? (MOON_ORD_WORDS[num] || `${num}-я`) : "";
+  const side = kind === "upper" ? "высшая луна" : kind === "lower" ? "низшая луна" : "";
+  if (!side) return ord ? `${ord} луна` : "";
+  const txt = ord ? `${ord} ${side}` : side;
+  return txt.charAt(0).toLocaleUpperCase("ru") + txt.slice(1);
+}
+
+function parseMoonPerson(person, role) {
+  const raw = String(person || "").trim();
+  if (!raw) return null;
+  let name = raw;
+  let tail = "";
+  const dash = raw.search(/[–—-]/);
+  if (dash > -1) {
+    name = raw.slice(0, dash).trim();
+    tail = raw.slice(dash + 1).trim();
+  }
+  if (!name) return null;
+  const fromTail = moonRank(tail);
+  const fromRole = moonRank(role);
+  const kind = fromTail.kind || fromRole.kind;
+  const num = fromTail.num || fromRole.num;
+  return { name, kind, num, label: moonLabel(kind, num) || tail };
+}
+
+function collectMoons() {
+  const m = state.models.squads || { squads: [], special: [] };
+  const moons = new Map();
+
+  const addPerson = (person, role, clan, place) => {
+    const parsed = parseMoonPerson(person, role);
+    if (!parsed) return;
+    const { name, kind, num, label } = parsed;
+    const key = name.toLocaleLowerCase("ru");
+    let rec = moons.get(key);
+    if (!rec) {
+      rec = { name, kind: "", num: 0, label: "", places: [] };
+      moons.set(key, rec);
+    }
+    if (kind && (!rec.kind || (!rec.num && num))) {
+      rec.kind = kind;
+      rec.num = num;
+      rec.label = moonLabel(kind, num);
+    }
+    if (!rec.label && label) rec.label = label;
+    rec.places.push({ clan, role: role || "смотрящая", place });
+  };
+
+  const walk = (sq, parentName, special) => {
+    (sq.overseers || []).forEach(ov => {
+      (ov.people || []).forEach(person => addPerson(person, ov.role || "", clanName(sq), { parentName, special }));
+    });
+    (sq.subs || []).forEach(sub => walk(sub, clanName(sq), false));
+  };
+  (m.squads || []).forEach(sq => walk(sq, "", false));
+  (m.special || []).forEach(sq => walk(sq, "", true));
+
+  const weight = rec => (rec.kind === "upper" ? 0 : rec.kind === "lower" ? 100 : 200) + (rec.num || 99);
+  return [...moons.values()].sort((a, b) => weight(a) - weight(b) || a.name.localeCompare(b.name, "ru"));
+}
+
+function renderMoons() {
+  const root = $("#moons-list");
+  if (!root) return;
+  const query = (state.moonQuery || "").trim().toLocaleLowerCase("ru");
+  const all = collectMoons();
+  const list = query
+    ? all.filter(rec => rec.name.toLocaleLowerCase("ru").includes(query) ||
+        (rec.label || "").toLocaleLowerCase("ru").includes(query) ||
+        rec.places.some(p => String(p.clan).toLocaleLowerCase("ru").includes(query)))
+    : all;
+
+  root.innerHTML = "";
+
+  const head = document.createElement("p");
+  head.className = "hint";
+  const placesCount = all.reduce((n, rec) => n + rec.places.length, 0);
+  head.textContent = all.length
+    ? `Лун в списке: ${all.length} · назначений: ${placesCount}${query ? ` · показано: ${list.length}` : ""}`
+    : "Луны пока ни за кем не закреплены — назначьте их в карточках кланов.";
+  root.appendChild(head);
+
+  if (!list.length) {
+    if (query) {
+      const empty = document.createElement("p");
+      empty.className = "hint";
+      empty.textContent = "По запросу ничего не найдено.";
+      root.appendChild(empty);
+    }
+    return;
+  }
+
+  const groups = [
+    ["Высшие луны", list.filter(r => r.kind === "upper")],
+    ["Низшие луны", list.filter(r => r.kind === "lower")],
+    ["Без ранга", list.filter(r => r.kind !== "upper" && r.kind !== "lower")],
+  ].filter(([, items]) => items.length);
+
+  groups.forEach(([title, items]) => {
+    const groupHead = document.createElement("div");
+    groupHead.className = "subs-flat__head";
+    groupHead.innerHTML = `<span class="subs-flat__sigil" aria-hidden="true">月</span><span>${escapeHtml(title)}</span>` +
+      `<span class="subs-flat__count">${items.length}</span>`;
+    root.appendChild(groupHead);
+
+    items.forEach(rec => {
+      const det = document.createElement("details");
+      det.className = "block";
+      det.open = Boolean(query);
+      const title = rec.label ? `${rec.name} — ${rec.label}` : rec.name;
+      const rows = rec.places.map(p => {
+        const where = p.place.special
+          ? `${p.clan} · особое объединение`
+          : p.place.parentName
+            ? `${p.clan} · поглощённый клан «${p.place.parentName}»`
+            : `${p.clan} · высший клан`;
+        return `<li><b>${escapeHtml(where)}</b><span class="hint" style="display:block">${escapeHtml(p.role)}</span></li>`;
+      }).join("");
+      det.innerHTML = `<summary>月 ${escapeHtml(title)} — кланов: ${rec.places.length}</summary><ul>${rows}</ul>`;
+      root.appendChild(det);
+    });
+  });
+}
+
+async function loadMoons() {
+  await loadSquads();
+  renderMoons();
+}
+
+/* ---------- полка лун в схеме кланов + перетаскивание на клан ---------- */
+const moonDrag = { payload: null };
+
+function renderMoonPalette() {
+  const root = $("#moon-palette");
+  if (!root) return;
+  const list = collectMoons();
+  root.innerHTML = "";
+
+  const makeChip = rec => {
+    const chip = document.createElement("span");
+    chip.className = "moonpal__item";
+    chip.draggable = true;
+    chip.dataset.moonKey = rec.name.toLocaleLowerCase("ru");
+    chip.title = "Перетащите на клан в схеме";
+    chip.innerHTML = `<span class="moonpal__k">月</span>${escapeHtml(rec.name)}` +
+      (rec.label ? `<span class="moonpal__rank">${escapeHtml(rec.label)}</span>` : "") +
+      `<span class="moonpal__count" title="Кланов, где следит: ${rec.places.length}">| <b class="moonpal__num">${rec.places.length}</b> |</span>`;
+    return chip;
+  };
+
+  if (!list.length) {
+    const cap = document.createElement("p");
+    cap.className = "moonpal__cap";
+    cap.textContent = "Луны · пока ни за кем не закреплены";
+    root.appendChild(cap);
+    return;
+  }
+
+  const groups = [
+    { title: "Высшие луны", items: list.filter(r => r.kind === "upper") },
+    { title: "Низшие луны", items: list.filter(r => r.kind === "lower") },
+    { title: "Без ранга", items: list.filter(r => r.kind !== "upper" && r.kind !== "lower") },
+  ].filter(g => g.items.length);
+
+  groups.forEach(group => {
+    const wrap = document.createElement("div");
+    wrap.className = "moonpal__group";
+    const cap = document.createElement("p");
+    cap.className = "moonpal__cap";
+    cap.textContent = `${group.title} · перетащите на клан, чтобы назначить смотрящей`;
+    wrap.appendChild(cap);
+    group.items.forEach(rec => wrap.appendChild(makeChip(rec)));
+    root.appendChild(wrap);
+  });
+}
+
+function moonToSquad(squad, moon) {
+  if (!squad || !moon) return { ok: false };
+  const name = String(moon.name || "").trim();
+  if (!name) return { ok: false };
+  if (!Array.isArray(squad.overseers)) squad.overseers = [];
+  const role = moon.kind === "upper"
+    ? "Смотрящая высшая луна"
+    : moon.kind === "lower" ? "Смотрящая низшая луна" : "Смотрящая луна";
+  const person = moon.label ? `${name} - ${moon.label}` : name;
+  let group = squad.overseers.find(o => (o.role || "").trim().toLocaleLowerCase("ru") === role.toLocaleLowerCase("ru"));
+  if (!group) {
+    group = { role, people: [] };
+    squad.overseers.push(group);
+  }
+  if (!Array.isArray(group.people)) group.people = [];
+  if (group.people.some(p => String(p).trim().toLocaleLowerCase("ru") === person.toLocaleLowerCase("ru"))) {
+    return { ok: false, duplicate: true, person };
+  }
+  group.people.push(person);
+  const order = { "смотрящая высшая луна": 0, "смотрящая низшая луна": 1 };
+  squad.overseers.sort((a, b) =>
+    (order[(a.role || "").trim().toLocaleLowerCase("ru")] ?? 2) - (order[(b.role || "").trim().toLocaleLowerCase("ru")] ?? 2));
+  return { ok: true, person };
+}
+
+function removeMoonFromSquad(squad, moonName) {
+  const key = String(moonName || "").trim().toLocaleLowerCase("ru");
+  if (!squad || !key || !Array.isArray(squad.overseers)) return false;
+  let removed = false;
+  squad.overseers.forEach(ov => {
+    if (!Array.isArray(ov.people)) return;
+    const before = ov.people.length;
+    ov.people = ov.people.filter(p => {
+      const parsed = parseMoonPerson(p, ov.role);
+      return !(parsed && parsed.name.toLocaleLowerCase("ru") === key);
+    });
+    if (ov.people.length !== before) removed = true;
+  });
+  squad.overseers = squad.overseers.filter(ov => (ov.people || []).length);
+  return removed;
+}
+
+// Луны прямо на карточке клана в схеме: их можно перетащить в другой клан.
+function moonTagsHtml(squad, g, s, special) {
+  const tags = [];
+  const isSpecial = special !== undefined && special !== null;
+  (squad.overseers || []).forEach(ov => {
+    (ov.people || []).forEach(person => {
+      const parsed = parseMoonPerson(person, ov.role);
+      if (!parsed) return;
+      const cls = parsed.kind === "upper" ? " moon-tag--upper" : parsed.kind === "lower" ? " moon-tag--lower" : "";
+      const key = `data-drag-moon="1" data-moon-key="${escapeAttr(parsed.name.toLocaleLowerCase("ru"))}"`;
+      const attrs = isSpecial
+        ? `${key} data-special="${special}"`
+        : `${key} data-g="${g}"` + (s === null || s === undefined ? "" : ` data-s="${s}"`);
+      tags.push(`<span class="moon-tag${cls}" draggable="true" ${attrs} title="Перетащите на другой клан, чтобы перевести">月 ${escapeHtml(parsed.name)}</span>`);
+    });
+  });
+  return tags.join("");
+}
+
+$("#moon-search")?.addEventListener("input", (e) => {
+  state.moonQuery = e.target.value;
+  renderMoons();
+});
+
+function ensureDynamicPageContainer(slug) {
+  if (!slug.startsWith("page-")) return;
+  const pageSlug = slug.slice(5);
+  let p = $("#tab-" + slug);
+  if (!p) {
+    const root = $("#dynamic-tab-pages");
+    p = document.createElement("div");
+    p.className = "tab-page hidden";
+    p.id = "tab-" + slug;
+    p.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0">Раздел «${escapeHtml(pageSlug)}» (<code>content/${escapeHtml(pageSlug)}.html</code>)</h2>
+          <button class="ghost mini" data-act="del-page" data-slug="${escapeAttr(pageSlug)}" style="color:var(--err);border-color:rgba(255,92,92,0.4)">✕ Удалить страницу</button>
+        </div>
+        <div id="page-editor-${slug}"></div>
+      </div>
+    `;
+    root.appendChild(p);
+  }
+}
+
+async function loadTab(tab) {
+  try {
+    if (tab === "squads") await loadSquads();
+    else if (tab === "ranking") await loadRanking();
+    else if (tab === "quotes") await loadQuotes();
+    else if (tab === "pages") await loadPages();
+    else if (tab === "files") await loadFiles();
+    else await loadHtmlPage(tab);
+  } catch (e) {
+    const s = $("#save-status");
+    s.className = "status err";
+    s.textContent = "Ошибка загрузки: " + e.message;
+  }
+}
+
+/* ================== 1. КЛАНЫ ================== */
+async function loadSquads() {
+  if (!state.models.squads) {
+    const f = await getFileOrDefault(
+      CONFIG.files.squads,
+      JSON.stringify({ squads: [] }, null, 2) + "\n"
+    );
+    state.shas.squads = f.sha;
+    state.raw.squads = f.text;
+    state.models.squads = JSON.parse(f.text) || {};
+    const m = state.models.squads;
+    if (!Array.isArray(m.squads)) m.squads = [];
+    if (!Array.isArray(m.special)) m.special = [];
+    const migrateOwner = sq => {
+      if (!Array.isArray(sq.subs)) sq.subs = [];
+      if (sq.owner_name === undefined) sq.owner_name = sq.owner || "";
+      if (sq.owner_rank === undefined) sq.owner_rank = "";
+      delete sq.owner;
+      sq.subs.forEach(migrateOwner);
+    };
+    m.squads.forEach(migrateOwner);
+    m.special.forEach(migrateOwner);
+  }
+  if (!state.squadUI) state.squadUI = { filter: "all" };
+  renderSquadFilter();
+  renderSquads();
+}
+
+function emptySquad(name) {
+  return {
+    name: name || "Новый клан", parent_label: "", parent: "", owner_rank: "", owner_name: "",
+    overseers: [], description: "", tasks_label: "Задачи клана:", tasks: [],
+    note_label: "", note_text: "", subs: [],
+  };
+}
+
+/* ---------- данные кланов: основные кланы и их поглощённые кланы ---------- */
+function mainSquads() {
+  const m = state.models.squads;
+  if (!m) return [];
+  if (!Array.isArray(m.squads)) m.squads = [];
+  return m.squads;
+}
+
+function clanSubs(sq) {
+  if (!sq) return [];
+  if (!Array.isArray(sq.subs)) sq.subs = [];
+  return sq.subs;
+}
+
+function clanName(sq) {
+  return (sq && sq.name) ? sq.name : "Без названия";
+}
+
+/* ---------- операции, общие для схемы и редактора ---------- */
+// Поглощённый клан → основной (встаёт сразу после бывшего владельца).
+function promoteSubToMain(g, s) {
+  const mains = mainSquads();
+  const owner = mains[g];
+  const subs = clanSubs(owner);
+  const sub = subs[s];
+  if (!sub) return null;
+  subs.splice(s, 1);
+  sub.parent = "";
+  sub.parent_label = "";
+  clanSubs(sub);
+  mains.splice(Math.min(g + 1, mains.length), 0, sub);
+  return sub;
+}
+
+// Перемещение поглощённого клана в другой основной (index = позиция внутри владельца).
+function moveSubToMain(g, s, targetG, index) {
+  const mains = mainSquads();
+  const owner = mains[g];
+  const dest = mains[targetG];
+  if (!owner || !dest) return false;
+  const subs = clanSubs(owner);
+  const sub = subs[s];
+  if (!sub) return false;
+  subs.splice(s, 1);
+  const destSubs = clanSubs(dest);
+  const idx = Math.max(0, Math.min(typeof index === "number" ? index : destSubs.length, destSubs.length));
+  destSubs.splice(idx, 0, sub);
+  return true;
+}
+
+// Основной клан → поглощённый. Его собственные поглощённые кланы становятся основными.
+function demoteMainToSub(g, targetG, index) {
+  const mains = mainSquads();
+  const src = mains[g];
+  const dest = mains[targetG];
+  if (!src || !dest || src === dest) return { ok: false, orphans: 0 };
+  const orphans = clanSubs(src).splice(0);
+  orphans.forEach(sq => { sq.parent = ""; sq.parent_label = ""; clanSubs(sq); });
+  mains.splice(g, 1);
+  if (orphans.length) mains.splice(g, 0, ...orphans);
+  const destSubs = clanSubs(dest);
+  const idx = Math.max(0, Math.min(typeof index === "number" ? index : destSubs.length, destSubs.length));
+  destSubs.splice(idx, 0, src);
+  return { ok: true, orphans: orphans.length };
+}
+
+/* ---------- схема кланов (перетаскивание) ---------- */
+function renderSquadBoard() {
+  const root = $("#squad-board");
+  const m = state.models.squads;
+  if (!root || !m) return;
+  const mains = mainSquads();
+  const totalSubs = mains.reduce((n, sq) => n + clanSubs(sq).length, 0);
+  root.innerHTML = `
+    <div class="board__top">
+      <div class="board__top-title">Основные и поглощённые кланы</div>
+      <div class="board__top-stats">${mains.length} основных · ${totalSubs} поглощённых</div>
+    </div>
+    <div class="board__promote" data-drop="promote" title="Перетащите сюда поглощённый клан">
+      <span class="board__promote-sigil" aria-hidden="true">昇</span>
+      <span><b>Высшие кланы.</b> Перетащите сюда поглощённый клан, чтобы сделать его самостоятельным основным кланом.</span>
+    </div>
+    <div class="board__grid">
+      ${mains.length
+        ? mains.map((sq, gi) => boardColumnHtml(sq, gi)).join("")
+        : '<p class="hint">Кланов пока нет — добавьте первый в редакторе ниже.</p>'}
+    </div>
+    ${(m.special || []).length ? `
+    <div class="board__special">
+      <div class="board__top"><div class="board__top-title">Особые объединения</div><div class="board__top-stats">${m.special.length}</div></div>
+      <div class="board__grid">
+        ${m.special.map((sq, i) => boardSpecialCardHtml(sq, i)).join("")}
+      </div>
+    </div>` : ""}
+    <p class="board__flash" id="squad-board-flash" role="status" aria-live="polite"></p>`;
+}
+
+function boardSpecialCardHtml(sq, i) {
+  return `
+    <section class="board__col board__col--special" data-special="${i}">
+      <header class="board__head" title="Особое объединение вне схемы кланов">
+        <span class="board__grip" aria-hidden="true">異</span>
+        <span class="board__title">${escapeHtml(clanName(sq))}</span>
+      </header>
+      <div class="board__moons">${moonTagsHtml(sq, null, null, i)}</div>
+    </section>`;
+}
+
+function boardColumnHtml(sq, gi) {
+  const subs = clanSubs(sq);
+  return `
+    <section class="board__col" data-main="${gi}">
+      <header class="board__head" draggable="true" data-drag="main" data-g="${gi}" title="Перетащите, чтобы изменить порядок основных кланов">
+        <span class="board__grip" aria-hidden="true">⋮⋮</span>
+        <span class="board__title">${escapeHtml(clanName(sq))}</span>
+        <span class="board__count" title="Поглощённых кланов: ${subs.length}">${subs.length}</span>
+      </header>
+      <div class="board__moons">${moonTagsHtml(sq, gi, null)}</div>
+      <div class="board__chips" data-main="${gi}" data-drop="clan" aria-label="Поглощённые кланы клана ${escapeAttr(clanName(sq))}">${subs.length ? "\n" + subs.map((sub, si) => boardChipHtml(sub, gi, si)).join("\n") + "\n      " : ""}</div>
+    </section>`;
+}
+
+function boardChipHtml(sub, gi, si) {
+  return `
+    <div class="chip" draggable="true" data-drag="sub" data-g="${gi}" data-s="${si}">
+      <span class="chip__grip" aria-hidden="true">⠿</span>
+      <span class="chip__name" role="button" tabindex="0" data-open-clan data-g="${gi}" data-s="${si}" title="Открыть клан в редакторе">${escapeHtml(clanName(sub))}</span>
+      <button type="button" class="chip__btn" data-act="clan-make-main" data-g="${gi}" data-s="${si}" title="Вынести в основные кланы" aria-label="Вынести «${escapeAttr(clanName(sub))}» в основные кланы">↑</button>
+      <span class="chip__moons">${moonTagsHtml(sub, gi, si)}</span>
+    </div>`;
+}
+
+function flashBoard(message) {
+  const el = $("#squad-board-flash");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("on");
+  clearTimeout(flashBoard._t);
+  flashBoard._t = setTimeout(() => el.classList.remove("on"), 2800);
+}
+
+/* ---------- тип клана: переключатель в карточке ---------- */
+function clanTypeSwitchHtml(g, s) {
+  const isSub = s !== null && s !== undefined;
+  const attrs = `data-g="${g}"${isSub ? ` data-s="${s}"` : ""}`;
+  return `
+    <div class="clan-type">
+      <span class="clan-type__label">Тип клана</span>
+      <div class="seg" role="group" aria-label="Тип клана">
+        <button type="button" class="${isSub ? "" : "on"}" data-act="clan-make-main" ${attrs} aria-pressed="${!isSub}">Основной</button>
+        <button type="button" class="${isSub ? "on" : ""}" data-act="clan-make-sub" ${attrs} aria-pressed="${isSub}">Поглощённый</button>
+        <button type="button" data-act="clan-make-special" ${attrs} aria-pressed="false">Особое объединение</button>
+      </div>
+      <span class="clan-type__hint">${isSub
+        ? "Входит в основной клан и показывается внутри его группы"
+        : "Высший клан — отдельная группа и колонка в схеме"}</span>
+    </div>`;
+}
+
+function subOwnerHtml(g, s) {
+  const mains = mainSquads();
+  const sub = clanSubs(mains[g])[s];
+  if (!sub) return "";
+  const others = mains.length - 1;
+  const options = mains.map((sq, i) =>
+    `<option value="${i}"${i === g ? " selected" : ""}>${escapeHtml(clanName(sq))}</option>`).join("");
+  return `
+    <div class="clan-owner">
+      <div class="clan-owner__field">
+        <label>Основной клан-владелец</label>
+        <select data-sub-owner data-g="${g}" data-s="${s}"${others ? "" : " disabled"}>${options}</select>
+      </div>
+      <p class="hint">${others
+        ? "Выберите другой основной клан — поглощённый клан сразу переедет к нему."
+        : "Чтобы перевести клан к другому владельцу, нужен ещё хотя бы один основной клан."}</p>
+    </div>`;
+}
+
+/* ---------- список карточек ---------- */
+function renderSquads() {
+  renderSquadBoard();
+  renderSquadList();
+  renderMoonPalette();
+}
+
+function renderSquadFilter() {
+  const filter = (state.squadUI && state.squadUI.filter) || "all";
+  $$("#squad-filter button").forEach(b => b.classList.toggle("on", b.dataset.filter === filter));
+}
+
+function renderSquadList() {
+  const root = $("#squads-list");
+  const m = state.models.squads;
+  if (!root || !m) return;
+  const mains = mainSquads();
+  const filter = (state.squadUI && state.squadUI.filter) || "all";
+  root.innerHTML = "";
+
+  if (!mains.length && !(m.special || []).length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Кланов пока нет — добавьте первый кнопкой ниже.";
+    root.appendChild(p);
+    return;
+  }
+
+  if (filter === "special") {
+    renderSpecialCards(root);
+    return;
+  }
+
+  // Фильтр «Поглощённые»: плоский список всех вложенных кланов по владельцам.
+  if (filter === "sub") {
+    let shown = 0;
+    mains.forEach((sq, gi) => {
+      const subs = clanSubs(sq);
+      if (!subs.length) return;
+      shown += subs.length;
+      const head = document.createElement("div");
+      head.className = "subs-flat__head";
+      head.innerHTML = `<span class="subs-flat__sigil" aria-hidden="true">主</span><span>${escapeHtml(clanName(sq))}</span>` +
+        `<span class="subs-flat__count">${subs.length}</span>`;
+      root.appendChild(head);
+      subs.forEach((sub, si) => root.appendChild(renderSubCard(gi, si, sub, sq.name)));
+    });
+    if (!shown) {
+      const p = document.createElement("p");
+      p.className = "hint";
+      p.textContent = "Поглощённых кланов нет.";
+      root.appendChild(p);
+    }
+    return;
+  }
+
+  mains.forEach((sq, gi) => {
+    const subs = clanSubs(sq);
+    const det = document.createElement("details");
+    det.className = "block";
+    det.dataset.clanKey = "main:" + gi;
+    det.dataset.clanType = "main";
+    det.innerHTML = `
+      <summary>Клан: ${escapeHtml(clanName(sq))}${subs.length ? " · поглощённых кланов: " + subs.length : ""}</summary>
+      ${clanTypeSwitchHtml(gi, null)}
+      ${squadFieldsHtml(`squads.${gi}`, sq)}
+      ${filter === "main" ? "" : `
+      <div class="pair">
+        <b style="font-size:13px;letter-spacing:.04em">Поглощённые кланы</b>
+        <div data-subs="${gi}"></div>
+        <button class="ghost mini" data-act="sub-add" data-g="${gi}">+ Добавить поглощённый клан</button>
+      </div>`}
+      <div class="item-toolbar">
+        <button class="ghost mini" data-act="squad-up" data-g="${gi}">↑ Выше</button>
+        <button class="ghost mini" data-act="squad-down" data-g="${gi}">↓ Ниже</button>
+        <button class="ghost mini" data-act="squad-duplicate" data-g="${gi}">Дублировать</button>
+        <button class="ghost mini" data-act="squad-del" data-g="${gi}">Удалить клан</button>
+      </div>`;
+    const subsHolder = det.querySelector(`[data-subs="${gi}"]`);
+    if (subsHolder) subs.forEach((sub, si) => subsHolder.appendChild(renderSubCard(gi, si, sub, sq.name)));
+    root.appendChild(det);
+  });
+  if (filter === "all" && (m.special || []).length) renderSpecialCards(root);
+}
+
+function renderSpecialCards(root) {
+  const special = state.models.squads.special || [];
+  const head = document.createElement("div");
+  head.className = "subs-flat__head";
+  head.textContent = "Особые объединения · вне схемы кланов";
+  root.appendChild(head);
+  if (!special.length) {
+    const hint = document.createElement("p"); hint.className = "hint";
+    hint.textContent = "Особых объединений пока нет. Добавьте их ниже или измените тип существующего клана.";
+    root.appendChild(hint);
+  }
+  special.forEach((sq, i) => {
+    const det = document.createElement("details");
+    det.className = "block";
+    det.dataset.clanKey = `special:${i}`;
+    det.dataset.clanType = "special";
+    det.innerHTML = `
+      <summary>Особое объединение: ${escapeHtml(clanName(sq))}</summary>
+      <div class="clan-type">
+        <span class="clan-type__label">Тип объединения</span>
+        <div class="seg" role="group" aria-label="Тип объединения">
+          <button type="button" data-act="special-make-main" data-g="${i}" aria-pressed="false">Основной</button>
+          <button type="button" data-act="special-make-sub" data-g="${i}" aria-pressed="false">Поглощённый</button>
+          <button type="button" class="on" aria-pressed="true">Особое объединение</button>
+        </div>
+        <span class="clan-type__hint">Отдельно от основных и поглощённых кланов</span>
+      </div>
+      ${squadFieldsHtml(`special.${i}`, sq, null, true)}
+      <div class="item-toolbar">
+        <button class="ghost mini" data-act="special-up" data-g="${i}">↑ Выше</button>
+        <button class="ghost mini" data-act="special-down" data-g="${i}">↓ Ниже</button>
+        <button class="ghost mini" data-act="special-duplicate" data-g="${i}">Дублировать</button>
+        <button class="ghost mini" data-act="special-del" data-g="${i}">Удалить объединение</button>
+      </div>`;
+    root.appendChild(det);
+  });
+}
+
+function renderSubCard(gi, si, sub, parentName) {
+  const det = document.createElement("details");
+  det.className = "block sub-card";
+  det.dataset.clanKey = `sub:${gi}:${si}`;
+  det.dataset.clanType = "sub";
+  det.innerHTML = `
+    <summary>Поглощённый клан: ${escapeHtml(clanName(sub))}</summary>
+    ${clanTypeSwitchHtml(gi, si)}
+    ${subOwnerHtml(gi, si)}
+    ${squadFieldsHtml(`squads.${gi}.subs.${si}`, sub, parentName)}
+    <div class="item-toolbar">
+      <button class="ghost mini" data-act="sub-up" data-g="${gi}" data-s="${si}">↑ Выше</button>
+      <button class="ghost mini" data-act="sub-down" data-g="${gi}" data-s="${si}">↓ Ниже</button>
+      <button class="ghost mini" data-act="clan-make-main" data-g="${gi}" data-s="${si}">Вынести в основные</button>
+      <button class="ghost mini" data-act="sub-duplicate" data-g="${gi}" data-s="${si}">Дублировать</button>
+      <button class="ghost mini" data-act="sub-del" data-g="${gi}" data-s="${si}">Удалить</button>
+    </div>`;
+  return det;
+}
+
+
+function squadFieldsHtml(p, sq, parentName, isSpecial = false) {
+  const ovRows = (sq.overseers || []).map((ov, oi) => overseerHtml(p, oi, ov)).join("");
+  return `
+    <label>Название</label>
+    <input type="text" data-path="${p}.name" value="${escapeAttr(sq.name || "")}">
+    ${isSpecial ? "" : `<div class="row">
+      <div>
+        <label>Подпись подчинения (пусто = «Поглощённый клан»)</label>
+        <input type="text" data-path="${p}.parent_label" value="${escapeAttr(sq.parent_label || "")}" placeholder="Поглощённый клан">
+      </div>
+      <div>
+        <label>Чему подчинён (пусто = ${parentName ? escapeAttr(parentName) : "не указано"})</label>
+        <input type="text" data-path="${p}.parent" value="${escapeAttr(sq.parent || "")}" placeholder="${parentName ? escapeAttr(parentName) : ""}">
+      </div>
+    </div>`}
+    <div class="row">
+      <div>
+        <label>Владелец: звание (например «Лорд Хаоса»)</label>
+        <input type="text" data-path="${p}.owner_rank" value="${escapeAttr(sq.owner_rank || "")}">
+      </div>
+      <div>
+        <label>Владелец: имя демона</label>
+        <input type="text" data-path="${p}.owner_name" value="${escapeAttr(sq.owner_name || sq.owner || "")}">
+      </div>
+    </div>
+    <label>Описание</label>
+    <textarea data-path="${p}.description">${escapeHtml(sq.description || "")}</textarea>
+    <div class="pair moon-editor" data-moon-editor="${p}">
+      <b style="font-size:13px;letter-spacing:.04em">Смотрящие луны</b>
+      <p class="hint">Добавьте луну по имени, типу и рангу. Она появится в соответствующей группе смотрящих.</p>
+      <div class="row">
+        <div><label>Имя луны</label><input type="text" data-moon-name placeholder="Например, Кокушибо" aria-label="Имя луны"></div>
+        <div><label>Тип луны</label><select data-moon-kind aria-label="Тип луны"><option value="upper">Высшая луна</option><option value="lower">Низшая луна</option></select></div>
+        <div><label>Ранг</label><select data-moon-rank aria-label="Ранг луны"><option value="">Без указания ранга</option><option>Первая</option><option>Вторая</option><option>Третья</option><option>Четвёртая</option><option>Пятая</option><option>Шестая</option></select></div>
+      </div>
+      <div class="item-toolbar"><button type="button" data-act="moon-add" data-p="${p}">+ Добавить луну</button></div>
+      <p class="hint moon-editor__message" role="status" aria-live="polite"></p>
+      <div data-ov="${p}">${ovRows}</div>
+      <button type="button" class="ghost mini" data-act="ov-add" data-p="${p}">+ Добавить другую роль смотрящего</button>
+    </div>
+    <div class="row">
+      <div>
+        <label>Заголовок задач</label>
+        <input type="text" data-path="${p}.tasks_label" value="${escapeAttr(sq.tasks_label || "Задачи клана:")}">
+      </div>
+    </div>
+    <label>Задачи (по одной на строку)</label>
+    <textarea data-lines="${p}.tasks">${escapeHtml((sq.tasks || []).join("\n"))}</textarea>
+    <div class="row">
+      <div>
+        <label>Подпись примечания (например «Исключение»)</label>
+        <input type="text" data-path="${p}.note_label" value="${escapeAttr(sq.note_label || "")}">
+      </div>
+      <div>
+        <label>Текст примечания</label>
+        <input type="text" data-path="${p}.note_text" value="${escapeAttr(sq.note_text || "")}">
+      </div>
+    </div>`;
+}
+
+function overseerHtml(p, oi, ov) {
+  const people = Array.isArray(ov.people) ? ov.people : [];
+  return `
+    <div class="pair" style="margin:6px 0">
+      <label>Роль смотрящего</label>
+      <input type="text" data-path="${p}.overseers.${oi}.role" value="${escapeAttr(ov.role || "")}">
+      <label>Луны / демоны</label>
+      ${people.length ? people.map((person, pi) => `
+        <div class="moon-person">
+          <input type="text" data-path="${p}.overseers.${oi}.people.${pi}" value="${escapeAttr(person || "")}" aria-label="Луна или демон ${pi + 1}">
+          <button type="button" class="ghost mini" data-act="moon-del" data-p="${p}" data-o="${oi}" data-person="${pi}" aria-label="Удалить ${escapeAttr(person || "луну")}">✕</button>
+        </div>`).join("") : '<p class="hint">В этой роли пока нет лун.</p>'}
+      <div class="item-toolbar">
+        <button type="button" class="ghost mini" data-act="moon-blank" data-p="${p}" data-o="${oi}">+ Добавить участника в эту роль</button>
+        <button type="button" class="ghost mini" data-act="ov-del" data-p="${p}" data-o="${oi}">Удалить роль и её состав</button>
+      </div>
+    </div>`;
+}
+
+function renderOverseers(editor, path, squad) {
+  const container = editor.querySelector("[data-ov]");
+  container.innerHTML = (squad.overseers || []).map((ov, oi) => overseerHtml(path, oi, ov)).join("");
+}
+
+$("#add-squad").addEventListener("click", () => {
+  if (!state.models.squads.squads) state.models.squads.squads = [];
+  state.models.squads.squads.push(emptySquad("Новый клан"));
+  state.squadUI = state.squadUI || { filter: "all" };
+  state.squadUI.filter = "all";
+  renderSquadFilter();
+  renderSquads();
+  markDirty("squads");
+});
+
+$("#add-special").addEventListener("click", () => {
+  const m = state.models.squads;
+  if (!Array.isArray(m.special)) m.special = [];
+  const sq = emptySquad("Новое объединение");
+  sq.tasks_label = "Задачи объединения:";
+  m.special.push(sq);
+  state.squadUI.filter = "special";
+  renderSquadFilter(); renderSquads();
+  markDirty("squads");
+  openSpecialCard(m.special.length - 1);
+});
+
+/* ---------- фильтр карточек: все / основные / поглощённые ---------- */
+function setSquadFilter(filter) {
+  state.squadUI = state.squadUI || { filter: "all" };
+  if (state.squadUI.filter === filter) return;
+  state.squadUI.filter = filter;
+  renderSquadFilter();
+  renderSquadList();
+}
+
+$("#squad-filter").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  setSquadFilter(btn.dataset.filter);
+});
+
+/* ---------- тип клана: основной ↔ поглощённый ---------- */
+function openClanPicker(btn, g) {
+  const mains = mainSquads();
+  const card = btn.closest("details.block");
+  if (!card) return;
+  const old = card.querySelector(".clan-picker");
+  if (old) { const sel = old.querySelector("select"); if (sel) sel.focus(); return; }
+  if (mains.length < 2) {
+    alert("Чтобы сделать клан поглощённым, нужен хотя бы один другой основной клан. Сначала добавьте ещё один основной клан.");
+    return;
+  }
+  const options = mains.map((sq, i) => i === g ? "" : `<option value="${i}">${escapeHtml(clanName(sq))}</option>`).join("");
+  const box = document.createElement("div");
+  box.className = "clan-picker";
+  box.innerHTML = `
+    <div>
+      <label>Поглотить клан «${escapeHtml(clanName(mains[g]))}» в основной клан</label>
+      <select>${options}</select>
+    </div>
+    <div class="clan-picker__actions">
+      <button type="button" data-act="clan-pick-confirm" data-g="${g}">Поглотить</button>
+      <button type="button" class="ghost" data-act="clan-pick-cancel">Отмена</button>
+    </div>`;
+  const anchor = card.querySelector(".clan-type");
+  if (anchor) anchor.insertAdjacentElement("afterend", box); else card.appendChild(box);
+  const sel = box.querySelector("select");
+  if (sel) sel.focus();
+}
+
+function openClanCard(g, s) {
+  const isSub = s !== null && s !== undefined;
+  if (state.squadUI.filter === "special" || (isSub && state.squadUI.filter === "main") || (!isSub && state.squadUI.filter === "sub")) setSquadFilter("all");
+  const key = isSub ? `sub:${g}:${s}` : `main:${g}`;
+  const el = document.querySelector(`#squads-list details[data-clan-key="${key}"]`);
+  if (!el) return;
+  let parent = el.parentElement ? el.parentElement.closest("details") : null;
+  while (parent) {
+    parent.open = true;
+    parent = parent.parentElement ? parent.parentElement.closest("details") : null;
+  }
+  el.open = true;
+  el.classList.add("flash-card");
+  if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => el.classList.remove("flash-card"), 1600);
+}
+
+function openSpecialCard(i) {
+  if (!["all", "special"].includes(state.squadUI.filter)) setSquadFilter("all");
+  const card = document.querySelector(`#squads-list details[data-clan-key="special:${i}"]`);
+  if (card) { card.open = true; if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+
+function openSpecialPicker(btn, i) {
+  const card = btn.closest("details.block"), mains = mainSquads();
+  if (!mains.length) { alert("Чтобы сделать объединение поглощённым, сначала добавьте основной клан."); return; }
+  let box = card.querySelector(".clan-picker");
+  if (box) { box.querySelector("select").focus(); return; }
+  box = document.createElement("div"); box.className = "clan-picker";
+  box.innerHTML = `<div><label>Основной клан-владелец</label><select>${mains.map((sq, g) => `<option value="${g}">${escapeHtml(clanName(sq))}</option>`).join("")}</select></div>
+    <div class="clan-picker__actions"><button type="button" data-act="special-pick-confirm" data-g="${i}">Сделать поглощённым</button>
+    <button type="button" class="ghost" data-act="clan-pick-cancel">Отмена</button></div>`;
+  card.querySelector(".clan-type").insertAdjacentElement("afterend", box);
+  box.querySelector("select").focus();
+}
+
+function handleClanAction(act, btn) {
+  if (!state.models.squads) return;
+  const mains = mainSquads();
+  const g = +btn.dataset.g;
+  const hasS = btn.dataset.s !== undefined && btn.dataset.s !== "";
+  const s = hasS ? +btn.dataset.s : null;
+
+  if (act === "open-clan") { openClanCard(g, s); return; }
+
+  if (act === "clan-make-special") {
+    const source = hasS ? (mains[g] && clanSubs(mains[g])[s]) : mains[g];
+    if (!source) return;
+    const children = clanSubs(source);
+    if (children.length && !confirm(`У «${clanName(source)}» есть поглощённые кланы (${children.length}). Они станут основными кланами. Продолжить?`)) return;
+    const orphans = children.splice(0);
+    orphans.forEach(child => { child.parent = ""; child.parent_label = ""; });
+    if (hasS) clanSubs(mains[g]).splice(s, 1);
+    else mains.splice(g, 1);
+    mains.splice(Math.min(g, mains.length), 0, ...orphans);
+    source.parent = ""; source.parent_label = "";
+    const special = state.models.squads.special || (state.models.squads.special = []);
+    special.push(source);
+    state.squadUI.filter = "special";
+    renderSquadFilter(); renderSquads(); markDirty("squads");
+    openSpecialCard(special.length - 1);
+    flashBoard(`«${clanName(source)}» теперь особое объединение`);
+    return;
+  }
+
+  if (act === "special-make-sub") { openSpecialPicker(btn, g); return; }
+  if (act === "special-make-main" || act === "special-pick-confirm") {
+    const special = state.models.squads.special || [];
+    const source = special[g];
+    if (!source) return;
+    let target = null;
+    if (act === "special-pick-confirm") {
+      const sel = btn.closest(".clan-picker")?.querySelector("select");
+      if (!sel || !mains[+sel.value]) return;
+      target = mains[+sel.value];
+    }
+    special.splice(g, 1);
+    source.parent = ""; source.parent_label = "";
+    if (target) clanSubs(target).push(source);
+    else mains.push(source);
+    state.squadUI.filter = "all";
+    renderSquadFilter(); renderSquads(); markDirty("squads");
+    if (target) openClanCard(mains.indexOf(target), clanSubs(target).length - 1);
+    else openClanCard(mains.length - 1, null);
+    flashBoard(`«${clanName(source)}» теперь ${target ? "поглощённый" : "основной"} клан`);
+    return;
+  }
+
+  // Поглощённый → основной
+  if (act === "clan-make-main") {
+    if (!hasS) return; // уже основной
+    const owner = mains[g];
+    const sub = owner ? clanSubs(owner)[s] : null;
+    if (!sub) return;
+    const extra = clanSubs(sub).length;
+    if (extra && !confirm(`У клана «${clanName(sub)}» есть поглощённые кланы (${extra}). После выноса они станут самостоятельными основными кланами. Продолжить?`)) return;
+    const moved = promoteSubToMain(g, s);
+    if (!moved) return;
+    renderSquads();
+    markDirty("squads");
+    flashBoard(`«${clanName(moved)}» стал основным кланом`);
+    return;
+  }
+
+  // Основной → поглощённый (нужно выбрать владельца)
+  if (act === "clan-make-sub") {
+    if (hasS) {
+      const card = btn.closest("details");
+      const sel = card ? card.querySelector("[data-sub-owner]") : null;
+      if (sel) { sel.focus(); if (sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" }); }
+      return;
+    }
+    openClanPicker(btn, g);
+    return;
+  }
+
+  if (act === "clan-pick-cancel") {
+    const box = btn.closest(".clan-picker");
+    if (box) box.remove();
+    return;
+  }
+
+  if (act === "clan-pick-confirm") {
+    const box = btn.closest(".clan-picker");
+    const sel = box ? box.querySelector("select") : null;
+    if (!sel || sel.value === "") return;
+    const targetG = +sel.value;
+    if (!Number.isFinite(targetG) || targetG === g) return;
+    const src = mains[g];
+    if (!src) return;
+    const extra = clanSubs(src).length;
+    if (extra && !confirm(`У клана «${clanName(src)}» есть поглощённые кланы (${extra}). После поглощения они станут самостоятельными основными кланами. Продолжить?`)) return;
+    const srcName = clanName(src);
+    const destName = clanName(mains[targetG]);
+    const res = demoteMainToSub(g, targetG, null);
+    if (!res.ok) return;
+    renderSquads();
+    markDirty("squads");
+    flashBoard(`«${srcName}» поглощён кланом «${destName}»`);
+    return;
+  }
+}
+
+/* ---------- перетаскивание кланов в схеме ---------- */
+const clanDrag = { payload: null };
+
+function boardClearMarks() {
+  $$("#squad-board .drop-marker").forEach(el => el.remove());
+  $$("#squad-board .drop-over, #squad-board .drop-target").forEach(el => el.classList.remove("drop-over", "drop-target"));
+}
+
+function boardMarkHover(el, cls) {
+  $$("#squad-board ." + cls).forEach(x => { if (x !== el) x.classList.remove(cls); });
+  if (el) el.classList.add(cls);
+}
+
+function updateDropMarker(zone, e) {
+  const chips = Array.from(zone.children).filter(el => el.classList.contains("chip") && !el.classList.contains("dragging"));
+  let marker = Array.from(zone.children).find(el => el.classList.contains("drop-marker"));
+  if (!marker) { marker = document.createElement("div"); marker.className = "drop-marker"; }
+  let ref = null;
+  for (const chip of chips) {
+    const r = chip.getBoundingClientRect();
+    if (e.clientY < r.top + r.height / 2) { ref = chip; break; }
+  }
+  if (ref) {
+    if (!(marker.parentElement === zone && marker.nextElementSibling === ref)) zone.insertBefore(marker, ref);
+  } else if (zone.lastElementChild !== marker) {
+    zone.appendChild(marker);
+  }
+}
+
+function dropMarkerIndex(zone) {
+  const marker = Array.from(zone.children).find(el => el.classList.contains("drop-marker"));
+  if (!marker) return null;
+  let index = 0;
+  let node = marker.previousElementSibling;
+  while (node) {
+    if (node.classList.contains("chip") && !node.classList.contains("dragging")) index++;
+    node = node.previousElementSibling;
+  }
+  return index;
+}
+
+/* ---------- перетаскивание лун: pointer-события (надёжнее HTML5 DnD) ---------- */
+const moonDragState = { ready: false, active: false, el: null, payload: null, sx: 0, sy: 0, ghost: null, drop: null };
+
+function moonPayloadFromTag(tag) {
+  const key = tag.dataset.moonKey;
+  const rec = collectMoons().find(r => r.name.toLocaleLowerCase("ru") === key);
+  return {
+    name: rec ? rec.name : tag.textContent.replace(/^月\s*/, "").trim(),
+    label: rec ? rec.label || "" : "",
+    kind: rec ? rec.kind || "" : "",
+    from: tag.dataset.special !== undefined
+      ? { special: +tag.dataset.special }
+      : { g: +tag.dataset.g, s: tag.dataset.s === undefined ? null : +tag.dataset.s },
+  };
+}
+
+function moonPayloadFromPalette(item) {
+  const rec = collectMoons().find(r => r.name.toLocaleLowerCase("ru") === item.dataset.moonKey);
+  if (!rec) return null;
+  return { name: rec.name, label: rec.label || "", kind: rec.kind || "" };
+}
+
+function moonTrashEl() {
+  let el = document.getElementById("moon-trash");
+  if (el) return el;
+  el = document.createElement("div");
+  el.id = "moon-trash";
+  el.className = "moon-trash";
+  el.innerHTML = '<span class="moon-trash__k">✕</span><span class="moon-trash__t">Убрать с клана</span>';
+  document.body.appendChild(el);
+  return el;
+}
+
+function moonResolveSquad(from) {
+  const model = state.models.squads || {};
+  if (!from) return null;
+  if (from.special !== undefined) return (model.special || [])[from.special] || null;
+  const owner = (model.squads || [])[from.g];
+  if (!owner) return null;
+  return from.s === null ? owner : (owner.subs || [])[from.s] || null;
+}
+
+function moonClearHover() {
+  $$(".drop-over").forEach(el => el.classList.remove("drop-over"));
+  $$(".moon-tag.dragging").forEach(el => el.classList.remove("dragging"));
+  $$(".moonpal__item.dragging").forEach(el => el.classList.remove("dragging"));
+  const trash = document.getElementById("moon-trash");
+  if (trash) trash.classList.remove("over");
+}
+
+function moonEndDrag() {
+  const st = moonDragState;
+  st.ready = false;
+  st.active = false;
+  st.el = null;
+  st.payload = null;
+  st.drop = null;
+  if (st.ghost) { st.ghost.remove(); st.ghost = null; }
+  document.body.classList.remove("is-moon-dragging");
+  moonClearHover();
+}
+
+document.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0) return;
+  const tag = e.target.closest("[data-drag-moon]");
+  const item = tag ? null : e.target.closest("#moon-palette .moonpal__item");
+  const el = tag || item;
+  if (!el) return;
+  const payload = tag ? moonPayloadFromTag(tag) : moonPayloadFromPalette(item);
+  if (!payload) return;
+  e.preventDefault();
+  moonDragState.ready = true;
+  moonDragState.el = el;
+  moonDragState.payload = payload;
+  moonDragState.sx = e.clientX;
+  moonDragState.sy = e.clientY;
+});
+
+document.addEventListener("pointermove", (e) => {
+  const st = moonDragState;
+  if (!st.ready) return;
+  if (!st.active) {
+    if (Math.abs(e.clientX - st.sx) < 4 && Math.abs(e.clientY - st.sy) < 4) return;
+    st.active = true;
+    st.el.classList.add("dragging");
+    document.body.classList.add("is-moon-dragging");
+    moonTrashEl();
+    const ghost = document.createElement("div");
+    ghost.className = "moon-ghost";
+    ghost.textContent = "月 " + st.payload.name;
+    document.body.appendChild(ghost);
+    st.ghost = ghost;
+  }
+  e.preventDefault();
+  if (st.ghost) {
+    st.ghost.style.left = e.clientX + 12 + "px";
+    st.ghost.style.top = e.clientY + 10 + "px";
+  }
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  const trash = under ? under.closest("#moon-trash") : null;
+  const target = under ? under.closest(".chip[data-g], .board__col") : null;
+  moonClearHover();
+  if (trash) trash.classList.add("over");
+  else if (target) target.classList.add("drop-over");
+  st.drop = trash ? { trash: true } : target ? { el: target } : null;
+});
+
+document.addEventListener("pointerup", (e) => {
+  const st = moonDragState;
+  if (!st.ready) return;
+  const payload = st.payload;
+  const wasActive = st.active;
+  let dropInfo = null;
+  if (wasActive) {
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const trash = under ? under.closest("#moon-trash") : null;
+    const target = under ? under.closest(".chip[data-g], .board__col") : null;
+    dropInfo = trash ? { trash: true } : target ? { el: target } : null;
+  }
+  moonEndDrag();
+  if (!wasActive || !dropInfo || !payload) return;
+
+  const model = state.models.squads || {};
+
+  // Убрать с клана
+  if (dropInfo.trash) {
+    if (!payload.from) return;
+    const src = moonResolveSquad(payload.from);
+    if (!src) return;
+    if (removeMoonFromSquad(src, payload.name)) {
+      renderSquads();
+      markDirty("squads");
+      flashBoard(`«${payload.name}» снята с клана «${clanName(src)}»`);
+    }
+    return;
+  }
+
+  const el = dropInfo.el;
+  const mains = mainSquads();
+  const specials = model.special || [];
+  const chip = el.classList.contains("chip") ? el : null;
+  const specialCard = !chip && el.dataset.special !== undefined ? el : null;
+  const targetG = chip ? +chip.dataset.g : !specialCard ? +el.dataset.main : null;
+  const targetS = chip ? +chip.dataset.s : null;
+  const targetSpecial = specialCard ? +specialCard.dataset.special : null;
+  let squad = null;
+  if (chip) {
+    const owner = mains[targetG];
+    squad = owner ? clanSubs(owner)[targetS] : null;
+  } else if (specialCard) {
+    squad = specials[targetSpecial];
+  } else {
+    squad = mains[targetG];
+  }
+  if (!squad) return;
+
+  const from = payload.from || null;
+  if (from) {
+    const same = from.special !== undefined
+      ? from.special === targetSpecial
+      : !specialCard && from.g === targetG && (from.s === null ? targetS === null : from.s === targetS);
+    if (same) return;
+    const src = moonResolveSquad(from);
+    if (src) removeMoonFromSquad(src, payload.name);
+  }
+
+  const res = moonToSquad(squad, payload);
+  if (res.ok) {
+    renderSquads();
+    markDirty("squads");
+    flashBoard(from
+      ? `«${payload.name}» переведена в «${clanName(squad)}»`
+      : `«${payload.name}» теперь смотрит за «${clanName(squad)}»`);
+  } else if (res.duplicate) {
+    flashBoard(`«${payload.name}» уже смотрит за «${clanName(squad)}»`);
+  }
+});
+
+document.addEventListener("pointercancel", () => moonEndDrag());
+
+$("#squad-board").addEventListener("dragstart", (e) => {
+  const src = e.target.closest("[data-drag]");
+  if (!src) return;
+  clanDrag.payload = {
+    kind: src.dataset.drag,
+    g: +src.dataset.g,
+    s: src.dataset.s === undefined ? null : +src.dataset.s,
+  };
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = "move";
+    try { e.dataTransfer.setData("text/plain", JSON.stringify(clanDrag.payload)); } catch (err) {}
+  }
+  src.classList.add("dragging");
+  document.body.classList.add("is-dragging");
+  if (clanDrag.payload.kind === "sub") {
+    const promote = $("#squad-board .board__promote");
+    if (promote) promote.classList.add("is-ready");
+  }
+});
+
+$("#squad-board").addEventListener("dragend", () => {
+  $$("#squad-board .dragging").forEach(el => el.classList.remove("dragging"));
+  document.body.classList.remove("is-dragging");
+  boardClearMarks();
+  const promote = $("#squad-board .board__promote");
+  if (promote) promote.classList.remove("is-ready");
+  clanDrag.payload = null;
+});
+
+$("#squad-board").addEventListener("dragleave", (e) => {
+  if (!clanDrag.payload) return;
+  const board = $("#squad-board");
+  if (!board || (e.relatedTarget && board.contains(e.relatedTarget))) return;
+  boardClearMarks();
+});
+
+$("#squad-board").addEventListener("dragover", (e) => {
+  const payload = clanDrag.payload;
+  if (!payload) return;
+
+  if (payload.kind === "sub") {
+    const promote = e.target.closest(".board__promote");
+    if (promote) {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      $$("#squad-board .drop-marker").forEach(el => el.remove());
+      boardMarkHover(promote, "drop-over");
+      return;
+    }
+    const zone = e.target.closest(".board__chips");
+    if (!zone) {
+      const col = e.target.closest(".board__col");
+      if (!col) { boardClearMarks(); return; }
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      $$("#squad-board .drop-marker").forEach(el => el.remove());
+      boardMarkHover(col, "drop-over");
+      return;
+    }
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+    boardMarkHover(zone, "drop-over");
+    $$("#squad-board .drop-marker").forEach(el => { if (el.parentElement !== zone) el.remove(); });
+    updateDropMarker(zone, e);
+    return;
+  }
+
+  const col = e.target.closest(".board__col");
+  if (!col) { boardClearMarks(); return; }
+  if (+col.dataset.main === payload.g) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+  $$("#squad-board .drop-marker").forEach(el => el.remove());
+  boardMarkHover(col, "drop-target");
+});
+
+$("#squad-board").addEventListener("drop", (e) => {
+  const payload = clanDrag.payload;
+  if (!payload) return;
+  e.preventDefault();
+  const mains = mainSquads();
+  let changed = false;
+  let message = "";
+
+  if (payload.kind === "sub") {
+    const promote = e.target.closest(".board__promote");
+    const zone = e.target.closest(".board__chips");
+    const col = zone ? null : e.target.closest(".board__col");
+    if (promote) {
+      const owner = mains[payload.g];
+      const sub = owner ? clanSubs(owner)[payload.s] : null;
+      if (!sub) return;
+      const name = clanName(sub);
+      if (promoteSubToMain(payload.g, payload.s)) {
+        changed = true;
+        message = `«${name}» вынесен в основные кланы`;
+      }
+    } else if (zone || col) {
+      const targetG = +(zone ? zone.dataset.main : col.dataset.main);
+      const dest = mains[targetG];
+      const owner = mains[payload.g];
+      const sub = owner ? clanSubs(owner)[payload.s] : null;
+      if (!dest || !sub) return;
+      const markerIndex = zone ? dropMarkerIndex(zone) : null;
+      const index = markerIndex === null ? clanSubs(dest).length : markerIndex;
+      const name = clanName(sub);
+      const destName = clanName(dest);
+      if (moveSubToMain(payload.g, payload.s, targetG, index)) {
+        changed = true;
+        message = targetG === payload.g
+          ? `«${name}» перемещён внутри «${destName}»`
+          : `«${name}» перешёл в «${destName}»`;
+      }
+    }
+  } else {
+    const col = e.target.closest(".board__col");
+    if (!col) return;
+    const target = +col.dataset.main;
+    if (target === payload.g) return;
+    const to = target > payload.g ? target - 1 : target;
+    const [moved] = mains.splice(payload.g, 1);
+    mains.splice(to, 0, moved);
+    changed = true;
+    message = `«${clanName(moved)}» — ${to + 1}-е место среди основных кланов`;
+  }
+
+  if (changed) {
+    renderSquads();
+    markDirty("squads");
+    flashBoard(message);
+  }
+});
+
+// Клик по названию клана в схеме — открыть его карточку в редакторе.
+document.addEventListener("click", (e) => {
+  const opener = e.target.closest("[data-open-clan]");
+  if (!opener) return;
+  openClanCard(+opener.dataset.g, opener.dataset.s === undefined ? null : +opener.dataset.s);
+});
+
+document.addEventListener("keydown", (e) => {
+  const opener = e.target.closest ? e.target.closest("[data-open-clan]") : null;
+  if (!opener) return;
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  openClanCard(+opener.dataset.g, opener.dataset.s === undefined ? null : +opener.dataset.s);
+});
+
+// Смена основного клана-владельца у поглощённого клана (селект в карточке).
+document.addEventListener("change", (e) => {
+  const sel = e.target.closest ? e.target.closest("[data-sub-owner]") : null;
+  if (!sel) return;
+  const g = +sel.dataset.g;
+  const s = +sel.dataset.s;
+  const targetG = +sel.value;
+  const mains = mainSquads();
+  if (targetG === g) return;
+  const sub = clanSubs(mains[g])[s];
+  if (!sub) return;
+  const name = clanName(sub);
+  const destName = clanName(mains[targetG]);
+  if (!moveSubToMain(g, s, targetG, null)) return;
+  renderSquads();
+  markDirty("squads");
+  flashBoard(`«${name}» перешёл в «${destName}»`);
+});
+
+/* ================== 2. РЕЙТИНГ ================== */
+async function loadRanking() {
+  if (!state.models.ranking) {
+    const f = await getFileOrDefault(
+      CONFIG.files.ranking,
+      JSON.stringify({ champion: {}, entries: [] }, null, 2) + "\n"
+    );
+    state.shas.ranking = f.sha;
+    state.raw.ranking = f.text;
+    state.models.ranking = JSON.parse(f.text) || {};
+    const m = state.models.ranking;
+    if (!m.personal) m.personal = { champion: m.champion || { name: "", status: "Место свободно", free: true }, entries: m.entries || [] };
+    if (!m.clans) m.clans = { champion: { name: "", status: "Первое место свободно", free: true }, entries: [] };
+    delete m.champion; delete m.entries;
+  }
+  const m = state.models.ranking;
+  m.personal = m.personal || { champion: {}, entries: [] };
+  m.clans = m.clans || { champion: {}, entries: [] };
+  for (const key of ["personal", "clans"]) {
+    m[key].champion = m[key].champion || {};
+    if (m[key].champion.free === undefined) m[key].champion.free = true;
+    if (!Array.isArray(m[key].entries)) m[key].entries = [];
+  }
+  renderRanking();
+}
+
+function renderRanking() {
+  const m = state.models.ranking;
+  for (const type of ["personal", "clans"]) {
+    const rating = m[type] || { champion: {}, entries: [] };
+    const root = $(type === "personal" ? "#personal-ranking-entries" : "#clan-ranking-entries");
+    $(`[data-path="${type}.champion.name"]`).value = (rating.champion && rating.champion.name) || "";
+    $(`[data-path="${type}.champion.status"]`).value = (rating.champion && rating.champion.status) || "";
+    $(`[data-path="${type}.champion.free"]`).checked = !!(rating.champion && rating.champion.free);
+    root.innerHTML = "";
+    (rating.entries || []).forEach((entry, i) => {
+      const div = document.createElement("div");
+      div.className = "pair";
+      div.innerHTML = `
+        <div class="row">
+          <div style="flex:0 0 150px;min-width:120px">
+            <label>Позиция / подпись</label>
+            <input type="text" data-path="${type}.entries.${i}.label" value="${escapeAttr(entry.label || `${i + 1} место`)}">
+          </div>
+          <div>
+            <label>${type === "personal" ? "Имя демона" : "Название клана"}</label>
+            <input type="text" data-path="${type}.entries.${i}.name" value="${escapeAttr(entry.name || "")}">
+          </div>
+        </div>
+        <div class="checkline">
+          <input type="checkbox" data-path="${type}.entries.${i}.highlight" data-type="bool" id="rank-${type}-${i}" ${entry.highlight ? "checked" : ""}>
+          <span>Выделить строку как претендента</span>
+        </div>
+        <div class="item-toolbar">
+          <button class="ghost mini" data-act="entry-up" data-rank-type="${type}" data-i="${i}">↑ Выше</button>
+          <button class="ghost mini" data-act="entry-down" data-rank-type="${type}" data-i="${i}">↓ Ниже</button>
+          <button class="ghost mini" data-act="entry-duplicate" data-rank-type="${type}" data-i="${i}">Копировать</button>
+          <button class="ghost mini" data-act="entry-del" data-rank-type="${type}" data-i="${i}">Удалить</button>
+        </div>`;
+      root.appendChild(div);
+    });
+  }
+}
+
+$$('[data-ranking-add]').forEach(button => button.addEventListener("click", () => {
+  const type = button.dataset.rankingAdd;
+  const entries = state.models.ranking[type].entries;
+  entries.push({ label: `${entries.length + 1} место`, name: "", highlight: false });
+  renderRanking();
+  markDirty("ranking");
+}));
+
+/* ================== 3. ЦИТАТЫ ================== */
+async function loadQuotes() {
+  await ensurePagesJson();
+  renderQuotes();
+}
+
+async function ensurePagesJson() {
+  if (!state.models._pages) {
+    const f = await getFileOrDefault(CONFIG.files.pages, "{}");
+    state.shas.pages = f.sha;
+    state.raw.pages = f.text;
+    state.models._pages = JSON.parse(f.text) || {};
+    state.models._pages.site = state.models._pages.site || {};
+    state.models._pages.quotes = state.models._pages.quotes || {};
+    state.models._pages.pages = state.models._pages.pages || [];
+    state.models.quotes = state.models._pages.quotes;
+    state.models.pages = state.models._pages;
+  }
+}
+
+function renderQuotes() {
+  const m = state.models.quotes || {};
+  const root = $("#marquee-quotes");
+  root.innerHTML = "";
+  (m.marquee || []).forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "pair";
+    div.innerHTML = `
+      <div class="row">
+        <div style="flex:2 1 300px">
+          <label>Текст цитаты</label>
+          <input type="text" data-path="marquee.${i}.text" value="${escapeAttr(q.text || "")}">
+        </div>
+        <div style="flex:1 1 200px">
+          <label>Автор (например «Кокушибо · Первая Луна»)</label>
+          <input type="text" data-path="marquee.${i}.author" value="${escapeAttr(q.author || "")}">
+        </div>
+      </div>
+      <div class="item-toolbar">
+        <button class="ghost mini" data-act="mq-up" data-i="${i}">↑ Выше</button>
+        <button class="ghost mini" data-act="mq-down" data-i="${i}">↓ Ниже</button>
+        <button class="ghost mini" data-act="mq-duplicate" data-i="${i}">Копировать</button>
+        <button class="ghost mini" data-act="mq-del" data-i="${i}">Удалить</button>
+      </div>`;
+    root.appendChild(div);
+  });
+  $('[data-path="footer.text"]').value = (m.footer && m.footer.text) || "";
+  $('[data-path="footer.author"]').value = (m.footer && m.footer.author) || "";
+  $('[data-path="not_found.text"]').value = (m.not_found && m.not_found.text) || "";
+  $('[data-path="not_found.author"]').value = (m.not_found && m.not_found.author) || "";
+}
+
+$("#add-marquee").addEventListener("click", () => {
+  if (!state.models.quotes.marquee) state.models.quotes.marquee = [];
+  state.models.quotes.marquee.push({ text: "Новая цитата", author: "Автор" });
+  renderQuotes();
+  markDirty("quotes");
+});
+
+/* ================== 4. УПРАВЛЕНИЕ ВКЛАДКАМИ И ОБЛОЖКАМИ (pages.json) ================== */
+async function loadPages() {
+  await ensurePagesJson();
+  renderPagesList();
+}
+
+function renderPagesList() {
+  const pData = state.models._pages;
+  $('[data-path="site.name"]').value = (pData.site && pData.site.name) || "";
+  $('[data-path="site.domain"]').value = (pData.site && pData.site.domain) || "";
+  $('[data-path="site.home_label"]').value = (pData.site && pData.site.home_label) || "";
+  $('[data-path="site.description"]').value = (pData.site && pData.site.description) || "";
+
+  const root = $("#pages-list");
+  root.innerHTML = "";
+  (pData.pages || []).forEach((p, pi) => {
+    const isIndex = p.slug === "index";
+    const det = document.createElement("details");
+    det.className = "block";
+    det.innerHTML = `
+      <summary><span class="badge-sigil">${escapeHtml(p.sigil || (isIndex ? "血" : "鬼"))}</span> ${escapeHtml(p.title || p.slug)} (<code>/${escapeHtml(p.slug)}/</code>) ${p.nav ? `· меню: <b>${escapeHtml(p.nav)}</b>` : '· <i style="color:var(--muted)">скрыто из меню</i>'}</summary>
+      <div class="row">
+        <div>
+          <label>Заголовок страницы (title)</label>
+          <input type="text" data-path="pages.${pi}.title" value="${escapeAttr(p.title || "")}">
+        </div>
+        <div>
+          <label>Название в верхнем меню (пусто = скрыть из шапки)</label>
+          <input type="text" data-path="pages.${pi}.nav" value="${escapeAttr(p.nav || "")}" placeholder="Закон, Кланы...">
+        </div>
+        <div style="flex:0 0 90px;min-width:80px">
+          <label>Иероглиф</label>
+          <input type="text" data-path="pages.${pi}.sigil" value="${escapeAttr(p.sigil || "")}" placeholder="血">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Подзаголовок на обложке</label>
+          <input type="text" data-path="pages.${pi}.cover_uptitle" value="${escapeAttr(p.cover_uptitle || "")}">
+        </div>
+        <div>
+          <label>Главный заголовок на обложке</label>
+          <input type="text" data-path="pages.${pi}.cover_title" value="${escapeAttr(p.cover_title || "")}">
+        </div>
+        <div>
+          <label>Картинка обложки (assets/img/... или URL)</label>
+          <input type="text" data-path="pages.${pi}.cover_image" value="${escapeAttr(p.cover_image || "blood-moon.jpg")}">
+        </div>
+      </div>
+      ${isIndex ? `
+      <div class="pair" style="margin-top:10px">
+        <b style="font-size:12.5px;color:var(--gold)">Настройки главного экрана (героя)</b>
+        <div class="row">
+          <div><label>Слово 1</label><input type="text" data-path="pages.${pi}.hero_title_1" value="${escapeAttr(p.hero_title_1 || "ПАКТ")}"></div>
+          <div><label>Слово 2</label><input type="text" data-path="pages.${pi}.hero_title_2" value="${escapeAttr(p.hero_title_2 || "КРОВИ")}"></div>
+        </div>
+        <div class="row">
+          <div style="flex:2 1 300px"><label>Цитата героя</label><input type="text" data-path="pages.${pi}.hero_quote" value="${escapeAttr(p.hero_quote || "")}"></div>
+          <div style="flex:1 1 200px"><label>Автор цитаты</label><input type="text" data-path="pages.${pi}.hero_quote_author" value="${escapeAttr(p.hero_quote_author || "")}"></div>
+        </div>
+      </div>` : ""}
+      <div class="item-toolbar" style="margin-top:12px">
+        <button class="ghost mini" data-act="page-up" data-pi="${pi}">↑ В меню выше</button>
+        <button class="ghost mini" data-act="page-down" data-pi="${pi}">↓ В меню ниже</button>
+        <button class="ghost mini" data-act="open-page-editor" data-slug="${escapeAttr(p.slug)}">Редактировать текст страницы →</button>
+        ${!isIndex ? `<button class="ghost mini" data-act="del-page" data-slug="${escapeAttr(p.slug)}" style="color:var(--err)">Удалить страницу</button>` : ""}
+      </div>`;
+    root.appendChild(det);
+  });
+}
+
+/* ================== СОЗДАНИЕ НОВОЙ СТРАНИЦЫ / ВКЛАДКИ ================== */
+function showNewTabModal() {
+  $("#new-tab-modal").classList.remove("hidden");
+  $("#new-slug").focus();
+}
+function hideNewTabModal() {
+  $("#new-tab-modal").classList.add("hidden");
+}
+
+$("#open-new-tab-modal").addEventListener("click", showNewTabModal);
+$("#add-tab-from-manager").addEventListener("click", showNewTabModal);
+$("#cancel-new-tab-btn").addEventListener("click", hideNewTabModal);
+
+$("#create-tab-btn").addEventListener("click", async () => {
+  const slug = ($("#new-slug").value || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  const nav = ($("#new-nav").value || "").trim();
+  const sigil = ($("#new-sigil").value || "").trim() || "鬼";
+  const title = ($("#new-title").value || "").trim() || nav || slug;
+  const covertitle = ($("#new-covertitle").value || "").trim() || title;
+  const uptitle = ($("#new-uptitle").value || "").trim() || "Пакт крови";
+
+  if (!slug) {
+    alert("Укажите слаг страницы (латиницей, например events)");
+    return;
+  }
+  await ensurePagesJson();
+  if (state.models._pages.pages.some(p => p.slug === slug)) {
+    alert("Страница со слагом «" + slug + "» уже существует!");
+    return;
+  }
+
+  const newPageObj = {
+    slug: slug,
+    title: title,
+    nav: nav,
+    sigil: sigil,
+    cover_uptitle: uptitle,
+    cover_title: covertitle,
+    cover_image: "blood-moon.jpg"
+  };
+
+  state.models._pages.pages.push(newPageObj);
+  const tab = "page-" + slug;
+  state.models[tab] = {
+    html: `<section class="s">\n  <p class="lead"><strong>${escapeHtml(title)}</strong> — новый раздел свитка.</p>\n  <p>Здесь можно разместить правила, условия и описание.</p>\n</section>\n`
+  };
+  CONFIG.files[tab] = `content/${slug}.html`;
+
+  hideNewTabModal();
+  $("#new-slug").value = "";
+  $("#new-nav").value = "";
+  $("#new-title").value = "";
+  $("#new-covertitle").value = "";
+
+  renderNavPageButtons();
+  renderPagesList();
+  markDirty("pages");
+  markDirty(tab);
+
+  // Переходим сразу на созданную страницу
+  state.tab = tab;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $$(".tab-page").forEach(p => p.classList.add("hidden"));
+  ensureDynamicPageContainer(tab);
+  const target = $("#tab-" + tab);
+  if (target) target.classList.remove("hidden");
+  await loadTab(tab);
+});
+
+/* ================== РЕДАКТОР СВИТКОВ И РАЗДЕЛОВ (HTML) ================== */
+async function loadHtmlPage(slug) {
+  ensureDynamicPageContainer(slug);
+  if (!CONFIG.files[slug]) {
+    CONFIG.files[slug] = `content/${slug.slice(5)}.html`;
+  }
+  if (!state.models[slug]) {
+    const defaultHtml = `<section class="s">\n  <p class="lead">Раздел <strong>${escapeHtml(slug)}</strong>.</p>\n  <p>Текст раздела...</p>\n</section>\n`;
+    const f = await getFileOrDefault(CONFIG.files[slug], defaultHtml);
+    state.shas[slug] = f.sha;
+    state.raw[slug] = f.text;
+    state.models[slug] = { html: f.text };
+  }
+  renderPageEditor(slug);
+}
+
+function renderPageEditor(slug) {
+  const container = $("#page-editor-" + slug);
+  if (!container) return;
+  const mode = state.pageModes[slug] || "blocks";
+  const html = (state.models[slug] && state.models[slug].html) || "";
+
+  container.innerHTML = `
+    <div class="mode-switch">
+      <span style="font-size:12px;color:var(--muted);font-weight:600;margin-right:6px">Режим:</span>
+      <button class="${mode === 'blocks' ? 'on' : ''}" data-pagemode="blocks" data-slug="${slug}">📝 Конструктор блоков</button>
+      <button class="${mode === 'code' ? 'on' : ''}" data-pagemode="code" data-slug="${slug}">💻 HTML-код</button>
+      <button class="${mode === 'preview' ? 'on' : ''}" data-pagemode="preview" data-slug="${slug}">👁 Живой предпросмотр</button>
+    </div>
+    <div id="page-view-${slug}"></div>
+  `;
+
+  const view = $("#page-view-" + slug);
+  if (mode === "preview") {
+    view.innerHTML = `
+      <div class="card" style="padding:14px;background:var(--panel2);margin-bottom:12px">
+        <span style="font-size:12px;color:var(--muted)">Предпросмотр свитка (как отображается на сайте):</span>
+      </div>
+      <div class="live-preview">${html}</div>
+    `;
+  } else if (mode === "code") {
+    view.innerHTML = `
+      <div class="toolbar-chips" data-slug="${slug}">
+        <span style="font-size:11px;color:var(--muted);align-self:center">Быстрая вставка:</span>
+        <button data-ins="<h3>Заголовок</h3>">+ Заголовок H3</button>
+        <button data-ins="<p class=\\"lead\\">Вводный текст...</p>">+ Лид-абзац</button>
+        <button data-ins="<ul>\\n  <li>Пункт 1</li>\\n  <li>Пункт 2</li>\\n</ul>">+ Список UL</button>
+        <button data-ins="<p class=\\"note note--exception\\"><strong>Исключение:</strong> Текст...</p>">+ Исключение</button>
+        <button data-ins="<p class=\\"note\\"><strong>Примечание:</strong> Текст...</p>">+ Примечание</button>
+        <button data-ins="<hr>">+ Разделитель HR</button>
+      </div>
+      <textarea class="html-code-area" id="page-raw-${slug}">${escapeHtml(html)}</textarea>
+    `;
+    const ta = $("#page-raw-" + slug);
+    ta.addEventListener("input", () => {
+      state.models[slug].html = ta.value;
+      markDirty(slug);
+    });
+  } else {
+    const sections = parseHtmlSections(html);
+    view.innerHTML = `
+      <div id="sections-list-${slug}"></div>
+      <button class="ghost" data-act="add-section" data-slug="${slug}">+ Добавить секцию (раздел)</button>
+    `;
+    renderSectionsList(slug, sections);
+  }
+}
+
+function renderSectionsList(slug, sections) {
+  const root = $("#sections-list-" + slug);
+  if (!root) return;
+  root.innerHTML = "";
+  sections.forEach((sec, si) => {
+    if (sec.type === "passthrough") {
+      const info = document.createElement("p");
+      info.className = "hint";
+      info.textContent = sec.html.startsWith("<!--") ? "Служебный комментарий сохранён" : "Служебная вставка: " + sec.html;
+      root.appendChild(info);
+      return;
+    }
+    if (sec.type === "hr") {
+      const hr = document.createElement("div");
+      hr.style.cssText = "display:flex;align-items:center;gap:10px;margin:12px 0";
+      hr.innerHTML = `<span style="flex:1;height:1px;background:var(--line)"></span><span style="font-size:11px;color:var(--muted)">Разделитель &lt;hr&gt;</span><button class="ghost mini" data-act="del-sec" data-slug="${slug}" data-si="${si}">✕</button><span style="flex:1;height:1px;background:var(--line)"></span>`;
+      root.appendChild(hr);
+      return;
+    }
+    const det = document.createElement("details");
+    det.className = "block";
+    det.open = true;
+    
+    let summaryText = `Секция ${si + 1}`;
+    const firstH = (sec.items || []).find(it => it.type === "h2" || it.type === "h3" || it.type === "h4");
+    if (firstH) summaryText += ": " + (firstH.text || "").replace(/<[^>]+>/g, "");
+    
+    det.innerHTML = `
+      <summary>${escapeHtml(summaryText)}</summary>
+      <div class="row">
+        <div style="flex:0 0 160px;min-width:140px">
+          <label>Класс секции</label>
+          <input type="text" data-sec-cls="${slug}.${si}" value="${escapeAttr(sec.cls || "s")}" placeholder="s, s center, s narrow">
+        </div>
+      </div>
+      <div class="sec-items" data-sec-items="${slug}.${si}"></div>
+      <div class="item-toolbar" style="margin-top:14px">
+        <button class="ghost mini" data-act="add-h" data-slug="${slug}" data-si="${si}">+ Заголовок</button>
+        <button class="ghost mini" data-act="add-p" data-slug="${slug}" data-si="${si}">+ Текст/Абзац</button>
+        <button class="ghost mini" data-act="add-list" data-slug="${slug}" data-si="${si}">+ Список пунктов</button>
+        <button class="ghost mini" data-act="sec-up" data-slug="${slug}" data-si="${si}">↑ Секцию выше</button>
+        <button class="ghost mini" data-act="sec-down" data-slug="${slug}" data-si="${si}">↓ Секцию ниже</button>
+        <button class="ghost mini" data-act="sec-duplicate" data-slug="${slug}" data-si="${si}">Дублировать секцию</button>
+        <button class="ghost mini" data-act="del-sec" data-slug="${slug}" data-si="${si}">Удалить секцию</button>
+      </div>
+    `;
+    const itemsHolder = det.querySelector(`[data-sec-items="${slug}.${si}"]`);
+    (sec.items || []).forEach((it, ii) => {
+      itemsHolder.appendChild(renderSectionItem(slug, si, ii, it));
+    });
+    root.appendChild(det);
+  });
+}
+
+function renderSectionItem(slug, si, ii, it) {
+  const div = document.createElement("div");
+  div.className = "pair";
+  if (it.type === "h2" || it.type === "h3" || it.type === "h4") {
+    div.innerHTML = `
+      <div class="row">
+        <div style="flex:0 0 90px;min-width:80px">
+          <label>Уровень</label>
+          <select data-item-field="type" data-slug="${slug}" data-si="${si}" data-ii="${ii}">
+            <option value="h2" ${it.type === 'h2' ? 'selected' : ''}>H2</option>
+            <option value="h3" ${it.type === 'h3' ? 'selected' : ''}>H3</option>
+            <option value="h4" ${it.type === 'h4' ? 'selected' : ''}>H4</option>
+          </select>
+        </div>
+        <div style="flex:2 1 200px">
+          <label>Текст заголовка</label>
+          <input type="text" data-item-field="text" data-slug="${slug}" data-si="${si}" data-ii="${ii}" value="${escapeAttr(it.text || "")}">
+        </div>
+      </div>
+      <div class="item-toolbar">
+        <button class="ghost mini" data-act="item-up" data-slug="${slug}" data-si="${si}" data-ii="${ii}">↑</button>
+        <button class="ghost mini" data-act="item-down" data-slug="${slug}" data-si="${si}" data-ii="${ii}">↓</button>
+        <button class="ghost mini" data-act="item-duplicate" data-slug="${slug}" data-si="${si}" data-ii="${ii}">Копировать</button>
+        <button class="ghost mini" data-act="del-item" data-slug="${slug}" data-si="${si}" data-ii="${ii}">✕</button>
+      </div>`;
+  } else if (it.type === "p") {
+    div.innerHTML = `
+      <div class="row">
+        <div style="flex:0 0 160px;min-width:140px">
+          <label>Тип абзаца</label>
+          <select data-item-field="noteType" data-slug="${slug}" data-si="${si}" data-ii="${ii}">
+            <option value="" ${!it.noteType ? 'selected' : ''}>Обычный текст</option>
+            <option value="lead" ${it.noteType === 'lead' ? 'selected' : ''}>Лид (вводный жирный)</option>
+            <option value="note" ${it.noteType === 'note' ? 'selected' : ''}>Примечание</option>
+            <option value="exception" ${it.noteType === 'exception' ? 'selected' : ''}>Исключение</option>
+            <option value="addition" ${it.noteType === 'addition' ? 'selected' : ''}>Дополнение</option>
+            <option value="example" ${it.noteType === 'example' ? 'selected' : ''}>Пример</option>
+          </select>
+        </div>
+        <div style="flex:2 1 240px">
+          <label>Содержимое (поддерживается HTML-разметка &lt;strong&gt; и т.д.)</label>
+          <textarea data-item-field="text" data-slug="${slug}" data-si="${si}" data-ii="${ii}">${escapeHtml(it.text || "")}</textarea>
+        </div>
+      </div>
+      <div class="item-toolbar">
+        <button class="ghost mini" data-act="item-up" data-slug="${slug}" data-si="${si}" data-ii="${ii}">↑</button>
+        <button class="ghost mini" data-act="item-down" data-slug="${slug}" data-si="${si}" data-ii="${ii}">↓</button>
+        <button class="ghost mini" data-act="item-duplicate" data-slug="${slug}" data-si="${si}" data-ii="${ii}">Копировать</button>
+        <button class="ghost mini" data-act="del-item" data-slug="${slug}" data-si="${si}" data-ii="${ii}">✕</button>
+      </div>`;
+  } else if (it.type === "list") {
+    const listItems = (it.items || []).map((li, liIndex) => `
+      <div style="display:flex;gap:8px;align-items:flex-start;margin:8px 0">
+        <span style="color:var(--gold);font-weight:700;padding:10px 2px">${it.ordered ? `${liIndex + 1}.` : "•"}</span>
+        <div class="li-rich" contenteditable="true" role="textbox" aria-label="Текст пункта ${liIndex + 1}" data-li-input="${slug}.${si}.${ii}.${liIndex}">${cleanInlineHtml(li || "")}</div>
+        <button class="ghost mini" aria-label="Удалить пункт" title="Удалить пункт" data-act="li-del" data-slug="${slug}" data-si="${si}" data-ii="${ii}" data-li="${liIndex}">✕</button>
+      </div>
+    `).join("");
+    div.innerHTML = `
+      <label>${it.ordered ? 'Нумерованный список (OL)' : 'Маркированный список (UL)'} · выделите текст и используйте Ctrl+B / Ctrl+I для форматирования</label>
+      <div class="list-items-box">${listItems}</div>
+      <div class="item-toolbar" style="margin-top:6px">
+        <button class="ghost mini" data-act="li-add" data-slug="${slug}" data-si="${si}" data-ii="${ii}">+ Добавить пункт списка</button>
+        <button class="ghost mini" data-act="item-up" data-slug="${slug}" data-si="${si}" data-ii="${ii}">↑</button>
+        <button class="ghost mini" data-act="item-down" data-slug="${slug}" data-si="${si}" data-ii="${ii}">↓</button>
+        <button class="ghost mini" data-act="item-duplicate" data-slug="${slug}" data-si="${si}" data-ii="${ii}">Копировать</button>
+        <button class="ghost mini" data-act="del-item" data-slug="${slug}" data-si="${si}" data-ii="${ii}">✕</button>
+      </div>`;
+  } else {
+    const holder = document.createElement("div");
+    holder.innerHTML = it.html || "";
+    const candidates = Array.from(holder.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,summary,dt,dd,span"));
+    const fields = candidates.map((el, index) => ({ el, index })).filter(({el}) =>
+      el.textContent.trim() && !el.querySelector("h1,h2,h3,h4,h5,h6,p,li,summary,dt,dd") &&
+      !(el.tagName === "SPAN" && el.closest("h1,h2,h3,h4,h5,h6,p,li,summary,dt,dd")) &&
+      !el.closest("script,style,svg,button"));
+    div.innerHTML = `
+      ${fields.length ? `<label>Текст внутри блока · разметка и оформление сохраняются</label>` + fields.map(({el, index}) => `
+        <div class="pair"><label>${escapeHtml(el.tagName.toLowerCase())}</label>
+        <textarea data-raw-field="${index}" data-slug="${slug}" data-si="${si}" data-ii="${ii}">${escapeHtml(el.innerHTML)}</textarea></div>`).join("") : '<p class="hint">Служебный или специальный блок.</p>'}
+      <details><summary>Исходный HTML блока</summary>
+        <textarea data-item-field="html" data-slug="${slug}" data-si="${si}" data-ii="${ii}">${escapeHtml(it.html || "")}</textarea>
+      </details>
+      <div class="item-toolbar">
+        <button class="ghost mini" data-act="del-item" data-slug="${slug}" data-si="${si}" data-ii="${ii}">✕</button>
+      </div>`;
+  }
+  return div;
+}
+
+/* ================== ПАРСЕР И ГЕНЕРАТОР HTML ================== */
+function parseHtmlSections(html) {
+  const container = document.createElement("div");
+  container.innerHTML = html;
+  const sections = [];
+  let currentSec = { root: true, items: [] };
+  function pushCurrent() {
+    if (currentSec.items.length) sections.push(currentSec);
+    currentSec = { root: true, items: [] };
+  }
+  Array.from(container.childNodes).forEach(child => {
+    if (child.nodeType !== Node.ELEMENT_NODE) {
+      // Шаблонные вставки и комментарии не должны исчезать при редактировании.
+      if (child.nodeType === Node.COMMENT_NODE || (child.textContent || "").trim()) {
+        pushCurrent();
+        const wrapper = document.createElement("div");
+        wrapper.appendChild(child.cloneNode(true));
+        sections.push({ type: "passthrough", html: wrapper.innerHTML });
+      }
+      return;
+    }
+    const tag = child.tagName.toLowerCase();
+    if (tag === "section") {
+      pushCurrent();
+      sections.push({ cls: child.className, attrs: attributesOf(child), items: Array.from(child.childNodes).filter(n => n.nodeType === Node.ELEMENT_NODE || n.nodeType === Node.COMMENT_NODE || (n.textContent || "").trim()).map(nodeToItem) });
+    } else if (tag === "hr") {
+      pushCurrent();
+      sections.push({ type: "hr", html: child.outerHTML });
+    } else {
+      currentSec.items.push(nodeToItem(child));
+    }
+  });
+  pushCurrent();
+  return sections;
+}
+
+function attributesOf(el) {
+  return Array.from(el.attributes, a => [a.name, a.value]);
+}
+
+function elementHtml(tag, attrs, content) {
+  const el = document.createElement(tag);
+  (attrs || []).forEach(([name, value]) => el.setAttribute(name, value));
+  el.innerHTML = content;
+  return el.outerHTML;
+}
+
+
+function cleanInlineHtml(html) {
+  const source = document.createElement("div");
+  source.innerHTML = html;
+  const allowed = new Set(["STRONG", "B", "EM", "I", "U", "BR", "SPAN", "A"]);
+  function clean(node) {
+    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.nodeValue || "");
+    if (node.nodeType !== Node.ELEMENT_NODE) return document.createDocumentFragment();
+    const tag = node.tagName;
+    if (!allowed.has(tag)) {
+      const frag = document.createDocumentFragment();
+      Array.from(node.childNodes).forEach(child => frag.appendChild(clean(child)));
+      return frag;
+    }
+    const out = document.createElement(tag.toLowerCase());
+    if (tag === "SPAN" && node.className) out.className = String(node.className).replace(/[^a-zA-Z0-9 _-]/g, "");
+    if (tag === "A") {
+      const href = node.getAttribute("href") || "";
+      if (/^(https?:|mailto:|\/|#)/i.test(href)) out.setAttribute("href", href);
+      const title = node.getAttribute("title"); if (title) out.setAttribute("title", title);
+    }
+    Array.from(node.childNodes).forEach(child => out.appendChild(clean(child)));
+    return out;
+  }
+  const result = document.createElement("div");
+  Array.from(source.childNodes).forEach(child => result.appendChild(clean(child)));
+  return result.innerHTML.trim();
+}
+
+function nodeToItem(el) {
+  if (el.nodeType === Node.COMMENT_NODE) return { type: "raw", html: `<!--${el.data}-->` };
+  if (el.nodeType === Node.TEXT_NODE) {
+    const wrapper = document.createElement("div");
+    wrapper.appendChild(el.cloneNode(true));
+    return { type: "raw", html: wrapper.innerHTML };
+  }
+  const tag = el.tagName.toLowerCase();
+  if (tag === "h2" || tag === "h3" || tag === "h4") {
+    return { type: tag, attrs: attributesOf(el), text: el.innerHTML };
+  }
+  if (tag === "p") {
+    let noteType = "";
+    if (el.classList.contains("lead")) noteType = "lead";
+    else if (el.classList.contains("note--exception")) noteType = "exception";
+    else if (el.classList.contains("note--addition")) noteType = "addition";
+    else if (el.classList.contains("note--example")) noteType = "example";
+    else if (el.classList.contains("note")) noteType = "note";
+    return { type: "p", attrs: attributesOf(el), noteType: noteType, text: el.innerHTML };
+  }
+  if ((tag === "ul" || tag === "ol") && Array.from(el.children).every(li => li.tagName === "LI" && !li.attributes.length && !li.querySelector("ul, ol"))) {
+    const items = Array.from(el.querySelectorAll(":scope > li")).map(li => li.innerHTML.trim());
+    return { type: "list", attrs: attributesOf(el), ordered: tag === "ol", items: items };
+  }
+  return { type: "raw", html: el.outerHTML };
+}
+
+function serializeHtmlSections(sections) {
+  return sections.map(sec => {
+    if (sec.type === "passthrough") return sec.html || "";
+    if (sec.type === "hr") return sec.html || "<hr>";
+    const inner = (sec.items || []).map(it => {
+      if (["h2", "h3", "h4"].includes(it.type)) return elementHtml(it.type, it.attrs, it.text || "");
+      if (it.type === "p") {
+        const attrs = (it.attrs || []).filter(([name]) => name !== "class");
+        const classes = ((it.attrs || []).find(([name]) => name === "class") || ["", ""])[1]
+          .split(/\s+/).filter(c => c && !["lead", "note", "note--exception", "note--addition", "note--example"].includes(c));
+        if (it.noteType === "lead") classes.push("lead");
+        else if (it.noteType) {
+          classes.push("note");
+          if (it.noteType !== "note") classes.push("note--" + it.noteType);
+        }
+        if (classes.length) attrs.push(["class", classes.join(" ")]);
+        return elementHtml("p", attrs, it.text || "");
+      }
+      if (it.type === "list") return elementHtml(it.ordered ? "ol" : "ul", it.attrs, (it.items || []).map(li => `<li>${li || ""}</li>`).join("\n"));
+      return it.html || "";
+    }).join("\n");
+    if (sec.root) return inner;
+    const attrs = (sec.attrs || []).filter(([name]) => name !== "class");
+    if (sec.cls) attrs.push(["class", sec.cls]);
+    return elementHtml("section", attrs, "\n" + inner + "\n");
+  }).join("\n\n") + "\n";
+}
+
+/* ================== ОБРАБОТЧИКИ ДЕЙСТВИЙ И КНОПОК ================== */
+document.addEventListener("click", async (e) => {
+  // Переключение режима страницы (блочный / код / предпросмотр)
+  const modeBtn = e.target.closest("button[data-pagemode]");
+  if (modeBtn) {
+    const slug = modeBtn.dataset.slug;
+    state.pageModes[slug] = modeBtn.dataset.pagemode;
+    renderPageEditor(slug);
+    return;
+  }
+
+  // Быстрая вставка тегов в HTML-код
+  const insBtn = e.target.closest("button[data-ins]");
+  if (insBtn) {
+    const slug = insBtn.closest(".toolbar-chips").dataset.slug;
+    const ta = $("#page-raw-" + slug);
+    if (!ta) return;
+    const snippet = insBtn.dataset.ins.replace(/\\n/g, "\n").replace(/\\"/g, '"');
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    const val = ta.value;
+    ta.value = val.substring(0, start) + snippet + val.substring(end);
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = start + snippet.length;
+    state.models[slug].html = ta.value;
+    markDirty(slug);
+    return;
+  }
+
+  // Действия над страницами из списка страниц
+  const actBtn = e.target.closest("button[data-act]");
+  if (!actBtn) return;
+  const act = actBtn.dataset.act;
+
+  if (act === "open-page-editor") {
+    if (state.dirty && !confirm("Есть несохранённые изменения. Отменить их и перейти?")) return;
+    if (state.dirty) discardCurrentDraft();
+    const slug = "page-" + actBtn.dataset.slug;
+    state.tab = slug;
+    $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === slug));
+    $$(".tab-page").forEach(p => p.classList.add("hidden"));
+    ensureDynamicPageContainer(slug);
+    const target = $("#tab-" + slug);
+    if (target) target.classList.remove("hidden");
+    await loadTab(slug);
+    return;
+  }
+
+  if (act === "page-up" || act === "page-down") {
+    const pi = +actBtn.dataset.pi;
+    const targetIdx = act === "page-up" ? pi - 1 : pi + 1;
+    const arr = state.models._pages.pages;
+    if (targetIdx >= 0 && targetIdx < arr.length) {
+      const [p] = arr.splice(pi, 1);
+      arr.splice(targetIdx, 0, p);
+      renderPagesList();
+      renderNavPageButtons();
+      markDirty("pages");
+    }
+    return;
+  }
+
+  if (act === "del-page") {
+    const slug = actBtn.dataset.slug;
+    if (slug === "index") { alert("Главную страницу нельзя удалить."); return; }
+    if (!confirm(`Удалить страницу «${slug}» из меню и структуры сайта?`)) return;
+    const arr = state.models._pages.pages;
+    const idx = arr.findIndex(p => p.slug === slug);
+    if (idx !== -1) arr.splice(idx, 1);
+    delete state.models["page-" + slug];
+    const pageDom = $("#tab-page-" + slug);
+    if (pageDom) pageDom.remove();
+    renderPagesList();
+    renderNavPageButtons();
+    markDirty("pages");
+    state.tab = "pages";
+    $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === "pages"));
+    $$(".tab-page").forEach(p => p.classList.add("hidden"));
+    $("#tab-pages").classList.remove("hidden");
+    return;
+  }
+
+  // Действия над секциями и элементами HTML-страниц
+  const slug = actBtn.dataset.slug;
+  if (slug && state.models[slug]) {
+    const si = +actBtn.dataset.si;
+    const ii = +actBtn.dataset.ii;
+    const li = +actBtn.dataset.li;
+    const sections = parseHtmlSections(state.models[slug].html || "");
+
+    const move = (arr, from, to) => {
+      if (to < 0 || to >= arr.length) return;
+      const [x] = arr.splice(from, 1);
+      arr.splice(to, 0, x);
+    };
+
+    if (act === "add-section") {
+      sections.push({ type: "hr" });
+      sections.push({ cls: "s", items: [{ type: "h3", text: "Новый заголовок" }, { type: "p", noteType: "", text: "Текст нового раздела..." }] });
+    } else if (act === "del-sec") {
+      if (confirm("Удалить эту секцию?")) sections.splice(si, 1);
+      else return;
+    } else if (act === "sec-duplicate") {
+      sections.splice(si + 1, 0, JSON.parse(JSON.stringify(sections[si])));
+    } else if (act === "sec-up") move(sections, si, si - 1);
+    else if (act === "sec-down") move(sections, si, si + 1);
+    else if (act === "add-h") {
+      sections[si].items = sections[si].items || [];
+      sections[si].items.push({ type: "h3", text: "Заголовок" });
+    } else if (act === "add-p") {
+      sections[si].items = sections[si].items || [];
+      sections[si].items.push({ type: "p", noteType: "", text: "Новый текст..." });
+    } else if (act === "add-list") {
+      sections[si].items = sections[si].items || [];
+      sections[si].items.push({ type: "list", ordered: false, items: ["Пункт 1", "Пункт 2"] });
+    } else if (act === "del-item") {
+      sections[si].items.splice(ii, 1);
+    } else if (act === "item-duplicate") {
+      sections[si].items.splice(ii + 1, 0, JSON.parse(JSON.stringify(sections[si].items[ii])));
+    } else if (act === "item-up") move(sections[si].items, ii, ii - 1);
+    else if (act === "item-down") move(sections[si].items, ii, ii + 1);
+    else if (act === "li-add") {
+      sections[si].items[ii].items = sections[si].items[ii].items || [];
+      sections[si].items[ii].items.push("Новый пункт");
+    } else if (act === "li-del") {
+      sections[si].items[ii].items.splice(li, 1);
+    }
+
+    state.models[slug].html = serializeHtmlSections(sections);
+    renderSectionsList(slug, sections);
+    markDirty(slug);
+    return;
+  }
+
+  // Управление смотрящими обновляет только карточку лун, не закрывая клан.
+  if (["moon-add", "moon-del", "moon-blank", "ov-add", "ov-del"].includes(act) && state.tab === "squads") {
+    const path = actBtn.dataset.p;
+    const squad = getPath(state.models.squads, path);
+    const editor = actBtn.closest("[data-moon-editor]");
+    if (!squad || !editor) return;
+    if (!Array.isArray(squad.overseers)) squad.overseers = [];
+    const message = editor.querySelector(".moon-editor__message");
+    if (act === "moon-add") {
+      const nameInput = editor.querySelector("[data-moon-name]");
+      const name = nameInput.value.trim();
+      if (!name) {
+        message.textContent = "Введите имя луны.";
+        nameInput.focus();
+        return;
+      }
+      const kind = editor.querySelector("[data-moon-kind]").value;
+      const rank = editor.querySelector("[data-moon-rank]").value;
+      const typeName = kind === "upper" ? "Высшая" : "Низшая";
+      const role = kind === "upper" ? "Смотрящая высшая луна" : "Смотрящая низшая луна";
+      const person = rank ? `${name} - ${rank} ${typeName} Луна` : name;
+      let group = squad.overseers.find(ov => (ov.role || "").trim().toLocaleLowerCase("ru") === role.toLocaleLowerCase("ru"));
+      if (group && (group.people || []).some(personName => personName.trim().toLocaleLowerCase("ru") === person.toLocaleLowerCase("ru"))) {
+        message.textContent = "Такая луна уже есть в этой группе.";
+        return;
+      }
+      if (!group) { group = { role, people: [] }; squad.overseers.push(group); }
+      if (!Array.isArray(group.people)) group.people = [];
+      group.people.push(person);
+      nameInput.value = "";
+      message.textContent = `Луна «${name}» добавлена. Не забудьте сохранить изменения.`;
+    } else if (act === "moon-blank") {
+      const group = squad.overseers[+actBtn.dataset.o];
+      if (!group) return;
+      if (!Array.isArray(group.people)) group.people = [];
+      group.people.push("");
+      message.textContent = "Введите имя участника в новой строке.";
+    } else if (act === "moon-del") {
+      const group = squad.overseers[+actBtn.dataset.o];
+      if (!group || !Array.isArray(group.people)) return;
+      group.people.splice(+actBtn.dataset.person, 1);
+      message.textContent = "Луна удалена. Не забудьте сохранить изменения.";
+    } else if (act === "ov-add") {
+      squad.overseers.push({ role: "Новая роль смотрящего", people: [] });
+      message.textContent = "Добавлена новая роль. Измените её название и добавьте лун.";
+    } else {
+      const group = squad.overseers[+actBtn.dataset.o];
+      if (!group || !confirm(`Удалить роль «${group.role || "Без названия"}» вместе со всеми её лунами?`)) return;
+      squad.overseers.splice(+actBtn.dataset.o, 1);
+      message.textContent = "Роль удалена. Не забудьте сохранить изменения.";
+    }
+    renderOverseers(editor, path, squad);
+    if (act === "moon-blank") {
+      const inputs = editor.querySelectorAll(`[data-path="${path}.overseers.${actBtn.dataset.o}.people.${squad.overseers[+actBtn.dataset.o].people.length - 1}"]`);
+      if (inputs.length) inputs[0].focus();
+    }
+    markDirty("squads");
+    return;
+  }
+
+  // Тип клана и схема кланов
+  if (act === "clan-make-special" || act === "special-make-main" || act === "special-make-sub" ||
+      act === "special-pick-confirm" || act === "clan-make-main" || act === "clan-make-sub" ||
+      act === "clan-pick-confirm" || act === "clan-pick-cancel") {
+    if (state.tab === "squads") handleClanAction(act, actBtn);
+    return;
+  }
+
+  // Действия над кланами, рейтингом, цитатами
+  const m = currentModel();
+  if (!m) return;
+  const g = +actBtn.dataset.g, s = +actBtn.dataset.s, o = +actBtn.dataset.o, i = +actBtn.dataset.i;
+  const move = (arr, from, to) => {
+    if (to < 0 || to >= arr.length) return;
+    const [x] = arr.splice(from, 1);
+    arr.splice(to, 0, x);
+  };
+
+  if (act === "special-up") move(m.special, g, g - 1);
+  else if (act === "special-down") move(m.special, g, g + 1);
+  else if (act === "special-duplicate") {
+    const copy = JSON.parse(JSON.stringify(m.special[g])); copy.name = (copy.name || "Объединение") + " — копия";
+    m.special.splice(g + 1, 0, copy);
+  }
+  else if (act === "special-del") {
+    if (confirm(`Удалить особое объединение «${clanName(m.special[g])}»?`)) m.special.splice(g, 1);
+    else return;
+  }
+  else if (act === "squad-up") move(m.squads, g, g - 1);
+  else if (act === "squad-down") move(m.squads, g, g + 1);
+  else if (act === "squad-duplicate") {
+    const copy = JSON.parse(JSON.stringify(m.squads[g])); copy.name = (copy.name || "Клан") + " — копия";
+    m.squads.splice(g + 1, 0, copy);
+  }
+  else if (act === "squad-del") {
+    const sq = m.squads[g];
+    const n = (sq.subs || []).length;
+    if (confirm("Удалить клан «" + (sq.name || "") + "»" + (n ? " вместе с " + n + " поглощёнными кланами" : "") + "?")) m.squads.splice(g, 1);
+    else return;
+  }
+  else if (act === "sub-add") {
+    m.squads[g].subs = m.squads[g].subs || [];
+    m.squads[g].subs.push(emptySquad("Новый поглощённый клан"));
+  }
+  else if (act === "sub-up") move(m.squads[g].subs, s, s - 1);
+  else if (act === "sub-down") move(m.squads[g].subs, s, s + 1);
+  else if (act === "sub-duplicate") {
+    const copy = JSON.parse(JSON.stringify(m.squads[g].subs[s])); copy.name = (copy.name || "Клан") + " — копия";
+    m.squads[g].subs.splice(s + 1, 0, copy);
+  }
+  else if (act === "sub-del") {
+    if (confirm("Удалить поглощённый клан?")) m.squads[g].subs.splice(s, 1);
+    else return;
+  }
+  else if (act === "sub-promote") {
+    if (!promoteSubToMain(g, s)) return;
+  }
+  else if (act === "entry-up" || act === "entry-down" || act === "entry-duplicate" || act === "entry-del") {
+    const rating = m[actBtn.dataset.rankType || "personal"];
+    if (!rating || !Array.isArray(rating.entries)) return;
+    if (act === "entry-up") move(rating.entries, i, i - 1);
+    else if (act === "entry-down") move(rating.entries, i, i + 1);
+    else if (act === "entry-duplicate") { const copy = JSON.parse(JSON.stringify(rating.entries[i])); copy.label = (copy.label || "Место") + " — копия"; rating.entries.splice(i + 1, 0, copy); }
+    else rating.entries.splice(i, 1);
+  }
+  else if (act === "mq-up") move(m.marquee, i, i - 1);
+  else if (act === "mq-down") move(m.marquee, i, i + 1);
+  else if (act === "mq-duplicate") { const copy = JSON.parse(JSON.stringify(m.marquee[i])); copy.text = (copy.text || "Цитата") + " (копия)"; m.marquee.splice(i + 1, 0, copy); }
+  else if (act === "mq-del") m.marquee.splice(i, 1);
+  else return;
+
+  if (state.tab === "squads") renderSquads();
+  else if (state.tab === "ranking") renderRanking();
+  else if (state.tab === "quotes") renderQuotes();
+  markDirty(state.tab);
+});
+
+/* ================== ПРИВЯЗКА ПОЛЕЙ ВВОДА ================== */
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  
+  if (el.dataset.rawField !== undefined) {
+    const slug = el.dataset.slug, si = +el.dataset.si, ii = +el.dataset.ii;
+    const sections = parseHtmlSections(state.models[slug].html || "");
+    const item = sections[si] && sections[si].items && sections[si].items[ii];
+    if (item && item.type === "raw") {
+      const holder = document.createElement("div");
+      holder.innerHTML = item.html || "";
+      const target = holder.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,summary,dt,dd,span")[+el.dataset.rawField];
+      if (target) {
+        target.innerHTML = el.value;
+        item.html = holder.innerHTML;
+        state.models[slug].html = serializeHtmlSections(sections);
+        markDirty(slug);
+      }
+    }
+    return;
+  }
+
+  if (el.dataset.itemField) {
+    const slug = el.dataset.slug;
+    const si = +el.dataset.si;
+    const ii = +el.dataset.ii;
+    const field = el.dataset.itemField;
+    const sections = parseHtmlSections(state.models[slug].html || "");
+    if (sections[si] && sections[si].items && sections[si].items[ii]) {
+      sections[si].items[ii][field] = el.value;
+      state.models[slug].html = serializeHtmlSections(sections);
+      markDirty(slug);
+    }
+    return;
+  }
+  
+  if (el.dataset.liInput) {
+    const [slug, siStr, iiStr, liStr] = el.dataset.liInput.split(".");
+    const si = +siStr, ii = +iiStr, li = +liStr;
+    const sections = parseHtmlSections(state.models[slug].html || "");
+    if (sections[si] && sections[si].items && sections[si].items[ii] && sections[si].items[ii].items) {
+      sections[si].items[ii].items[li] = cleanInlineHtml(el.innerHTML);
+      state.models[slug].html = serializeHtmlSections(sections);
+      markDirty(slug);
+    }
+    return;
+  }
+
+  if (el.dataset.secCls) {
+    const [slug, siStr] = el.dataset.secCls.split(".");
+    const si = +siStr;
+    const sections = parseHtmlSections(state.models[slug].html || "");
+    if (sections[si]) {
+      sections[si].cls = el.value;
+      state.models[slug].html = serializeHtmlSections(sections);
+      markDirty(slug);
+    }
+    return;
+  }
+
+  if (el.dataset.lines !== undefined && el.dataset.lines !== "") {
+    const arr = el.value.split("\n").map(s => s.trim()).filter(Boolean);
+    setPath(currentModel(), el.dataset.lines, arr);
+    markDirty(state.tab);
+    return;
+  }
+  
+  if (el.dataset.path !== undefined && el.dataset.path !== "") {
+    if (el.id === "file-text") return;
+    const model = currentModel();
+    if (!model) return;
+    const val = el.dataset.type === "bool" ? el.checked : el.value;
+    setPath(model, el.dataset.path, val);
+    markDirty(state.tab);
+    if (state.tab === "squads" && el.dataset.path.includes("overseers")) renderMoons();
+    if (el.dataset.path.endsWith(".name") && el.closest("details.block")) {
+      const det = el.closest("details.block");
+      updateClanSummary(det, el.value);
+      syncClanBoardName(det.dataset.clanKey, el.value);
+    }
+  }
+});
+
+// Заголовок карточки клана: «Клан: Имя · поглощённых кланов: N».
+function updateClanSummary(det, name) {
+  const sum = det.querySelector("summary");
+  if (!sum) return;
+  const isSub = det.dataset.clanType === "sub";
+  if (det.dataset.clanType === "special") { sum.textContent = "Особое объединение: " + (name || "Без названия"); return; }
+  const text = (isSub ? "Поглощённый клан: " : "Клан: ") + (name || "Без названия");
+  if (isSub) { sum.textContent = text; return; }
+  const g = +String(det.dataset.clanKey || "main:0").split(":")[1];
+  const n = clanSubs(mainSquads()[g]).length;
+  sum.textContent = text + (n ? " · поглощённых кланов: " + n : "");
+}
+
+// Название в схеме обновляется сразу при вводе, без полной перерисовки.
+function syncClanBoardName(key, name) {
+  if (!key) return;
+  const [kind, g, s] = key.split(":");
+  const label = name || "Без названия";
+  if (kind === "main") {
+    const title = document.querySelector(`#squad-board .board__col[data-main="${g}"] .board__title`);
+    if (title) title.textContent = label;
+  } else if (kind === "sub") {
+    const chip = document.querySelector(`#squad-board .chip[data-g="${g}"][data-s="${s}"] .chip__name`);
+    if (chip) chip.textContent = label;
+  }
+}
+
+function currentModel() {
+  if (state.tab === "squads") return state.models.squads;
+  if (state.tab === "ranking") return state.models.ranking;
+  if (state.tab === "quotes") return state.models.quotes;
+  if (state.tab === "pages") return state.models._pages;
+  if (state.models[state.tab]) return state.models[state.tab];
+  return null;
+}
+
+/* ================== ВКЛАДКА «ФАЙЛЫ» ================== */
+async function loadFiles() {
+  const sel = $("#file-select");
+  if (sel.options.length > 1) return;
+  const paths = [];
+  if (LOCAL_PREVIEW) {
+    const pages = state.models._pages && state.models._pages.pages || [];
+    paths.push("content/pages.json", "content/data/squads.json", "content/data/ranking.json", "content/theme.css", "content/app.js");
+    pages.forEach(page => { if (page.slug !== "index") paths.push(`content/${page.slug}.html`); });
+  } else for (const dir of ["content", "content/data"]) {
+    try {
+      const items = await gh(`/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${dir}?ref=${encodeURIComponent(state.branch || getBranch())}`);
+      for (const it of items) if (it.type === "file") paths.push(it.path);
+    } catch (e) {}
+  }
+  paths.sort();
+  for (const p of paths) {
+    const opt = document.createElement("option");
+    opt.value = p;
+    opt.textContent = p;
+    sel.appendChild(opt);
+  }
+}
+
+$("#file-select").addEventListener("change", async () => {
+  const path = $("#file-select").value;
+  if (!path) return;
+  try {
+    const f = await getFile(path);
+    state.filePath = path;
+    state.fileSha = f.sha;
+    $("#file-text").value = f.text;
+    state.fileDirty = false;
+    $("#save-status").className = "status";
+    $("#save-status").textContent = "Загружен " + path;
+  } catch (e) {
+    $("#save-status").className = "status err";
+    $("#save-status").textContent = "Ошибка: " + e.message;
+  }
+});
+
+$("#file-text").addEventListener("input", () => {
+  state.fileDirty = true;
+  markDirty("files");
+});
+
+$("#file-reload").addEventListener("click", () => {
+  const path = state.filePath;
+  state.fileDirty = false;
+  state.dirty = false;
+  $("#file-select").value = path;
+  $("#file-select").dispatchEvent(new Event("change"));
+});
+
+/* ================== СОХРАНЕНИЕ ================== */
+$("#save-btn").addEventListener("click", async () => {
+  const btn = $("#save-btn");
+  const s = $("#save-status");
+  btn.disabled = true;
+  s.style.color = "";
+  s.className = "status";
+  s.textContent = "Сохранение…";
+  try {
+    let path, text, message, sha, key;
+    const model = currentModel();
+    if (state.tab !== "files" && !model) {
+      throw new Error("Данные ещё не загрузились — подождите пару секунд и нажмите «Сохранить» снова.");
+    }
+    if (state.tab === "files") {
+      if (!state.filePath) throw new Error("Сначала выберите файл.");
+      path = state.filePath;
+      text = $("#file-text").value;
+      message = "Админка: правка " + path;
+      sha = state.fileSha;
+    } else if (state.tab === "squads") {
+      key = "squads";
+      path = CONFIG.files.squads;
+      text = JSON.stringify(state.models.squads, null, 2) + "\n";
+      message = "Админка: обновлены кланы";
+      sha = state.shas.squads;
+    } else if (state.tab === "ranking") {
+      key = "ranking";
+      path = CONFIG.files.ranking;
+      text = JSON.stringify(state.models.ranking, null, 2) + "\n";
+      message = "Админка: обновлён рейтинг";
+      sha = state.shas.ranking;
+    } else if (state.tab === "quotes") {
+      key = "pages";
+      path = CONFIG.files.pages;
+      state.models._pages.quotes = state.models.quotes;
+      text = JSON.stringify(state.models._pages, null, 2) + "\n";
+      message = "Админка: обновлены цитаты";
+      sha = state.shas.pages;
+    } else if (state.tab === "pages") {
+      key = "pages";
+      path = CONFIG.files.pages;
+      text = JSON.stringify(state.models._pages, null, 2) + "\n";
+      message = "Админка: обновлены вкладки и обложки";
+      sha = state.shas.pages;
+    } else {
+      key = state.tab;
+      path = CONFIG.files[state.tab] || `content/${state.tab.slice(5)}.html`;
+      text = (state.models[state.tab] && state.models[state.tab].html) || "";
+      message = "Админка: обновлена вкладка «" + state.tab + "»";
+      sha = state.shas[state.tab];
+    }
+    
+    const res = await saveFile(path, text, message, sha);
+    const newSha = res && res.content && res.content.sha ? res.content.sha : "";
+    if (state.tab === "files") {
+      state.fileSha = newSha;
+      state.fileDirty = false;
+    } else {
+      state.shas[key] = newSha;
+      state.raw[key] = text;
+      if (key === "squads") { state.models.squads = JSON.parse(text); renderSquads(); }
+      if (key === "ranking") { state.models.ranking = JSON.parse(text); renderRanking(); }
+      if (key === "pages") { state.models._pages = JSON.parse(text); renderPagesList(); renderNavPageButtons(); }
+    }
+    state.dirty = false;
+    state.dirtyFiles.clear();
+    $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
+    state.missingNoted = {};
+    s.className = "status ok";
+    if (LOCAL_PREVIEW) {
+      s.innerHTML = "Сохранено в файл <code>" + escapeHtml(path) + "</code> на этом ПК · сайт пересобран локально. " +
+        'Обновите вкладку с сайтом (F5), чтобы увидеть правки.';
+    } else {
+      s.innerHTML = "Сохранено в ветку «" + (state.branch || getBranch()) + "»! Сайт пересоберётся автоматически и обновится на yamigiri.bloodpact.su за 1–2 минуты. " +
+        `<a href="${CONFIG.actionsUrl}" target="_blank" rel="noopener">Смотреть сборку →</a>`;
+    }
+  } catch (e) {
+    s.className = "status err";
+    if (e.status === 403) {
+      s.textContent = "Нет прав на запись. Нужен доступ на запись к репозиторию (админ или коллаборатор) и токен с правами Contents: Read and write.";
+    } else if (e.status === 409) {
+      s.textContent = "Конфликт версий: один из файлов изменился с момента загрузки. Обновите страницу и повторите.";
+    } else {
+      s.textContent = "Ошибка сохранения: " + e.message;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ================== ОТМЕНА ================== */
+$("#discard-btn").addEventListener("click", () => {
+  if (!confirm("Отменить все несохранённые изменения на текущей вкладке?")) return;
+  if (state.tab === "files") {
+    $("#file-reload").click();
+  } else if (state.tab === "squads" && state.raw.squads) {
+    state.models.squads = JSON.parse(state.raw.squads);
+    renderSquads();
+  } else if (state.tab === "ranking" && state.raw.ranking) {
+    state.models.ranking = JSON.parse(state.raw.ranking);
+    renderRanking();
+  } else if ((state.tab === "quotes" || state.tab === "pages") && state.raw.pages) {
+    state.models._pages = JSON.parse(state.raw.pages);
+    state.models.quotes = state.models._pages.quotes;
+    if (state.tab === "quotes") renderQuotes();
+    if (state.tab === "pages") renderPagesList();
+  } else if (state.raw[state.tab]) {
+    state.models[state.tab].html = state.raw[state.tab];
+    renderPageEditor(state.tab);
+  }
+  state.dirty = false; state.dirtyFiles.clear();
+  $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
+  $("#save-status").textContent = "Изменения отменены.";
+  $("#save-status").className = "status";
+});
+
+// Запуск
+boot();
+</script>
+
+<script>
+/* Ямигири: в этом сайте нет кланов и рейтингов — прячем их карточки. */
+(function () {
+  var hide = ["Схема кланов", "Редактор кланов", "Личный рейтинг", "Рейтинг Кланов"];
+  function run() {
+    document.querySelectorAll("section.card").forEach(function (card) {
+      var h = card.querySelector("h2");
+      if (!h) return;
+      var text = h.textContent || "";
+      if (hide.some(function (t) { return text.indexOf(t) >= 0; })) card.style.display = "none";
+    });
+  }
+  document.addEventListener("DOMContentLoaded", run);
+  setTimeout(run, 600);
+})();
+</script>
+</body>
+</html>

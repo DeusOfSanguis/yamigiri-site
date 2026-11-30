@@ -1,0 +1,164 @@
+{
+  "site": {
+    "name": "Культ Вечного Рая",
+    "short": "yamigiri",
+    "domain": "yamigiri.bloodpact.su",
+    "pages_url": "https://yamigiri.bloodpact.su/",
+    "home_label": "ЯМИГИРИ",
+    "lang": "ru",
+    "description": "Ямигири — отряд Культа Вечного Рая"
+  },
+  "assets": {
+    "img-01.png": "assets/img/img-01.png",
+    "img-02.png": "assets/img/img-02.png",
+    "img-03.png": "assets/img/img-03.png",
+    "img-04.png": "assets/img/img-04.png",
+    "img-05.png": "assets/img/img-05.png",
+    "img-06.png": "assets/img/img-06.png",
+    "img-07.png": "assets/img/img-07.png",
+    "img-08.png": "assets/img/img-08.png",
+    "img-09.png": "assets/img/img-09.png",
+    "img-10.png": "assets/img/img-10.png",
+    "img-11.png": "assets/img/img-11.png"
+  },
+  "pages": [
+    {
+      "slug": "index",
+      "title": "Главная страница",
+      "nav": null,
+      "sigil": "闇",
+      "source": "Google Sites",
+      "cover_uptitle": "Культ Вечного Рая",
+      "cover_title": "Ямигири",
+      "cover_image": "img-01.png",
+      "hero_title_1": "ЯМИ",
+      "hero_title_2": "ГИРИ",
+      "hero_quote": "Отряд демонов-культистов, что несёт веру под руководством смотрящей высшей луны.",
+      "hero_quote_author": "Культ Вечного Рая"
+    },
+    {
+      "slug": "ierarhiya",
+      "title": "Внутренняя иерархия",
+      "nav": "Иерархия",
+      "sigil": "位",
+      "source": "Google Sites",
+      "cover_uptitle": "Устав",
+      "cover_title": "Внутренняя иерархия",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "shramy",
+      "title": "Шрамы культа",
+      "nav": "Шрамы",
+      "sigil": "傷",
+      "source": "Google Sites",
+      "cover_uptitle": "Устав",
+      "cover_title": "Шрамы",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "lotosy",
+      "title": "Лотосы",
+      "nav": "Лотосы",
+      "sigil": "蓮",
+      "source": "Google Sites",
+      "cover_uptitle": "Устав",
+      "cover_title": "Лотосы",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "blagosloveniya",
+      "title": "Благословения",
+      "nav": "Благословения",
+      "sigil": "祝",
+      "source": "Google Sites",
+      "cover_uptitle": "Награды",
+      "cover_title": "Благословения",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "zhalovaniya",
+      "title": "Жалования",
+      "nav": "Жалования",
+      "sigil": "俸",
+      "source": "Google Sites",
+      "cover_uptitle": "Экономика",
+      "cover_title": "Жалования",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "meropriyatiya",
+      "title": "Мероприятия культа",
+      "nav": "Мероприятия",
+      "sigil": "祭",
+      "source": "Google Sites",
+      "cover_uptitle": "Культ",
+      "cover_title": "Мероприятия",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "travy",
+      "title": "Энциклопедия трав",
+      "nav": "Травы",
+      "sigil": "草",
+      "source": "Google Sites",
+      "cover_uptitle": "Ресурсы",
+      "cover_title": "Энциклопедия трав",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "molitvy",
+      "title": "Проповеди и молитвы",
+      "nav": "Молитвы",
+      "sigil": "祈",
+      "source": "Google Sites",
+      "cover_uptitle": "Культ",
+      "cover_title": "Проповеди и молитвы",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "magiya-krovi",
+      "title": "Магия крови",
+      "nav": "Магия крови",
+      "sigil": "血",
+      "source": "Google Sites",
+      "cover_uptitle": "Сила",
+      "cover_title": "Магия крови",
+      "cover_image": "img-01.png"
+    },
+    {
+      "slug": "otnosheniya",
+      "title": "Отношение к отрядам",
+      "nav": "Отношения",
+      "sigil": "縁",
+      "source": "Google Sites",
+      "cover_uptitle": "Дипломатия",
+      "cover_title": "Отношения",
+      "cover_image": "img-01.png"
+    }
+  ],
+  "quotes": {
+    "marquee": [
+      {
+        "text": "Путь в Рай нам дашь в конце служения нашего, в конце жизни людской.",
+        "author": "Молитва выездного служения"
+      },
+      {
+        "text": "Присно молящиеся покой да счастие покой находят подле стоп Твоих.",
+        "author": "Молитва воскресного служения"
+      },
+      {
+        "text": "Вечное блаженство, вечное цветение.",
+        "author": "Молитва служения"
+      }
+    ],
+    "footer": {
+      "text": "Во имя Господина, Прародителя, и все могучего мы сделаем всë.",
+      "author": "Молитва воскресного служения"
+    },
+    "not_found": {
+      "text": "Слава тебе, о великий культ вечного рая, прими наши молитвы.",
+      "author": "Молитва выездного служения"
+    }
+  }
+}
