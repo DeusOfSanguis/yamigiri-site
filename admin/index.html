@@ -570,6 +570,10 @@
     .seg button { flex:1 1 auto; }
   }
 
+
+/* Ямигири/Вода: кланов и рейтингов нет — прячем вкладки, не удаляя разметку
+   (скрипты админки держатся за эти элементы). */
+#tab-squads, #tab-ranking { display: none !important; }
 </style>
 </head>
 <body>
@@ -3810,7 +3814,7 @@ boot();
 <script>
 /* Ямигири: в этом сайте нет кланов и рейтингов — прячем их карточки. */
 (function () {
-  var hide = ["Схема кланов", "Редактор кланов", "Личный рейтинг", "Рейтинг Кланов"];
+  var hide = [];
   function run() {
     document.querySelectorAll("section.card").forEach(function (card) {
       var h = card.querySelector("h2");
