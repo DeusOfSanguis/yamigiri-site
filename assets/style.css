@@ -3148,3 +3148,119 @@ hr{ height: 1px; }
   color: var(--d-gold);
   opacity: .8;
 }
+
+
+/* ======================= Ямигири: снег, входы, мерцание ================== */
+
+/* вход секций: из расфокуса в резкость (контент виден всегда, анимация — бонус) */
+@keyframes sectionIn{
+  from{ opacity: 0; transform: translateY(24px); }
+  to{ opacity: 1; transform: none; }
+}
+main .s.sg-in,
+main .hb-section.sg-in{
+  animation: sectionIn .9s cubic-bezier(.22,.61,.36,1) both;
+}
+
+/* мерцание печатей в шапке */
+@keyframes sealBreath{
+  0%, 100%{ box-shadow: 0 0 0 1px rgba(191,232,255,.06), inset 0 0 0 rgba(191,232,255,0); }
+  50%{ box-shadow: 0 0 18px -6px rgba(191,232,255,.55), inset 0 0 14px rgba(191,232,255,.10); }
+}
+
+/* иней на кромке обложки */
+.hero::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 140px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(5,10,20,.85)),
+              radial-gradient(60% 120% at 50% 100%, rgba(191,232,255,.18), transparent 70%);
+  mask-image: radial-gradient(120% 100% at 50% 100%, #000 45%, transparent 85%);
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 100%, #000 45%, transparent 85%);
+}
+
+/* шторка перехода: ледяной градиент вместо крови */
+.veil__fill{
+  background: linear-gradient(180deg, #0b1a2a 0%, #123a52 45%, #1b4a66 100%) !important;
+}
+.veil__bar i,
+.veil__fill::after{
+  background-image: var(--irid) !important;
+}
+
+/* карточки: морозный подъём */
+.mooncol,
+.acc__item,
+.card,
+.tile{
+  transition: transform .45s cubic-bezier(.22,.61,.36,1),
+              border-color .45s ease,
+              box-shadow .45s ease;
+}
+.mooncol:hover,
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px -34px rgba(191,232,255,.55);
+}
+
+/* аккордеон: плавное раскрытие */
+.acc__body{
+  animation: accIn .35s ease both;
+}
+@keyframes accIn{
+  from{ opacity: 0; transform: translateY(-4px); }
+  to{ opacity: 1; transform: none; }
+}
+
+/* цитаты в бегущей строке: лёгкое дыхание */
+.marquee__item{
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  main .s,
+  main .hb-section{ opacity: 1 !important; transform: none !important; filter: none !important; }
+  #jjk-snow{ display: none !important; }
+}
+
+/* ======================= снег и морозная пыль ======================= */
+
+/* контент всегда выше снежного слоя */
+.nav{ z-index: 80; }
+.hero, .hero--inner, .marquee, main, .footer{
+  position: relative;
+  z-index: 1;
+}
+
+/* морозная пыль на обложке: медленно плывущие крупинки */
+.hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(234,247,255,.85), transparent 60%),
+    radial-gradient(1.6px 1.6px at 28% 64%, rgba(234,247,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 44% 32%, rgba(234,247,255,.8), transparent 60%),
+    radial-gradient(1.8px 1.8px at 61% 76%, rgba(234,247,255,.6), transparent 60%),
+    radial-gradient(1.1px 1.1px at 73% 22%, rgba(234,247,255,.85), transparent 60%),
+    radial-gradient(1.5px 1.5px at 86% 58%, rgba(234,247,255,.65), transparent 60%),
+    radial-gradient(1px 1px at 92% 84%, rgba(234,247,255,.7), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 88%, rgba(234,247,255,.6), transparent 60%);
+  background-size: 340px 260px, 420px 320px, 300px 240px, 480px 360px,
+                   380px 300px, 460px 340px, 320px 260px, 440px 330px;
+  animation: frostDrift 42s linear infinite;
+}
+@keyframes frostDrift{
+  from{ background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to{ background-position: 340px 260px, -420px 320px, 300px -240px, 480px 360px,
+                          -380px 300px, 460px -340px, 320px 260px, -440px 330px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .hero::before{ animation: none; }
+}

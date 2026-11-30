@@ -482,3 +482,141 @@
     })();
   })();
 })();
+
+
+/* ======================= Ямигири: снег и входы секций =======================
+   Холодный снег поверх фона, мягкий вход секций с расфокусом, лёгкий
+   параллакс обложки. Всё уважает prefers-reduced-motion.
+   ========================================================================= */
+(function () {
+  if (window.__yamigiriSnow) return;
+  window.__yamigiriSnow = true;
+
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* ---------- снег ---------- */
+  var canvas = null;
+  var ctx = null;
+  var flakes = [];
+  var w = 0, h = 0, dpr = 1, last = 0;
+
+  function makeCanvas() {
+    if (canvas) return;
+    canvas = document.createElement("canvas");
+    canvas.id = "jjk-snow";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText =
+      "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;" +
+      "z-index:0;opacity:.7";
+    document.body.appendChild(canvas);
+    ctx = canvas.getContext("2d");
+  }
+
+  function resize() {
+    if (!canvas) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  function build() {
+    var count = Math.min(220, Math.round((w * h) / 15000));
+    flakes.length = 0;
+    for (var i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.8 + Math.random() * 2.4,
+        vy: 0.15 + Math.random() * 0.5,
+        vx: -0.12 + Math.random() * 0.24,
+        a: 0.28 + Math.random() * 0.5,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.2 + Math.random() * 0.7
+      });
+    }
+  }
+
+  function frame(now) {
+    if (!last) last = now;
+    var dt = Math.min(48, now - last) / 16.67;
+    last = now;
+
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.ph += 0.012 * f.sp * dt;
+      f.x += (f.vx + Math.sin(f.ph) * 0.35) * dt;
+      f.y += f.vy * dt;
+      if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+      if (f.x < -8) f.x = w + 8;
+      if (f.x > w + 8) f.x = -8;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(216,242,255," + f.a + ")";
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (!reduce) {
+    makeCanvas();
+    resize();
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(resize, 180);
+    });
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- вход секций: расфокус -> резкость ---------- */
+  (function sections() {
+    var list = Array.prototype.slice.call(document.querySelectorAll("main .s, main .hb-section"));
+    if (!list.length) return;
+    if (reduce || !("IntersectionObserver" in window)) {
+      list.forEach(function (el) { el.classList.add("sg-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("sg-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    list.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---------- лёгкий параллакс обложки ---------- */
+  (function heroParallax() {
+    if (reduce) return;
+    var media = document.querySelector(".hero__media .bg, .hero__media img");
+    var hero = document.querySelector(".hero");
+    if (!media || !hero) return;
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        if (y < window.innerHeight * 1.2) {
+          media.style.transform = "translate3d(0," + (y * 0.12).toFixed(1) + "px,0) scale(1.04)";
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+
+  /* ---------- снежинки в шапке: мерцание печатей ---------- */
+  (function sealGlow() {
+    if (reduce) return;
+    document.querySelectorAll(".nav__seals .seal").forEach(function (seal, i) {
+      seal.style.animation = "sealBreath 7s ease-in-out " + (i * 0.35).toFixed(2) + "s infinite";
+    });
+  })();
+})();

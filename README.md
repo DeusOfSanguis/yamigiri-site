@@ -46,3 +46,10 @@ python build.py            # пересборка после правки conten
 - Кириллица и канзи: всё в UTF-8. PowerShell (`Get-Content`/`Set-Content`) портит
   кодировку — только Python или редактор.
 - Домен: `CNAME` пишется сборщиком из `content/pages.json → site.domain`.
+
+## Анимации
+
+- Снег на canvas (#jjk-snow), плотность зависит от размера экрана; выключается при prefers-reduced-motion.
+- Морозная пыль на обложке (CSS, rostDrift).
+- Секции входят с подъёмом и проявлением (sectionIn через IntersectionObserver).
+- Параллакс картинки обложки, мерцание печатей в шапке.
