@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Конструктор главной — Ямигири</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050c18; --panel:#0a1a2a; --panel2:#0c2234; --panel3:#10293e;
+    --line:rgba(224,240,248,.14); --text:#e0f0f8; --muted:#8ab0c2;
+    --acc:#3ab4e0; --acc2:#5ac8e8; --ok:#3ecf6e; --err:#ff5c5c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Manrope",system-ui,sans-serif;padding:18px 18px 90px}
+  a{color:var(--acc)}
+  .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .head h1{font-size:19px;margin:0;font-weight:700}
+  .head .sp{flex:1}
+  .badge{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .badge--on{color:var(--acc);border-color:rgba(58,180,224,.5)}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);padding:7px 12px}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:var(--acc);color:#04121c;border-color:var(--acc);font-weight:700}
+  button.mini{padding:3px 8px;font-size:12px}
+  button.danger{color:#ffb3b3;border-color:rgba(255,92,92,.4)}
+  button:disabled{opacity:.45;cursor:default}
+  .layout{display:grid;grid-template-columns:minmax(420px,1fr) minmax(420px,1fr);gap:16px}
+  @media(max-width:1100px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+  .row > div{display:flex;flex-direction:column;gap:4px;flex:1 1 120px;min-width:90px}
+  label{font-size:11px;color:var(--muted)}
+  input,textarea,select{font:inherit;background:var(--panel3);color:var(--text);border:1px solid var(--line);
+    border-radius:8px;padding:7px 9px;width:100%}
+  textarea{min-height:64px;resize:vertical}
+  .sec{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .sec__head{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--panel2)}
+  .sec__t{font-weight:700}
+  .sec__body{padding:12px}
+  .blk{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--panel2)}
+  .blk__top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .blk__type{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+  .item{border-left:2px solid rgba(58,180,224,.35);padding:8px 10px;margin:6px 0}
+  .hint{font-size:12px;color:var(--muted)}
+  .preview{position:sticky;top:12px}
+  .preview iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:12px;background:#04060b}
+  .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
+    padding:10px 18px;background:rgba(5,12,24,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .status{font-size:12px;color:var(--muted)}
+  .status.ok{color:var(--ok)} .status.err{color:var(--err)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Конструктор главной</h1>
+  <span class="badge" id="mode-badge">…</span>
+  <span class="sp"></span>
+  <a class="badge" href="./">← обычная админка</a>
+  <a class="badge" href="../" target="_blank">открыть сайт ↗</a>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="card">
+      <h2>Файл</h2>
+      <div class="row">
+        <div style="flex:2 1 220px">
+          <label>Путь</label>
+          <input id="path" value="content/index.html">
+        </div>
+        <div style="flex:0 0 130px">
+          <label>&nbsp;</label>
+          <button id="reload">Перечитать</button>
+        </div>
+      </div>
+      <p class="hint">Главная собирается из этого файла. Обложка, меню и бегущая строка
+        живут в <code>content/pages.json</code> — правятся в обычной админке.</p>
+    </div>
+
+    <div class="card">
+      <h2>Добавить секцию</h2>
+      <div class="row">
+        <div style="flex:1 1 200px">
+          <label>Заголовок</label>
+          <input id="new-sec-title" placeholder="Например: Правила отряда">
+        </div>
+        <div style="flex:0 0 110px">
+          <label>Канзи</label>
+          <input id="new-sec-kanji" maxlength="4" placeholder="規">
+        </div>
+        <div style="flex:0 0 130px">
+          <label>&nbsp;</label>
+          <button id="add-sec">+ Секция</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+  </div>
+
+  <div class="preview">
+    <div class="card" style="padding:8px">
+      <iframe id="preview" title="Предпросмотр"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <button class="primary" id="save">Сохранить</button>
+  <button id="discard">Отменить изменения</button>
+  <span class="status" id="status"></span>
+</div>
+
+<script>
+"use strict";
+/* ======================= конфигурация ======================= */
+const CONFIG = {
+  owner: "DeusOfSanguis",
+  repo: "yamigiri-site",
+  branch: "main",
+};
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+let LOCAL_WRITE = false;
+let token = "";
+try { token = localStorage.getItem("bp_admin_token") || ""; } catch (e) {}
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;");
+
+/* ======================= модель ======================= */
+let model = { sections: [] };
+let original = "";
+let dirty = false;
+
+const ACC = /(^|\s)acc(\s|$)/;
+const MOONS = /(^|\s)moons(\s|$)/;
+const CHIPS = /(^|\s)chips(\s|$)/;
+
+function parse(html) {
+  const box = document.createElement("div");
+  box.innerHTML = html;
+  const sections = [];
+  $$(":scope > *", box).forEach((el) => {
+    if (el.nodeType === 8) return;
+    const tag = el.tagName.toLowerCase();
+    if (tag === "hr") { sections.push({ type: "hr" }); return; }
+    if (tag !== "section") { sections.push({ type: "raw", html: el.outerHTML }); return; }
+
+    const sec = {
+      type: "section",
+      cls: el.className || "s",
+      id: el.id || "",
+      head: null,
+      blocks: [],
+    };
+    $$(":scope > *", el).forEach((child) => {
+      const t = child.tagName.toLowerCase();
+      const cls = child.className || "";
+      if (t === "div" && cls.indexOf("shead") >= 0) {
+        sec.head = {
+          num: (child.querySelector(".shead__num") || {}).textContent || "",
+          kanji: (child.querySelector(".shead__kanji") || {}).textContent || "",
+          title: (child.querySelector(".shead__title .t") || child.querySelector(".shead__title") || {}).textContent || "",
+        };
+      } else if (t === "p") {
+        const isLead = /\blead\b/.test(cls);
+        sec.blocks.push({ type: isLead ? "lead" : "p", text: child.innerHTML });
+      } else if (t === "ol" || t === "ul") {
+        sec.blocks.push({
+          type: "list",
+          tag: t,
+          cls,
+          items: $$(":scope > li", child).map((li) => li.innerHTML),
+        });
+      } else if (t === "div" && ACC.test(cls)) {
+        sec.blocks.push({
+          type: "acc",
+          icon: (child.querySelector(".acc__icon") || {}).dataset
+            ? (child.querySelector(".acc__icon").dataset.ico || "moon") : "moon",
+          items: $$(":scope > details", child).map((d) => ({
+            title: (d.querySelector(".acc__title") || {}).textContent || "",
+            short: (d.querySelector(".acc__short") || {}).textContent || "",
+            lines: $$(".acc__body > p", d).map((p) => p.innerHTML),
+          })),
+        });
+      } else if (t === "div" && MOONS.test(cls)) {
+        sec.blocks.push({
+          type: "cards",
+          items: $$(":scope > div", child).map((c) => ({
+            name: (c.querySelector("h3") || {}).textContent || "",
+            sub: (c.querySelector(".mooncol__foot") || {}).textContent || "",
+          })),
+        });
+      } else if (t === "div" && CHIPS.test(cls)) {
+        sec.blocks.push({
+          type: "links",
+          items: $$(":scope > a", child).map((a) => ({
+            label: a.textContent || "",
+            href: a.getAttribute("href") || "",
+            cls: a.className || "btn btn--ghost",
+          })),
+        });
+      } else {
+        sec.blocks.push({ type: "raw", html: child.outerHTML });
+      }
+    });
+    sections.push(sec);
+  });
+  return { sections };
+}
+
+function serialize(m) {
+  const out = [];
+  m.sections.forEach((sec) => {
+    if (sec.type === "hr") { out.push("<hr>"); return; }
+    if (sec.type === "raw") { out.push(sec.html); return; }
+    const parts = [];
+    parts.push('<section class="' + esc(sec.cls || "s") + '"' + (sec.id ? ' id="' + esc(sec.id) + '"' : "") + ">");
+    if (sec.head) {
+      parts.push(
+        '  <div class="shead">\n' +
+        '    <span class="shead__kanji">' + esc(sec.head.kanji) + "</span>\n" +
+        '    <div class="shead__top"><span class="shead__num">' + esc(sec.head.num) +
+        '</span><span class="shead__line"></span></div>\n' +
+        '    <h2 class="shead__title"><span class="mask"><span class="t">' + esc(sec.head.title) +
+        "</span></span></h2>\n" +
+        "  </div>"
+      );
+    }
+    sec.blocks.forEach((b) => {
+      if (b.type === "lead") parts.push('  <p class="lead">' + b.text + "</p>");
+      else if (b.type === "p") parts.push("  <p>" + b.text + "</p>");
+      else if (b.type === "list") {
+        const tag = b.tag || "ol";
+        parts.push("  <" + tag + (b.cls ? ' class="' + esc(b.cls) + '"' : "") + ">\n" +
+          b.items.map((li) => "    <li>" + li + "</li>").join("\n") + "\n  </" + tag + ">");
+      } else if (b.type === "acc") {
+        const items = b.items.map((it, i) =>
+          '    <details class="acc__item reveal">\n' +
+          '      <summary class="acc__head">\n' +
+          '        <span class="acc__num">' + String(i + 1).padStart(2, "0") + "</span>\n" +
+          '        <span class="acc__icon ico" data-ico="' + esc(b.icon || "moon") + '"></span>\n' +
+          '        <span class="acc__titles"><span class="acc__title">' + esc(it.title) +
+          '</span><span class="acc__short">' + esc(it.short) + "</span></span>\n" +
+          '        <span class="acc__plus">+</span>\n' +
+          "      </summary>\n" +
+          '      <div class="acc__body">\n' +
+          it.lines.map((l) => "        <p>" + l + "</p>").join("\n") + "\n" +
+          "      </div>\n" +
+          "    </details>").join("\n");
+        parts.push('  <div class="acc" data-acc="">\n' + items + "\n  </div>");
+      } else if (b.type === "cards") {
+        const cards = b.items.map((c) =>
+          '    <div class="mooncol reveal">\n' +
+          "      <h3>" + esc(c.name) + "</h3>\n" +
+          '      <p class="mooncol__foot">' + esc(c.sub) + "</p>\n" +
+          "    </div>").join("\n");
+        parts.push('  <div class="moons">\n' + cards + "\n  </div>");
+      } else if (b.type === "links") {
+        const links = b.items.map((l) =>
+          '    <a class="' + esc(l.cls || "btn btn--ghost") + '" href="' + esc(l.href) +
+          '"><span>' + esc(l.label) + "</span></a>").join("\n");
+        parts.push('  <div class="chips">\n' + links + "\n  </div>");
+      } else if (b.type === "raw") {
+        parts.push("  " + b.html);
+      }
+    });
+    parts.push("</section>");
+    out.push(parts.join("\n"));
+  });
+  return out.join("\n\n") + "\n";
+}
+
+/* ======================= отрисовка ======================= */
+function blockLabel(t) {
+  return {
+    lead: "Абзац-лид", p: "Абзац", list: "Список", acc: "Аккордеон",
+    cards: "Карточки", links: "Ссылки", raw: "Служебный HTML",
+  }[t] || t;
+}
+
+function render() {
+  const root = $("#sections");
+  root.innerHTML = "";
+  model.sections.forEach((sec, si) => {
+    if (sec.type === "hr") {
+      const d = document.createElement("div");
+      d.className = "card";
+      d.style.padding = "8px 12px";
+      d.innerHTML = '<span class="hint">— разделитель —</span> ' +
+        '<button class="mini danger" data-act="sec-del" data-si="' + si + '">✕</button>';
+      root.appendChild(d);
+      return;
+    }
+    if (sec.type === "raw") {
+      const d = document.createElement("div");
+      d.className = "card";
+      d.innerHTML = '<p class="hint">Служебный блок сохранён как есть</p>' +
+        '<button class="mini danger" data-act="sec-del" data-si="' + si + '">✕</button>';
+      root.appendChild(d);
+      return;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "sec";
+    wrap.innerHTML =
+      '<div class="sec__head">' +
+      '<span class="sec__t">Секция ' + (si + 1) + "</span>" +
+      '<span class="hint">' + esc(sec.id || "") + "</span>" +
+      '<span style="flex:1"></span>' +
+      '<button class="mini" data-act="sec-up" data-si="' + si + '">↑</button>' +
+      '<button class="mini" data-act="sec-down" data-si="' + si + '">↓</button>' +
+      '<button class="mini" data-act="sec-dup" data-si="' + si + '">⧉</button>' +
+      '<button class="mini danger" data-act="sec-del" data-si="' + si + '">✕</button>' +
+      "</div>" +
+      '<div class="sec__body"></div>';
+    const body = wrap.querySelector(".sec__body");
+
+    // шапка секции
+    const head = document.createElement("div");
+    head.className = "row";
+    head.innerHTML =
+      '<div style="flex:0 0 70px"><label>№</label><input data-si="' + si + '" data-head="num" value="' + esc(sec.head ? sec.head.num : "") + '"></div>' +
+      '<div style="flex:0 0 70px"><label>Канзи</label><input data-si="' + si + '" data-head="kanji" value="' + esc(sec.head ? sec.head.kanji : "") + '"></div>' +
+      '<div><label>Заголовок</label><input data-si="' + si + '" data-head="title" value="' + esc(sec.head ? sec.head.title : "") + '"></div>' +
+      '<div style="flex:0 0 90px"><label>id</label><input data-si="' + si + '" data-head="id" value="' + esc(sec.id || "") + '"></div>';
+    body.appendChild(head);
+
+    // блоки
+    sec.blocks.forEach((b, bi) => body.appendChild(renderBlock(si, bi, b)));
+
+    // добавление блоков
+    const add = document.createElement("div");
+    add.className = "row";
+    add.innerHTML =
+      '<button class="mini" data-act="add-lead" data-si="' + si + '">+ лид</button>' +
+      '<button class="mini" data-act="add-p" data-si="' + si + '">+ абзац</button>' +
+      '<button class="mini" data-act="add-list" data-si="' + si + '">+ список</button>' +
+      '<button class="mini" data-act="add-acc" data-si="' + si + '">+ аккордеон</button>' +
+      '<button class="mini" data-act="add-cards" data-si="' + si + '">+ карточки</button>' +
+      '<button class="mini" data-act="add-links" data-si="' + si + '">+ ссылки</button>';
+    body.appendChild(add);
+    root.appendChild(wrap);
+  });
+  updatePreview();
+}
+
+function renderBlock(si, bi, b) {
+  const d = document.createElement("div");
+  d.className = "blk";
+  const top =
+    '<div class="blk__top"><span class="blk__type">' + blockLabel(b.type) + "</span>" +
+    '<span style="flex:1"></span>' +
+    '<button class="mini" data-act="blk-up" data-si="' + si + '" data-bi="' + bi + '">↑</button>' +
+    '<button class="mini" data-act="blk-down" data-si="' + si + '" data-bi="' + bi + '">↓</button>' +
+    '<button class="mini" data-act="blk-dup" data-si="' + si + '" data-bi="' + bi + '">⧉</button>' +
+    '<button class="mini danger" data-act="blk-del" data-si="' + si + '" data-bi="' + bi + '">✕</button>' +
+    "</div>";
+
+  let inner = "";
+  if (b.type === "lead" || b.type === "p") {
+    inner = '<textarea data-si="' + si + '" data-bi="' + bi + '" data-f="text">' + esc(b.text) + "</textarea>";
+  } else if (b.type === "list") {
+    inner = b.items.map((li, li2) =>
+      '<div class="row"><div><label>пункт ' + (li2 + 1) + "</label>" +
+      '<input data-si="' + si + '" data-bi="' + bi + '" data-f="li" data-li="' + li2 + '" value="' + esc(li) + '"></div>' +
+      '<div style="flex:0 0 60px"><label>&nbsp;</label>' +
+      '<button class="mini danger" data-act="li-del" data-si="' + si + '" data-bi="' + bi + '" data-li="' + li2 + '">✕</button></div></div>'
+    ).join("") + '<button class="mini" data-act="li-add" data-si="' + si + '" data-bi="' + bi + '">+ пункт</button>';
+  } else if (b.type === "acc") {
+    inner = b.items.map((it, ii) =>
+      '<div class="item">' +
+      '<div class="row">' +
+      '<div><label>Заголовок</label><input data-si="' + si + '" data-bi="' + bi + '" data-f="acc-title" data-ii="' + ii + '" value="' + esc(it.title) + '"></div>' +
+      '<div><label>Подпись</label><input data-si="' + si + '" data-bi="' + bi + '" data-f="acc-short" data-ii="' + ii + '" value="' + esc(it.short) + '"></div>' +
+      '<div style="flex:0 0 60px"><label>&nbsp;</label>' +
+      '<button class="mini danger" data-act="acc-del" data-si="' + si + '" data-bi="' + bi + '" data-ii="' + ii + '">✕</button></div>' +
+      "</div>" +
+      it.lines.map((l, li2) =>
+        '<div class="row"><div><label>строка ' + (li2 + 1) + "</label>" +
+        '<textarea data-si="' + si + '" data-bi="' + bi + '" data-f="acc-line" data-ii="' + ii + '" data-li="' + li2 + '">' + esc(l) + "</textarea></div>" +
+        '<div style="flex:0 0 60px"><label>&nbsp;</label>' +
+        '<button class="mini danger" data-act="acc-line-del" data-si="' + si + '" data-bi="' + bi + '" data-ii="' + ii + '" data-li="' + li2 + '">✕</button></div></div>'
+      ).join("") +
+      '<button class="mini" data-act="acc-line-add" data-si="' + si + '" data-bi="' + bi + '" data-ii="' + ii + '">+ строка</button>' +
+      "</div>"
+    ).join("") + '<button class="mini" data-act="acc-add" data-si="' + si + '" data-bi="' + bi + '">+ элемент</button>';
+  } else if (b.type === "cards") {
+    inner = b.items.map((c, ci) =>
+      '<div class="item"><div class="row">' +
+      '<div><label>Имя</label><input data-si="' + si + '" data-bi="' + bi + '" data-f="card-name" data-ci="' + ci + '" value="' + esc(c.name) + '"></div>' +
+      '<div><label>Подпись</label><input data-si="' + si + '" data-bi="' + bi + '" data-f="card-sub" data-ci="' + ci + '" value="' + esc(c.sub) + '"></div>' +
+      '<div style="flex:0 0 60px"><label>&nbsp;</label>' +
+      '<button class="mini danger" data-act="card-del" data-si="' + si + '" data-bi="' + bi + '" data-ci="' + ci + '">✕</button></div>' +
+      "</div></div>"
+    ).join("") + '<button class="mini" data-act="card-add" data-si="' + si + '" data-bi="' + bi + '">+ карточка</button>';
+  } else if (b.type === "links") {
+    inner = b.items.map((l, li2) =>
+      '<div class="item"><div class="row">' +
+      '<div><label>Подпись</label><input data-si="' + si + '" data-bi="' + bi + '" data-f="link-label" data-li="' + li2 + '" value="' + esc(l.label) + '"></div>' +
+      '<div><label>Ссылка</label><input data-si="' + si + '" data-bi="' + bi + '" data-f="link-href" data-li="' + li2 + '" value="' + esc(l.href) + '"></div>' +
+      '<div style="flex:0 0 60px"><label>&nbsp;</label>' +
+      '<button class="mini danger" data-act="link-del" data-si="' + si + '" data-bi="' + bi + '" data-li="' + li2 + '">✕</button></div>' +
+      "</div></div>"
+    ).join("") + '<button class="mini" data-act="link-add" data-si="' + si + '" data-bi="' + bi + '">+ ссылка</button>';
+  } else {
+    inner = '<p class="hint">Этот блок конструктор не разбирает — правьте в HTML-режиме.</p>';
+  }
+  d.innerHTML = top + inner;
+  return d;
+}
+
+/* ======================= правки ======================= */
+function touch() {
+  dirty = true;
+  $("#save").disabled = false;
+  $("#discard").disabled = false;
+  setStatus("Есть несохранённые изменения");
+  updatePreview();
+}
+
+function setStatus(text, cls) {
+  const s = $("#status");
+  s.textContent = text || "";
+  s.className = "status" + (cls ? " " + cls : "");
+}
+
+function updatePreview() {
+  const html = serialize(model);
+  const doc =
+    '<!doctype html><meta charset="utf-8">' +
+    '<link rel="stylesheet" href="../assets/style.css">' +
+    '<style>body{background:#050c18;color:#e0f0f8;padding:18px}main{max-width:760px;margin:0 auto}' +
+    /* в предпросмотре без JS маска заголовка прячет текст — снимаем её */
+    '.mask{clip-path:none!important;overflow:visible!important}' +
+    '.mask .t{transform:none!important;animation:none!important}' +
+    '.reveal{opacity:1!important;transform:none!important}' +
+    '.acc__item .acc__body{display:block!important}</style>' +
+    "<main>" + html + "</main>";
+  $("#preview").srcdoc = doc;
+}
+
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (!t.dataset || t.dataset.si == null) return;
+  const si = +t.dataset.si;
+  const sec = model.sections[si];
+  if (!sec) return;
+
+  if (t.dataset.head) {
+    const key = t.dataset.head;
+    if (key === "id") { sec.id = t.value; }
+    else {
+      if (!sec.head) sec.head = { num: "", kanji: "", title: "" };
+      sec.head[key] = t.value;
+    }
+    touch();
+    return;
+  }
+  if (t.dataset.bi == null) return;
+  const b = sec.blocks[+t.dataset.bi];
+  if (!b) return;
+  const f = t.dataset.f;
+  const ii = t.dataset.ii != null ? +t.dataset.ii : null;
+  const ci = t.dataset.ci != null ? +t.dataset.ci : null;
+  const li = t.dataset.li != null ? +t.dataset.li : null;
+
+  if (f === "text") b.text = t.value;
+  else if (f === "li") b.items[li] = t.value;
+  else if (f === "acc-title") b.items[ii].title = t.value;
+  else if (f === "acc-short") b.items[ii].short = t.value;
+  else if (f === "acc-line") b.items[ii].lines[li] = t.value;
+  else if (f === "card-name") b.items[ci].name = t.value;
+  else if (f === "card-sub") b.items[ci].sub = t.value;
+  else if (f === "link-label") b.items[li].label = t.value;
+  else if (f === "link-href") b.items[li].href = t.value;
+  touch();
+});
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const act = btn.dataset.act;
+  const si = +btn.dataset.si;
+  const bi = btn.dataset.bi != null ? +btn.dataset.bi : null;
+  const sec = model.sections[si];
+  const blk = sec && bi != null ? sec.blocks[bi] : null;
+  const ii = btn.dataset.ii != null ? +btn.dataset.ii : null;
+  const ci = btn.dataset.ci != null ? +btn.dataset.ci : null;
+  const li = btn.dataset.li != null ? +btn.dataset.li : null;
+
+  const move = (arr, from, to) => {
+    if (to < 0 || to >= arr.length) return;
+    const [x] = arr.splice(from, 1);
+    arr.splice(to, 0, x);
+  };
+
+  switch (act) {
+    case "sec-up": move(model.sections, si, si - 1); break;
+    case "sec-down": move(model.sections, si, si + 1); break;
+    case "sec-dup":
+      model.sections.splice(si + 1, 0, JSON.parse(JSON.stringify(sec)));
+      break;
+    case "sec-del":
+      if (confirm("Удалить секцию целиком?")) model.sections.splice(si, 1);
+      break;
+    case "blk-up": move(sec.blocks, bi, bi - 1); break;
+    case "blk-down": move(sec.blocks, bi, bi + 1); break;
+    case "blk-dup":
+      sec.blocks.splice(bi + 1, 0, JSON.parse(JSON.stringify(blk)));
+      break;
+    case "blk-del": sec.blocks.splice(bi, 1); break;
+
+    case "add-lead": sec.blocks.push({ type: "lead", text: "Новый текст" }); break;
+    case "add-p": sec.blocks.push({ type: "p", text: "Новый текст" }); break;
+    case "add-list": sec.blocks.push({ type: "list", tag: "ol", cls: "", items: ["Первый пункт"] }); break;
+    case "add-acc":
+      sec.blocks.push({ type: "acc", icon: "moon", items: [{ title: "Новый элемент", short: "", lines: ["Описание"] }] });
+      break;
+    case "add-cards":
+      sec.blocks.push({ type: "cards", items: [{ name: "Имя", sub: "Подпись" }] });
+      break;
+    case "add-links":
+      sec.blocks.push({ type: "links", items: [{ label: "Раздел", href: "#", cls: "btn btn--ghost" }] });
+      break;
+
+    case "li-add": blk.items.push("Новый пункт"); break;
+    case "li-del": blk.items.splice(li, 1); break;
+
+    case "acc-add": blk.items.push({ title: "Новый элемент", short: "", lines: ["Описание"] }); break;
+    case "acc-del": blk.items.splice(ii, 1); break;
+    case "acc-line-add": blk.items[ii].lines.push("Строка"); break;
+    case "acc-line-del": blk.items[ii].lines.splice(li, 1); break;
+
+    case "card-add": blk.items.push({ name: "Имя", sub: "Подпись" }); break;
+    case "card-del": blk.items.splice(ci, 1); break;
+
+    case "link-add": blk.items.push({ label: "Раздел", href: "#", cls: "btn btn--ghost" }); break;
+    case "link-del": blk.items.splice(li, 1); break;
+
+    default: return;
+  }
+  touch();
+  render();
+});
+
+$("#add-sec").addEventListener("click", () => {
+  const title = $("#new-sec-title").value.trim() || "Новая секция";
+  const kanji = $("#new-sec-kanji").value.trim() || "章";
+  const num = String(model.sections.filter((s) => s.type === "section").length + 1).padStart(2, "0");
+  model.sections.push({
+    type: "section",
+    cls: "s",
+    id: "",
+    head: { num, kanji, title },
+    blocks: [{ type: "lead", text: "Текст секции" }],
+  });
+  $("#new-sec-title").value = "";
+  $("#new-sec-kanji").value = "";
+  touch();
+  render();
+});
+
+/* ======================= чтение и запись ======================= */
+async function localFetch(what, opts) {
+  const res = await fetch("/__local" + what, opts || {});
+  if (!res.ok) throw new Error("локальный сервер: HTTP " + res.status);
+  return res.json();
+}
+
+async function gh(path, opts) {
+  const o = opts || {};
+  o.headers = Object.assign({
+    Authorization: "Bearer " + token,
+    Accept: "application/vnd.github+json",
+  }, o.headers || {});
+  const res = await fetch("https://api.github.com" + path, o);
+  if (!res.ok) throw new Error("GitHub: HTTP " + res.status + " " + (await res.text()).slice(0, 120));
+  return res.json();
+}
+
+const b64 = (s) => btoa(String.fromCharCode.apply(null, new TextEncoder().encode(s)));
+
+async function readFile(path) {
+  if (LOCAL) {
+    const data = await localFetch("/file?path=" + encodeURIComponent(path));
+    return { text: data.text, sha: "" };
+  }
+  const data = await gh("/repos/" + CONFIG.owner + "/" + CONFIG.repo + "/contents/" + path + "?ref=" + CONFIG.branch);
+  return { text: decodeURIComponent(escape(atob(data.content.replace(/\n/g, "")))), sha: data.sha };
+}
+
+async function writeFile(path, text, sha) {
+  if (LOCAL) {
+    const res = await localFetch("/file?path=" + encodeURIComponent(path) + "&build=1", {
+      method: "PUT",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: text,
+    });
+    if (res.build && res.build.ok === false) {
+      throw new Error("Сохранено, но сборка упала: " + String(res.build.output || "").slice(-300));
+    }
+    return;
+  }
+  if (!token) throw new Error("Нужен токен GitHub: он берётся из обычной админки");
+  await gh("/repos/" + CONFIG.owner + "/" + CONFIG.repo + "/contents/" + path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: "Главная: правка через конструктор блоков",
+      content: b64(text),
+      branch: CONFIG.branch,
+      sha: sha || undefined,
+    }),
+  });
+}
+
+let sha = "";
+
+async function load() {
+  const path = $("#path").value.trim();
+  setStatus("Читаю " + path + "…");
+  try {
+    const f = await readFile(path);
+    sha = f.sha;
+    original = f.text;
+    model = parse(f.text);
+    dirty = false;
+    $("#save").disabled = true;
+    $("#discard").disabled = true;
+    setStatus("Загружено: " + model.sections.length + " секций", "ok");
+    render();
+  } catch (e) {
+    setStatus(e.message, "err");
+  }
+}
+
+$("#reload").addEventListener("click", load);
+
+$("#save").addEventListener("click", async () => {
+  const path = $("#path").value.trim();
+  const html = serialize(model);
+  $("#save").disabled = true;
+  setStatus("Сохраняю…");
+  try {
+    await writeFile(path, html, sha);
+    original = html;
+    dirty = false;
+    setStatus(LOCAL ? "Сохранено, сайт пересобран" : "Отправлено в GitHub", "ok");
+  } catch (e) {
+    $("#save").disabled = false;
+    setStatus(e.message, "err");
+  }
+});
+
+$("#discard").addEventListener("click", () => {
+  model = parse(original);
+  dirty = false;
+  $("#save").disabled = true;
+  $("#discard").disabled = true;
+  setStatus("Изменения отменены");
+  render();
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (dirty) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ======================= старт ======================= */
+(async function boot() {
+  const badge = $("#mode-badge");
+  if (LOCAL) {
+    try {
+      const ping = await localFetch("/ping");
+      LOCAL_WRITE = !!(ping && ping.writes);
+    } catch (e) { LOCAL_WRITE = false; }
+    badge.textContent = LOCAL_WRITE ? "локальный режим: запись на диск" : "локальный просмотр";
+    badge.classList.add("badge--on");
+  } else {
+    badge.textContent = token ? "GitHub: " + CONFIG.repo : "нужен токен (вход в обычной админке)";
+    if (token) badge.classList.add("badge--on");
+  }
+  await load();
+})();
+</script>
+</body>
+</html>
