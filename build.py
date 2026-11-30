@@ -105,10 +105,11 @@ def nav(page_list, current, prefix=""):
 
 def topbar(data, current, prefix=""):
     site = data["site"]
+    home = prefix or "./"
     items = []
     for i, p in enumerate(data["pages"], start=1):
         on = p["slug"] == current["slug"]
-        href = "./" if p["slug"] == "index" else f"{prefix}{p['slug']}/"
+        href = home if p["slug"] == "index" else f"{prefix}{p['slug']}/"
         label = p.get("nav") or ("Главная" if p["slug"] == "index" else p["title"])
         items.append(
             f'<a class="top__link{" on" if on else ""}" href="{href}"'
@@ -117,7 +118,7 @@ def topbar(data, current, prefix=""):
         )
     links = "\n      ".join(items)
     return f"""<header class="top">
-  <a class="top__mark" href="./">
+  <a class="top__mark" href="{home}">
     <span class="top__kanji">闇</span>
     <span class="top__name">{esc(site.get("home_label") or "Ямигири")}</span>
   </a>

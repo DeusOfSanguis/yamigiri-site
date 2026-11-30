@@ -142,6 +142,7 @@
 
     var frost = document.querySelector(".frost");
     var leaving = false;
+    var pending = null;
 
     if (frost) {
       if (root.classList.contains("from-nav")) {
@@ -152,7 +153,7 @@
             setTimeout(function () {
               root.classList.remove("from-nav", "nav-ready");
               try { sessionStorage.removeItem("yg-nav"); } catch (e) {}
-            }, 520);
+            }, 980);
           });
         });
       }
@@ -175,12 +176,30 @@
 
       e.preventDefault();
       leaving = true;
+      pending = a.href;
       try { sessionStorage.setItem("yg-nav", "1"); } catch (err) {}
       root.classList.add("leaving");
 
+      // если вкладку свернули — таймеры душит браузер, поэтому уходим сразу
+      var go = function () {
+        if (pending) { location.href = pending; pending = null; }
+      };
+      setTimeout(go, 620);
+      // страховка: если по какой-то причине остались на странице — снимаем мороз
       setTimeout(function () {
-        location.href = a.href;
-      }, 230);
+        if (document.visibilityState === "hidden") return;
+        if (!leaving) return;
+        root.classList.remove("leaving");
+        leaving = false;
+        try { sessionStorage.removeItem("yg-nav"); } catch (err) {}
+      }, 2200);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden" && pending) {
+        location.href = pending;
+        pending = null;
+      }
     });
 
     // назад/вперёд из кэша: снимаем возможные классы
