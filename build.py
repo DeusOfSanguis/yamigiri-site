@@ -45,6 +45,21 @@ def load():
     return data, css, js
 
 
+def asset_version():
+    """Версия для ссылок на CSS/JS: браузер не должен держать старьё."""
+    parts = []
+    for name in ("theme.css", "app.js"):
+        path = os.path.join(CONTENT, name)
+        try:
+            parts.append(str(int(os.path.getmtime(path))))
+        except OSError:
+            parts.append("0")
+    return "".join(parts[-2:])[-10:]
+
+
+VER = asset_version()
+
+
 def fragment(slug):
     path = os.path.join(CONTENT, slug + ".html")
     if not os.path.exists(path):
@@ -90,6 +105,7 @@ def nav(page_list, current, prefix=""):
 
 def rail(data, current, prefix=""):
     site = data["site"]
+    links = nav(data["pages"], current, prefix)
     return f"""<aside class="rail">
   <a class="rail__mark" href="./">
     <span class="rail__kanji">闇</span>
@@ -98,14 +114,26 @@ def rail(data, current, prefix=""):
   </a>
 
   <nav class="rail__nav" aria-label="Главы">
-      {nav(data["pages"], current, prefix)}
+      {links}
   </nav>
+
+  <button class="rail__burger" type="button" aria-label="Открыть главы" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
   <div class="rail__foot">
     <span>蓮 · 氷 · 月</span>
     <span>{esc(site.get("domain"))}</span>
   </div>
 </aside>
+
+<div class="menu" role="dialog" aria-label="Главы">
+  <p class="menu__cap">Главы</p>
+  <nav class="menu__list">
+      {links}
+  </nav>
+  <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
+</div>
 """
 
 
@@ -166,9 +194,11 @@ def document(data, page, body, css_link, js_link, body_class=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{css_link}">
+<script>try{{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}}catch(e){{}}</script>
 </head>
 <body class="p-{esc(page["slug"])} {body_class}">
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="frost" aria-hidden="true"></div>
 
 {rail(data, page, "" if page["slug"] == "index" else "../")}
 <main class="sheet">
@@ -203,7 +233,9 @@ def build():
         up = "" if is_index else "../"
         body = fragment(page["slug"])
         content = (hero_index(data, up) if is_index else page_head(page, up)) + body
-        out = document(data, page, content, f"{up}assets/style.css", f"{up}assets/app.js")
+        out = document(data, page, content,
+                       f"{up}assets/style.css?v={VER}",
+                       f"{up}assets/app.js?v={VER}")
         out_dir = SITE if is_index else os.path.join(SITE, page["slug"])
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:

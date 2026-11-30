@@ -1,11 +1,13 @@
 /* =========================================================================
-   ЯМИГИРИ — скрипты нового каркаса
-   Снег, проявление блоков, «морозная вспышка» при переходе между главами.
+   ЯМИГИРИ — скрипты каркаса
+   Снег, проявление блоков, переход «иней» без мерцания, меню-панель,
+   ледяной курсор с откликом на клик.
    ========================================================================= */
 (function () {
   "use strict";
 
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var root = document.documentElement;
 
   /* ------------------------------------------------------------ снег --- */
   (function snow() {
@@ -107,15 +109,13 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
 
     all.forEach(function (el) { io.observe(el); });
-    document.documentElement.classList.add("js-anim");
   })();
 
   /* ------------------------------------------- заголовок по словам --- */
   (function titleIn() {
     var title = document.querySelector(".hero__title");
-    if (!title) return;
+    if (!title || reduce) return;
     var words = title.querySelectorAll(".w");
-    if (!words.length) return;
     Array.prototype.forEach.call(words, function (w, i) {
       w.style.opacity = "0";
       w.style.transform = "translateY(26px)";
@@ -129,45 +129,153 @@
     });
   })();
 
-  /* --------------------------------------- морозная вспышка перехода --- */
-  (function transition() {
+  /* ------------------------------------------------------ переход «иней» ---
+     Схема без мерцания:
+     1) клик -> html.leaving: занавес плавно накрывает экран (220 мс)
+     2) переход, флаг в sessionStorage
+     3) новая страница: <html class="from-nav"> (ставится инлайн-скриптом в <head>)
+        уже с непрозрачным занавесом -> сразу плавно убираем
+     Никаких вспышек: занавес рисуется до первой отрисовки страницы.
+  */
+  (function pageTransition() {
     if (reduce) return;
 
-    var layer = document.createElement("div");
-    layer.setAttribute("aria-hidden", "true");
-    layer.style.cssText =
-      "position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;" +
-      "background:radial-gradient(circle at 50% 50%, rgba(234,247,255,.92), rgba(191,232,255,.55) 38%, rgba(5,10,20,0) 72%);" +
-      "transition:opacity .28s ease";
-    document.body.appendChild(layer);
+    var frost = document.querySelector(".frost");
+    var leaving = false;
+
+    if (frost) {
+      if (root.classList.contains("from-nav")) {
+        // страница открыта после перехода: занавес уже на экране, убираем
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            root.classList.add("nav-ready");
+            setTimeout(function () {
+              root.classList.remove("from-nav", "nav-ready");
+              try { sessionStorage.removeItem("yg-nav"); } catch (e) {}
+            }, 520);
+          });
+        });
+      }
+    }
 
     document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
+
       var href = a.getAttribute("href");
-      if (!href || href.charAt(0) === "#" || a.target === "_blank") return;
-      if (/^(https?:)?\/\//.test(href) && a.host !== location.host) return;
+      if (!href || href.charAt(0) === "#") return;
+      if (a.target && a.target !== "_self") return;
       if (a.hasAttribute("download")) return;
+      if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+      if (a.host && a.host !== location.host) return;
+      if (leaving) { e.preventDefault(); return; }
 
       e.preventDefault();
-      layer.style.opacity = "1";
-      setTimeout(function () { location.href = href; }, 210);
+      leaving = true;
+      try { sessionStorage.setItem("yg-nav", "1"); } catch (err) {}
+      root.classList.add("leaving");
+
+      setTimeout(function () {
+        location.href = a.href;
+      }, 230);
     });
 
-    window.addEventListener("pageshow", function () {
-      layer.style.opacity = "0";
+    // назад/вперёд из кэша: снимаем возможные классы
+    window.addEventListener("pageshow", function (ev) {
+      leaving = false;
+      if (ev.persisted) {
+        root.classList.remove("leaving", "from-nav", "nav-ready");
+      }
     });
   })();
 
-  /* ------------------------------ подсветка текущей главы в рельсе --- */
-  (function railState() {
-    var path = location.pathname.replace(/\/+$/, "");
-    var links = document.querySelectorAll(".rail__link");
-    Array.prototype.forEach.call(links, function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href === "./" && (path === "" || path === "/" || /\/index\.html$/.test(path))) {
-        a.classList.add("on");
+  /* ------------------------------------------------------------ меню --- */
+  (function menu() {
+    var burger = document.querySelector(".rail__burger");
+    var panel = document.querySelector(".menu");
+    if (!burger || !panel) return;
+
+    function close() {
+      panel.classList.remove("open");
+      burger.classList.remove("open");
+      document.body.classList.remove("menu-open");
+    }
+
+    burger.addEventListener("click", function () {
+      var willOpen = !panel.classList.contains("open");
+      panel.classList.toggle("open", willOpen);
+      burger.classList.toggle("open", willOpen);
+      document.body.classList.toggle("menu-open", willOpen);
+    });
+
+    panel.addEventListener("click", function (e) {
+      if (e.target === panel) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+  })();
+
+  /* ------------------------------------------------------ курсор «лёд» --- */
+  (function cursor() {
+    if (reduce) return;
+    if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
+
+    var dot = document.createElement("div");
+    dot.className = "cursor cursor--dot";
+    var ring = document.createElement("div");
+    ring.className = "cursor cursor--ring";
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var rx = mx, ry = my;
+    var shown = false;
+
+    document.addEventListener("mousemove", function (e) {
+      if (!shown) { shown = true; root.classList.add("cursor-on"); }
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0) translate(-50%,-50%)";
+    }, { passive: true });
+
+    (function loop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = "translate3d(" + rx.toFixed(2) + "px," + ry.toFixed(2) + "px,0) translate(-50%,-50%)";
+      requestAnimationFrame(loop);
+    })();
+
+    var hot = "a, button, summary, .idx, .rail__link, .chips a";
+    document.addEventListener("mouseover", function (e) {
+      if (e.target.closest && e.target.closest(hot)) {
+        dot.classList.add("cursor--hot");
+        ring.classList.add("cursor--hot");
       }
+    });
+    document.addEventListener("mouseout", function (e) {
+      if (e.target.closest && e.target.closest(hot)) {
+        dot.classList.remove("cursor--hot");
+        ring.classList.remove("cursor--hot");
+      }
+    });
+
+    document.addEventListener("mousedown", function () {
+      ring.classList.add("cursor--press");
+      var burst = document.createElement("div");
+      burst.className = "cursor-burst";
+      burst.style.left = mx + "px";
+      burst.style.top = my + "px";
+      document.body.appendChild(burst);
+      setTimeout(function () { burst.remove(); }, 620);
+    });
+
+    document.addEventListener("mouseup", function () {
+      ring.classList.remove("cursor--press");
     });
   })();
 })();

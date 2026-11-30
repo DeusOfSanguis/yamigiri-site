@@ -724,3 +724,143 @@ hr{
   .reveal{ opacity: 1; transform: none; }
   #snow{ display: none; }
 }
+
+/* ======================= переход «иней» ======================= */
+.frost{
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 42%, #f4fcff 0%, #bfe8ff 32%, #4a7d9c 66%, #050a14 100%);
+  transition: opacity .24s ease;
+}
+html.leaving .frost{ opacity: 1; }
+html.from-nav .frost{ opacity: 1; transition: none; }
+html.from-nav.nav-ready .frost{ opacity: 0; transition: opacity .5s ease; }
+
+/* ======================= курсор «лёд» ======================= */
+.cursor{
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 120;
+  will-change: transform;
+}
+.cursor--dot{
+  opacity: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #e6f7ff;
+  box-shadow: 0 0 14px 3px rgba(191,232,255,.55);
+  transition: width .18s ease, height .18s ease, background .18s ease;
+}
+.cursor--ring{
+  opacity: 0;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(191,232,255,.32);
+  transition: width .25s ease, height .25s ease, border-color .25s ease;
+}
+.cursor--hot.cursor--dot{ width: 9px; height: 9px; background: #ffffff; }
+.cursor--hot.cursor--ring{ width: 48px; height: 48px; border-color: rgba(226,203,154,.7); }
+.cursor--press.cursor--ring{ width: 24px; height: 24px; border-color: rgba(226,203,154,.95); }
+
+.cursor-burst{
+  position: fixed;
+  z-index: 119;
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(191,232,255,.85);
+  pointer-events: none;
+  animation: burst .6s ease-out forwards;
+}
+@keyframes burst{
+  from{ transform: scale(.4); opacity: .9; }
+  to{ transform: scale(9); opacity: 0; }
+}
+
+html.cursor-on .cursor--dot,
+html.cursor-on .cursor--ring{ opacity: 1; }
+
+html.cursor-on,
+html.cursor-on a,
+html.js-cursor button,
+html.js-cursor summary{ cursor: none; }
+
+/* ======================= меню на мобиле ======================= */
+.rail__burger{ display: none; }
+
+.menu{
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  display: none;
+  padding: 86px 22px 40px;
+  overflow-y: auto;
+  background: rgba(4,8,14,.97);
+  backdrop-filter: blur(12px);
+}
+.menu.open{ display: block; animation: menuIn .28s ease both; }
+@keyframes menuIn{ from{ opacity: 0; } to{ opacity: 1; } }
+
+.menu__cap{
+  margin: 0 0 18px;
+  font-size: 10.5px;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: rgba(226,203,154,.7);
+}
+.menu__list{ display: grid; }
+.menu__list .rail__link{
+  padding: 15px 2px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 23px;
+  letter-spacing: .01em;
+  color: rgba(234,246,255,.82);
+}
+.menu__list .rail__link b{ font-size: 11px; }
+.menu__list .rail__link i{ font-size: 18px; opacity: .4; }
+.menu__list .rail__link.on{ box-shadow: none; background: none; color: #fff; }
+.menu__list .rail__link.on b{ color: var(--gold); }
+
+.menu__foot{
+  margin: 26px 0 0;
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(191,232,255,.3);
+}
+
+body.menu-open{ overflow: hidden; }
+
+@media (max-width: 860px){
+  .rail__nav{ display: none; }
+
+  .rail__burger{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    width: 40px; height: 40px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(191,232,255,.04);
+  }
+  .rail__burger span{
+    display: block;
+    height: 1px;
+    background: rgba(234,246,255,.75);
+    transition: transform .3s var(--ease), opacity .3s var(--ease);
+  }
+  .rail__burger.open span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+  .rail__burger.open span:nth-child(2){ opacity: 0; }
+  .rail__burger.open span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+}
