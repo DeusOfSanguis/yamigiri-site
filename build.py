@@ -277,9 +277,9 @@ def render_hero(page, data, prefix="", kind="site", compact=False):
         # Кнопки «Познать тьму» и «Иерархия» на обложке не нужны — убраны.
         kanji = (
             '<div class="hero__kanji">'
-            '<span class="v">鬼ノ契約</span>'
+            '<span class="v">永遠の楽園</span>'
             '<span class="line"></span>'
-            '<span class="t">клятва демона</span>'
+            '<span class="t">вечный рай</span>'
             "</div>"
         )
         cue = '<a class="hero__cue" href="#faction" aria-label="Дальше"><span aria-hidden="true">﹀</span></a>'
@@ -522,7 +522,7 @@ def render_footer(data, current_page):
         "</div>"
         '<div class="footer__bot">'
         f'<p>© <span data-year>2026</span> {html.escape(site["name"])}. Сайт фракции демонов.</p>'
-        "<p>鬼 · 血 · 月</p>"
+        "<p>鬼 · 蓮 · 氷</p>"
         "</div>"
         "</div></footer>"
     )
@@ -531,12 +531,12 @@ def render_footer(data, current_page):
 def render_preloader():
     return (
         '<div class="preloader">'
-        '<span class="preloader__kanji">血</span>'
+        '<span class="preloader__kanji">蓮</span>'
         '<div class="preloader__bar">'
-        '<div class="preloader__row"><span>Возгордись</span><b data-count>0%</b></div>'
+        '<div class="preloader__row"><span>Вечный Рай</span><b data-count>0%</b></div>'
         '<div class="preloader__track"><div class="preloader__fill"></div></div>'
         "</div>"
-        '<span class="preloader__foot">своей расой, своей кровью</span>'
+        '<span class="preloader__foot">лёд, лотос и вечность</span>'
         "</div>"
     )
 
@@ -548,7 +548,7 @@ def render_veil(sig=""):
     уходит вверх и открывает новую страницу. Без JS штору убирает CSS-анимация
     в html.veil-cover.
     """
-    sig = (sig or "").strip() or "血"
+    sig = (sig or "").strip() or "蓮"
     # Ломаная кромка вместо волны: острые «клыки» тянутся вслед за шторой.
     edge_points = [
         (0, 78), (42, 66), (74, 61), (104, 17), (125, 73),
