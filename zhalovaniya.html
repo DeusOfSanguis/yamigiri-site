@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Жалования — Ямигири</title>
+	<meta name="description" content="Ямигири — отряд демонов-культистов Культа Вечного Рая.">
+	<meta name="theme-color" content="#04060b">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;600;700&display=swap">
+	<link rel="stylesheet" href="assets/style.css?v=9">
+</head>
+<body class="">
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="nav">
+	<div class="nav__in">
+		<a class="nav__logo" href="index.html"><span class="nav__drop">闇</span>Ямигири</a>
+		<nav class="nav__seals nav__seals--wide">
+			<a class="seal" href="index.html">Отряд</a>
+			<a class="seal" href="ierarhiya.html">Иерархия</a>
+			<a class="seal" href="shramy.html">Шрамы</a>
+			<a class="seal" href="lotosy.html">Лотосы</a>
+			<a class="seal" href="blagosloveniya.html">Благословения</a>
+			<a class="seal seal--on" href="zhalovaniya.html">Жалования</a>
+			<a class="seal" href="meropriyatiya.html">Мероприятия</a>
+			<a class="seal" href="travy.html">Травы</a>
+			<a class="seal" href="molitvy.html">Молитвы</a>
+			<a class="seal" href="magiya-krovi.html">Магия крови</a>
+			<a class="seal" href="otnosheniya.html">Отношения</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+
+	<section class="page-hero">
+		<div class="page-hero__in">
+			<h1>Жалования культа</h1>
+			<div class="page-hero__glyph">╾ 行 ☖ 事 ╾</div>
+			<p class="page-hero__lead">Жалования зависят от 4 параметров: наличие благословений, посещение мероприятий, звание во внут. иерархии, сбор и передача руководству культа различных трав ( цены за сбор трав указаны в &quot;энциклопедии трав&quot;)</p>
+		</div>
+	</section>
+	<section class="section" id="salary">
+		<div class="sh reveal">
+			<span class="sh__num">01</span>
+			<h2>Жалование по должностям</h2>
+			<span class="sh__line"></span>
+		</div>
+		<div class="table-wrap reveal">
+			<table class="table">
+				<thead><tr><th>Должность</th><th>Жалование</th></tr></thead>
+				<tbody>
+				<tr><td>Апостол ( КМД- Отряда)</td><td>100к</td></tr>
+				<tr><td>Архиепископ ( Зам.КМД)</td><td>80к</td></tr>
+				<tr><td>Инквизитор (Старшие храмовники)</td><td>70к</td></tr>
+				<tr><td>Храмовник (Элитная гвардия Культа)</td><td>60к</td></tr>
+				<tr><td>Жрец (Ср. Состав Культа)</td><td>40к</td></tr>
+				<tr><td>Послушник (Мл. Состав Культа)</td><td>30к</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="note reveal">За каждое полученное благословение демон пассивно получает +10к к зп</p>
+	</section>
+	<section class="section" id="events">
+		<div class="sh reveal">
+			<span class="sh__num">02</span>
+			<h2>Мероприятия</h2>
+			<span class="sh__line"></span>
+		</div>
+		<div class="cards cards--2">
+			<article class="card reveal" data-delay="60">
+				<h3 class="card__t">Посещение мероприятия</h3>
+				<p class="card__d">40к за каждое посещённое мероприятие.</p>
+			</article>
+			<article class="card reveal" data-delay="120">
+				<h3 class="card__t">Проведение мероприятия</h3>
+				<p class="card__d">80к за каждое проведённое + 1 благословение за каждые 5.</p>
+			</article>
+		</div>
+		<p class="note reveal">P.s - каждый член Культа уполномочен проводить на неделе мероприятия из списка мероприятий не более 1 раза ( т.е, если член культа провел воскресное служение, то второй раз он уже не может провести его на этой неделе).</p>		<p class="note reveal">Любое событие, не описанное в канале мероприятий культа классифицируется как тренировка или ивент, в зависимости от масштабов и также не может проводиться более 1 раза в неделю конкретным культистом.</p>		<p class="note reveal">Если человек не посетил ни 1-го мероприятия на неделе, он не получает зп за внут. иерархию и благословения.</p>
+	</section>
+</main>
+
+<footer class="foot">
+	<div class="foot__seal">楽</div>
+	<div class="foot__title">Культ Вечного Рая</div>
+	<div class="foot__note">Отряд Ямигири · yamigiri.bloodpact.su</div>
+</footer>
+
+<script src="assets/app.js?v=9" defer></script>
+</body>
+</html>
