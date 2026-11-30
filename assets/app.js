@@ -220,62 +220,74 @@
     });
   })();
 
-  /* ------------------------------------------------------ курсор «лёд» --- */
+  /* -------------------------------------------------- курсор-снежинка --- */
   (function cursor() {
     if (reduce) return;
     if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
 
-    var dot = document.createElement("div");
-    dot.className = "cursor cursor--dot";
-    var ring = document.createElement("div");
-    ring.className = "cursor cursor--ring";
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
+    var SPOKE = '<g stroke="currentColor" stroke-width="1" stroke-linecap="round">' +
+      [0, 60, 120, 180, 240, 300].map(function (a) {
+        return '<line x1="12" y1="12" x2="12" y2="2.6" transform="rotate(' + a + ' 12 12)"/>';
+      }).join("") + "</g>" +
+      '<g stroke="currentColor" stroke-width=".8" stroke-linecap="round" opacity=".85">' +
+      [0, 60, 120, 180, 240, 300].map(function (a) {
+        return '<path d="M12 5.4 L9.6 7.2 M12 5.4 L14.4 7.2" transform="rotate(' + a + ' 12 12)"/>';
+      }).join("") + "</g>";
+
+    var cur = document.createElement("div");
+    cur.className = "cur";
+    cur.innerHTML =
+      '<div class="cur__halo"></div>' +
+      '<div class="cur__wrap">' +
+      '<svg class="cur__snow" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + SPOKE + "</svg>" +
+      "</div>";
+    document.body.appendChild(cur);
 
     var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    var rx = mx, ry = my;
-    var shown = false;
+    var cx = mx, cy = my, shown = false;
 
     document.addEventListener("mousemove", function (e) {
       if (!shown) { shown = true; root.classList.add("cursor-on"); }
       mx = e.clientX;
       my = e.clientY;
-      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0) translate(-50%,-50%)";
     }, { passive: true });
 
     (function loop() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      ring.style.transform = "translate3d(" + rx.toFixed(2) + "px," + ry.toFixed(2) + "px,0) translate(-50%,-50%)";
+      cx += (mx - cx) * 0.22;
+      cy += (my - cy) * 0.22;
+      cur.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
       requestAnimationFrame(loop);
     })();
 
-    var hot = "a, button, summary, .idx, .rail__link, .chips a";
+    var hot = "a, button, summary, .idx, .rail__link, .chips a, .mooncol, .acc__head";
     document.addEventListener("mouseover", function (e) {
-      if (e.target.closest && e.target.closest(hot)) {
-        dot.classList.add("cursor--hot");
-        ring.classList.add("cursor--hot");
-      }
+      if (e.target.closest && e.target.closest(hot)) cur.classList.add("cur--hot");
     });
     document.addEventListener("mouseout", function (e) {
-      if (e.target.closest && e.target.closest(hot)) {
-        dot.classList.remove("cursor--hot");
-        ring.classList.remove("cursor--hot");
-      }
+      if (e.target.closest && e.target.closest(hot)) cur.classList.remove("cur--hot");
     });
+
+    function flake(x, y, angle) {
+      var el = document.createElement("div");
+      el.className = "cur-flake";
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none">' + SPOKE + "</svg>";
+      document.body.appendChild(el);
+      var dist = 26 + Math.random() * 34;
+      var dx = Math.cos(angle) * dist;
+      var dy = Math.sin(angle) * dist;
+      requestAnimationFrame(function () {
+        el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) rotate(" + (angle * 57.3).toFixed(0) + "deg) scale(.4)";
+        el.style.opacity = "0";
+      });
+      setTimeout(function () { el.remove(); }, 800);
+    }
 
     document.addEventListener("mousedown", function () {
-      ring.classList.add("cursor--press");
-      var burst = document.createElement("div");
-      burst.className = "cursor-burst";
-      burst.style.left = mx + "px";
-      burst.style.top = my + "px";
-      document.body.appendChild(burst);
-      setTimeout(function () { burst.remove(); }, 620);
-    });
-
-    document.addEventListener("mouseup", function () {
-      ring.classList.remove("cursor--press");
+      for (var i = 0; i < 6; i++) {
+        flake(mx, my, (Math.PI * 2 / 6) * i + Math.random() * 0.4);
+      }
     });
   })();
 })();
