@@ -1,5 +1,8 @@
 # Ямигири — сайт отряда Культа Вечного Рая
 
+**Живёт здесь: https://yamigiri.bloodpact.su/**
+Репозиторий: `DeusOfSanguis/yamigiri-site` (ветка `main`, GitHub Pages, HTTPS enforced).
+
 Статика, собирается из JSON. Никаких зависимостей, кроме Python 3.
 
 ```
