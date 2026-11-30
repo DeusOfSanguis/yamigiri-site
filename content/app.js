@@ -194,7 +194,7 @@
 
   /* ------------------------------------------------------------ меню --- */
   (function menu() {
-    var burger = document.querySelector(".rail__burger");
+    var burger = document.querySelector(".top__burger");
     var panel = document.querySelector(".menu");
     if (!burger || !panel) return;
 

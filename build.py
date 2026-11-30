@@ -103,29 +103,33 @@ def nav(page_list, current, prefix=""):
     return "\n      ".join(items)
 
 
-def rail(data, current, prefix=""):
+def topbar(data, current, prefix=""):
     site = data["site"]
-    links = nav(data["pages"], current, prefix)
-    return f"""<aside class="rail">
-  <a class="rail__mark" href="./">
-    <span class="rail__kanji">闇</span>
-    <span class="rail__name">{esc(site.get("home_label") or "Ямигири")}</span>
-    <span class="rail__sub">Культ Вечного Рая</span>
+    items = []
+    for i, p in enumerate(data["pages"], start=1):
+        on = p["slug"] == current["slug"]
+        href = "./" if p["slug"] == "index" else f"{prefix}{p['slug']}/"
+        label = p.get("nav") or ("Главная" if p["slug"] == "index" else p["title"])
+        items.append(
+            f'<a class="top__link{" on" if on else ""}" href="{href}"'
+            + (' aria-current="page"' if on else "")
+            + f'><b>{i:02d}</b><span>{esc(label)}</span></a>'
+        )
+    links = "\n      ".join(items)
+    return f"""<header class="top">
+  <a class="top__mark" href="./">
+    <span class="top__kanji">闇</span>
+    <span class="top__name">{esc(site.get("home_label") or "Ямигири")}</span>
   </a>
 
-  <nav class="rail__nav" aria-label="Главы">
+  <nav class="top__nav" aria-label="Главы">
       {links}
   </nav>
 
-  <button class="rail__burger" type="button" aria-label="Открыть главы" aria-expanded="false">
+  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
-
-  <div class="rail__foot">
-    <span>蓮 · 氷 · 月</span>
-    <span>{esc(site.get("domain"))}</span>
-  </div>
-</aside>
+</header>
 
 <div class="menu" role="dialog" aria-label="Главы">
   <p class="menu__cap">Главы</p>
@@ -200,7 +204,7 @@ def document(data, page, body, css_link, js_link, body_class=""):
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="frost" aria-hidden="true"></div>
 
-{rail(data, page, "" if page["slug"] == "index" else "../")}
+{topbar(data, page, "" if page["slug"] == "index" else "../")}
 <main class="sheet">
 {body}
 <footer class="foot">
