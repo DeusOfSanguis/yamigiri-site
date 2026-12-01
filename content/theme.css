@@ -1,24 +1,24 @@
 /* ============================================================================
-   Ямигири — тема «Текст»
-   Только текст и типографика: обсидиан, кровь-кармин, золото.
-   Нет каркасных затей: ни снега, ни занавеса, ни рельса, ни аккордеонов —
-   свиток главы целиком это читаемый текст.
+   Ямигири — тема «Доума»
+   Кровь и лёд высшей луны: холодный обсидиан, доминирующий кармин,
+   ледяное серебро текста, печать кровной луны. Текст-only каркас.
    ========================================================================== */
 
 /* ---------------- токены ---------------- */
 :root {
-  --bg:        #0b0808;
-  --bg-2:      #0f0c0c;
-  --panel:     rgba(233, 221, 199, 0.03);
-  --line:      rgba(201, 162, 74, 0.17);
-  --line-2:    rgba(201, 162, 74, 0.38);
-  --ink:       #e9ddc7;
-  --ink-dim:   #cfc0a4;
-  --muted:     #9c8d76;
-  --gold:      #c9a24a;
-  --gold-bri:  #e5c77a;
-  --blood:     #8f1220;
-  --blood-bri: #b3202f;
+  --bg:        #0a0c10;
+  --bg-2:      #0d1015;
+  --panel:     rgba(216, 228, 234, 0.03);
+  --line:      rgba(160, 18, 38, 0.28);
+  --line-2:    rgba(160, 18, 38, 0.52);
+  --ink:       #d8e4ea;
+  --ink-dim:   #b9c7d2;
+  --muted:     #8b9aa6;
+  --blood:     #8a1020;
+  --blood-bri: #c01e34;
+  --blood-glow: rgba(192, 30, 52, 0.42);
+  --ice:       #9fb6c4;
+  --ice-bri:   #e4eef4;
   --ff-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --ff-body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --maxw: 740px;
@@ -36,17 +36,18 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% -6%, rgba(143, 18, 32, 0.13), transparent 72%),
-    radial-gradient(ellipse 50% 30% at 92% 2%, rgba(201, 162, 74, 0.06), transparent 70%),
+    radial-gradient(ellipse 88% 46% at 50% -6%, rgba(192, 30, 52, 0.22), transparent 72%),
+    radial-gradient(ellipse 55% 30% at 88% 2%, rgba(120, 150, 175, 0.07), transparent 70%),
+    radial-gradient(ellipse 55% 30% at 6% 2%, rgba(120, 150, 175, 0.05), transparent 70%),
     linear-gradient(180deg, var(--bg-2), var(--bg) 45%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-a { color: var(--gold-bri); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
-::selection { background: var(--blood); color: var(--gold-bri); }
-:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+a { color: var(--ice-bri); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--blood-bri); }
+::selection { background: var(--blood); color: var(--ice-bri); }
+:focus-visible { outline: 1px solid var(--blood-bri); outline-offset: 3px; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
@@ -63,22 +64,51 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   z-index: 60;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px 24px;
   padding: 16px clamp(18px, 5vw, 44px);
-  background: linear-gradient(180deg, rgba(11, 8, 8, 0.94), rgba(11, 8, 8, 0.8));
+  background: linear-gradient(180deg, rgba(10, 12, 16, 0.95), rgba(10, 12, 16, 0.82));
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
-.top__mark { display: flex; align-items: baseline; gap: 12px; color: var(--ink); }
+.top__mark { display: flex; align-items: center; gap: 14px; color: var(--ink); }
+
+/* печать кровной луны Доумы */
+.top__crest {
+  position: relative;
+  display: inline-block;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(192, 30, 52, 0.85), rgba(138, 16, 32, 0.35) 55%, rgba(10, 12, 16, 0.9) 78%);
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 12, 16, 0.65),
+    0 0 22px var(--blood-glow);
+  flex: none;
+}
+.top__crest::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.62em;
+  width: 0.5em;
+  height: 0.72em;
+  background: var(--blood-bri);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--blood-glow);
+}
 .top__name {
   font-family: var(--ff-display);
   font-weight: 700;
   font-size: 1.3rem;
   letter-spacing: 0.22em;
-  color: var(--gold-bri);
+  color: var(--ice-bri);
 }
 .top__cult {
   font-size: 0.68rem;
@@ -105,13 +135,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-family: var(--ff-display);
   font-weight: 600;
   font-size: 0.78rem;
-  color: var(--blood-bri);
+  color: var(--ice);
 }
-.top__link:hover { color: var(--ink); text-decoration: none; }
+.top__link:hover { color: var(--ice-bri); text-decoration: none; }
 .top__link.on {
-  color: var(--gold-bri);
-  box-shadow: inset 0 -8px 0 -7px var(--gold);
+  color: var(--ice-bri);
+  box-shadow: inset 0 -8px 0 -7px var(--blood-bri);
 }
+.top__link.on b { color: var(--blood-bri); }
 
 /* ---------------- свиток ---------------- */
 .sheet {
@@ -133,7 +164,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 0.72rem;
   letter-spacing: 0.5em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--blood-bri);
 }
 .hero__title {
   margin: 0 0 26px;
@@ -142,8 +173,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: clamp(3rem, 9vw, 5.2rem);
   line-height: 1.05;
   letter-spacing: 0.14em;
-  color: var(--ink);
-  text-shadow: 0 4px 36px rgba(143, 18, 32, 0.5);
+  color: var(--ice-bri);
+  text-shadow: 0 4px 36px rgba(192, 30, 52, 0.4);
 }
 .hero__title .w { display: inline-block; }
 .hero__lead {
@@ -157,7 +188,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 0.76rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--blood-bri);
 }
 .hero__cap {
   margin: 0 0 14px;
@@ -181,21 +212,22 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   gap: 14px;
   padding: 13px 4px;
   color: var(--ink-dim);
-  transition: color .25s, padding-left .25s var(--ease);
+  transition: color .25s, padding-left .25s var(--ease, cubic-bezier(.22, .61, .36, 1));
 }
 .chapters a b {
   font-family: var(--ff-display);
   font-weight: 600;
   font-size: 0.85rem;
-  color: var(--blood-bri);
+  color: var(--ice);
   flex: none;
   width: 1.8em;
 }
 .chapters a:hover {
-  color: var(--gold-bri);
+  color: var(--ice-bri);
   text-decoration: none;
   padding-left: 12px;
 }
+.chapters a:hover b { color: var(--blood-bri); }
 
 /* ---------------- заголовок внутренней страницы ---------------- */
 .page {
@@ -208,7 +240,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 0.72rem;
   letter-spacing: 0.5em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--blood-bri);
 }
 .page__title {
   margin: 0;
@@ -217,7 +249,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: clamp(2.2rem, 6vw, 3.4rem);
   line-height: 1.15;
   letter-spacing: 0.05em;
-  color: var(--ink);
+  color: var(--ice-bri);
 }
 .page__rule {
   display: block;
@@ -244,8 +276,8 @@ section + section { border-top: 1px solid var(--line); }
   text-transform: uppercase;
   color: var(--muted);
 }
-.h-kanji { color: var(--gold); font-family: var(--ff-display); font-size: 0.95em; }
-.h-num { color: var(--blood-bri); font-family: var(--ff-display); font-weight: 600; }
+.h-kanji { color: var(--blood-bri); font-family: var(--ff-display); font-size: 0.95em; }
+.h-num { color: var(--ice); font-family: var(--ff-display); font-weight: 600; }
 
 h2 {
   margin: 0 0 24px;
@@ -254,7 +286,7 @@ h2 {
   font-size: clamp(1.65rem, 4vw, 2.1rem);
   line-height: 1.25;
   letter-spacing: 0.04em;
-  color: var(--gold-bri);
+  color: var(--blood-bri);
 }
 h3 {
   margin: 34px 0 12px;
@@ -262,16 +294,16 @@ h3 {
   font-weight: 600;
   font-size: 1.28rem;
   letter-spacing: 0.03em;
-  color: var(--ink);
+  color: var(--ice-bri);
 }
 h3:first-child { margin-top: 0; }
-h3 .h-num { margin-right: 10px; font-size: 0.78em; letter-spacing: 0.14em; }
+h3 .h-num { margin-right: 10px; font-size: 0.78em; letter-spacing: 0.14em; color: var(--ice); }
 h4 {
   margin: 28px 0 10px;
   font-family: var(--ff-display);
   font-weight: 600;
   font-size: 1.08rem;
-  color: var(--gold);
+  color: var(--ice);
 }
 h4:first-child { margin-top: 0; }
 
@@ -309,13 +341,13 @@ p:last-child { margin-bottom: 0; }
   font-weight: 600;
   font-size: 0.88rem;
   letter-spacing: 0.12em;
-  color: var(--blood-bri);
+  color: var(--ice);
 }
-.kv b { font-weight: 600; color: var(--ink); }
+.kv b { font-weight: 600; color: var(--ice-bri); }
 .kv-val {
   font-size: 0.9rem;
   letter-spacing: 0.02em;
-  color: var(--gold);
+  color: var(--blood-bri);
   text-align: right;
 }
 
@@ -325,7 +357,7 @@ li { margin-bottom: 0.5em; }
 li:last-child { margin-bottom: 0; }
 ul li::marker { color: var(--blood-bri); }
 ol li::marker {
-  color: var(--gold);
+  color: var(--ice);
   font-family: var(--ff-display);
   font-weight: 600;
 }
@@ -334,16 +366,16 @@ ol li::marker {
 blockquote.note {
   margin: 1.6em 0;
   padding: 12px 18px 12px 22px;
-  border-left: 2px solid var(--blood);
+  border-left: 2px solid var(--blood-bri);
   border-radius: 0 6px 6px 0;
-  background: rgba(143, 18, 32, 0.07);
+  background: rgba(192, 30, 52, 0.09);
   font-size: 0.94rem;
   font-style: italic;
   color: var(--ink-dim);
 }
-blockquote.note--exception { border-left-color: var(--gold); background: rgba(201, 162, 74, 0.08); }
-blockquote.note--addition { border-left-color: var(--blood-bri); background: rgba(143, 18, 32, 0.1); }
-blockquote.note--example { border-left-color: var(--line-2); background: rgba(201, 162, 74, 0.05); }
+blockquote.note--exception { border-left-color: var(--ice); background: rgba(159, 182, 196, 0.07); }
+blockquote.note--addition { border-left-color: var(--blood); background: rgba(192, 30, 52, 0.13); }
+blockquote.note--example { border-left-color: var(--line-2); background: rgba(159, 182, 196, 0.05); }
 
 /* чёрный список */
 ul.banlist {
@@ -352,14 +384,14 @@ ul.banlist {
   list-style: none;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(92, 10, 20, 0.1);
+  background: rgba(138, 16, 32, 0.12);
 }
 ul.banlist li {
   position: relative;
   padding: 4px 0;
   margin: 0;
   color: var(--ink-dim);
-  border-bottom: 1px dashed rgba(201, 162, 74, 0.14);
+  border-bottom: 1px dashed rgba(159, 182, 196, 0.14);
 }
 ul.banlist li:last-child { border-bottom: 0; }
 ul.banlist li::before {
@@ -380,7 +412,7 @@ ul.banlist li::before {
   letter-spacing: 0.05em;
   font-size: 0.92rem;
 }
-.btn--ghost { color: var(--gold-bri); }
+.btn--ghost { color: var(--ice-bri); }
 .chips a, .chips .btn {
   padding: 4px 0;
   border-bottom: 1px solid var(--line-2);
@@ -412,8 +444,8 @@ hr {
 .foot__kanji {
   font-family: var(--ff-display);
   letter-spacing: 0.4em;
-  color: var(--gold);
-  opacity: 0.75;
+  color: var(--blood-bri);
+  opacity: 0.85;
 }
 
 /* ---------------- лёгкое проявление (только для блоков админки) ---------------- */
@@ -426,19 +458,17 @@ hr {
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------------- совместимость: вставки из админки ---------------- */
-/* Конструктор блоков админки может добавить старые компоненты —
-   чтобы они не выглядели сломанными, стиль дан по простому правилу. */
 .shead { margin: 0 0 24px; }
 .shead__kanji, .shead__num {
   font-family: var(--ff-display);
-  color: var(--blood-bri);
+  color: var(--ice);
 }
 .shead__title {
   margin: 0 0 24px;
   font-family: var(--ff-display);
   font-weight: 700;
   font-size: clamp(1.65rem, 4vw, 2.1rem);
-  color: var(--gold-bri);
+  color: var(--blood-bri);
 }
 .shead__line { display: block; height: 1px; background: var(--line); margin-bottom: 24px; }
 .acc { display: grid; gap: 12px; }
@@ -451,10 +481,10 @@ hr {
 .acc__item[open] { border-color: var(--line-2); }
 .acc__head { cursor: pointer; list-style: none; }
 .acc__head::-webkit-details-marker { display: none; }
-.acc__num { color: var(--blood-bri); font-family: var(--ff-display); margin-right: 10px; font-size: 0.85em; }
-.acc__title { font-family: var(--ff-display); font-weight: 600; font-size: 1.1rem; color: var(--ink); }
+.acc__num { color: var(--ice); font-family: var(--ff-display); margin-right: 10px; font-size: 0.85em; }
+.acc__title { font-family: var(--ff-display); font-weight: 600; font-size: 1.1rem; color: var(--ice-bri); }
 .acc__short { color: var(--muted); font-style: italic; font-size: 0.86rem; margin-left: 10px; }
-.acc__plus { float: right; color: var(--gold); }
+.acc__plus { float: right; color: var(--blood-bri); }
 .acc__body { padding-top: 12px; }
 .moons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin: 1.2em 0; }
 .mooncol { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; background: var(--panel); }
@@ -468,8 +498,8 @@ hr {
   border-top: 1px solid var(--line);
 }
 .moonrow:last-child { border-bottom: 1px solid var(--line); }
-.moonrow .num { color: var(--blood-bri); font-family: var(--ff-display); font-size: 0.88rem; }
-.moonrow .val { color: var(--gold); font-size: 0.9rem; text-align: right; }
+.moonrow .num { color: var(--ice); font-family: var(--ff-display); font-size: 0.88rem; }
+.moonrow .val { color: var(--blood-bri); font-size: 0.9rem; text-align: right; }
 
 /* ---------------- респонв ---------------- */
 @media (max-width: 720px) {
