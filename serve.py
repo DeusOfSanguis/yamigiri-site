@@ -107,10 +107,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8769
-    print(f"Сайт:   http://127.0.0.1:{port}/")
-    print(f"Админка: http://127.0.0.1:{port}/admin/")
+    host = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+    print(f"Сайт:   http://{host}:{port}/")
+    print(f"Админка: http://{host}:{port}/admin/")
     print("Ctrl+C — остановить")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

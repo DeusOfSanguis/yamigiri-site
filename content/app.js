@@ -1,312 +1,271 @@
-/* =========================================================================
-   ЯМИГИРИ — скрипты каркаса
-   Снег, проявление блоков, переход «иней» без мерцания, меню-панель,
-   ледяной курсор с откликом на клик.
-   ========================================================================= */
+/* ============================================================================
+   Ямигири — интерактив темы «Тьма обряда»
+   Остины-искры · проявление секций · аккордеоны · занавес перехода · курсор.
+   ========================================================================== */
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
 
-  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ------------------------------------------------------------ снег --- */
-  (function snow() {
-    if (reduce) return;
-    var canvas = document.getElementById("snow");
+  /* ---------------- иконки-печати ---------------- */
+  var ICONS = {
+    crown: '<path d="M3 18h18l-1.5-9.2 3.6 3.2L12 6l-3.1 6 3.6-3.2L3 18zm-1.5 2h15v1.6H1.5V20z"/>',
+    drops: '<path d="M12 3s6 6.4 6 10.2a6 6 0 0 1-12 0C6 9.4 12 3 12 3z"/>',
+    flame: '<path d="M12 2c1.5 4.3-1 5.8-2.3 7.4C8.3 11.4 7 13.2 7 15.5A5 5 0 0 0 17 15.2c0-2.6-1.4-4.7-3.2-6.3C12.9 7.4 12.4 4.2 12 2z"/>',
+    medal: '<path d="M12 2a5.8 5.8 0 0 0-3.5 10.5l-1.4 4.9 5.9-2.4 5.9 2.4-1.4-4.9A5.8 5.8 0 0 0 12 2zm0 2.1a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4z"/>',
+    shield: '<path d="M12 2 4 5.2v6c0 5 3.4 9.4 8 10.8 4.6-1.4 8-5.8 8-10.8v-6L12 2z"/>',
+    skull: '<path d="M12 2a5 5 0 0 0-4.6 7.4L5.3 12H3v1.7h2.4l.6 2.9H3V19h18v-2.4h-2.7l.6-2.9H21V12h-2.3L16.6 9.4A5 5 0 0 0 12 2zm-2.4 5.1a2.2 2.2 0 1 1 4.8 0 2.2 2.2 0 0 1-4.8 0z"/>',
+    moon: '<path d="M12.2 2a9.6 9.6 0 1 0 9.6 9.6A9.8 9.8 0 0 0 12.2 2z"/>'
+  };
+  function paintIcons() {
+    document.querySelectorAll(".ico[data-ico]").forEach(function (el) {
+      var name = el.getAttribute("data-ico");
+      var path = ICONS[name] || ICONS.moon;
+      if (el.dataset.done) return;
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + path + "</svg>";
+      el.dataset.done = "1";
+    });
+  }
+
+  /* ---------------- остины-искры ---------------- */
+  function startEmbers() {
+    if (reduceMotion) return;
+    var canvas = document.getElementById("embers");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var flakes = [];
-    var w = 0, h = 0, dpr = 1, last = 0;
+    var parts = [];
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      build();
+      var want = Math.min(90, Math.floor(W * H / 19000));
+      parts.length = 0;
+      for (var i = 0; i < want; i++) parts.push(spawn(true));
     }
-
-    function build() {
-      var count = Math.min(200, Math.round((w * h) / 16000));
-      flakes.length = 0;
-      for (var i = 0; i < count; i++) {
-        flakes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 0.7 + Math.random() * 2.1,
-          vy: 0.12 + Math.random() * 0.45,
-          vx: -0.1 + Math.random() * 0.2,
-          a: 0.18 + Math.random() * 0.5,
-          ph: Math.random() * Math.PI * 2,
-          sp: 0.2 + Math.random() * 0.8
-        });
-      }
+    function spawn(initial) {
+      var t = Math.random();
+      return {
+        x: Math.random() * W,
+        y: initial ? Math.random() * H : H + Math.random() * 40,
+        r: 0.6 + Math.random() * 1.8,
+        vy: -(0.14 + Math.random() * 0.5),
+        vx: (Math.random() - 0.5) * 0.22,
+        drift: Math.random() * Math.PI * 2,
+        driftSpeed: 0.004 + Math.random() * 0.012,
+        life: 0,
+        maxLife: 340 + Math.random() * 420,
+        crimson: t > 0.62
+      };
     }
-
-    function frame(now) {
-      if (!last) last = now;
-      var dt = Math.min(48, now - last) / 16.67;
-      last = now;
-
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.ph += 0.012 * f.sp * dt;
-        f.x += (f.vx + Math.sin(f.ph) * 0.32) * dt;
-        f.y += f.vy * dt;
-        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-        if (f.x < -8) f.x = w + 8;
-        if (f.x > w + 8) f.x = -8;
-
+    var running = true;
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.drift += p.driftSpeed;
+        p.x += p.vx + Math.sin(p.drift) * 0.28;
+        p.y += p.vy;
+        p.vy -= 0.0009;
+        p.life++;
+        if (p.y < -12 || p.life > p.maxLife) {
+          parts[i] = spawn(false);
+          continue;
+        }
+        var fade = Math.sin(Math.min(p.life / p.maxLife, 1) * Math.PI);
+        var color = p.crimson
+          ? "rgba(179, 32, 47," + (0.5 * fade).toFixed(3) + ")"
+          : "rgba(229, 199, 122," + (0.55 * fade).toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(216,242,255," + f.a + ")";
+        ctx.fillStyle = color;
+        ctx.arc(p.x, p.y, p.r * (0.7 + fade * 0.6), 0, Math.PI * 2);
         ctx.fill();
       }
       requestAnimationFrame(frame);
     }
-
-    var rt;
-    window.addEventListener("resize", function () {
-      clearTimeout(rt);
-      rt = setTimeout(resize, 180);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { running = false; }
+      else if (!running) { running = true; requestAnimationFrame(frame); }
     });
-
+    window.addEventListener("resize", resize);
     resize();
     requestAnimationFrame(frame);
-  })();
+  }
 
-  /* ------------------------------------------------- проявление блоков --- */
-  (function reveal() {
-    var sections = Array.prototype.slice.call(document.querySelectorAll(".s"));
-    var heads = Array.prototype.slice.call(document.querySelectorAll(".shead"));
-    var listed = Array.prototype.slice.call(document.querySelectorAll(".acc__item, .mooncol, .page, .hero__in"));
-
-    sections.forEach(function (el, i) {
-      el.classList.add("reveal");
-      el.style.transitionDelay = Math.min(i * 40, 160) + "ms";
-    });
-    heads.forEach(function (el) { el.classList.add("reveal"); });
-    listed.forEach(function (el) { el.classList.add("reveal"); });
-
-    var all = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-
-    if (reduce || !("IntersectionObserver" in window)) {
-      all.forEach(function (el) { el.classList.add("in"); });
+  /* ---------------- проявление при прокрутке ---------------- */
+  function startReveals() {
+    var targets = document.querySelectorAll(".reveal, .mask");
+    if (!targets.length) return;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("is-in"); });
       return;
     }
-
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach(function (el) { io.observe(el); });
 
-    all.forEach(function (el) { io.observe(el); });
-  })();
+    var heroTitle = document.querySelector(".hero__title");
+    if (heroTitle) {
+      requestAnimationFrame(function () { heroTitle.classList.add("is-in"); });
+    }
+  }
 
-  /* ------------------------------------------- заголовок по словам --- */
-  (function titleIn() {
-    var title = document.querySelector(".hero__title");
-    if (!title || reduce) return;
-    var words = title.querySelectorAll(".w");
-    Array.prototype.forEach.call(words, function (w, i) {
-      w.style.opacity = "0";
-      w.style.transform = "translateY(26px)";
-      w.style.transition = "opacity .9s cubic-bezier(.22,.61,.36,1) " + (0.15 + i * 0.12) + "s, transform .9s cubic-bezier(.22,.61,.36,1) " + (0.15 + i * 0.12) + "s";
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          w.style.opacity = "1";
-          w.style.transform = "none";
+  /* ---------------- аккордеоны: плавная высота ---------------- */
+  function startAccordions() {
+    document.querySelectorAll(".acc").forEach(function (box) {
+      var items = box.querySelectorAll("details.acc__item");
+      items.forEach(function (item) {
+        var body = item.querySelector(".acc__body");
+        item.addEventListener("toggle", function () {
+          if (reduceMotion || !body) return;
+          if (item.open) {
+            body.style.height = "0px";
+            body.style.overflow = "hidden";
+            body.style.transition = "height .45s cubic-bezier(.22,.61,.36,1)";
+            requestAnimationFrame(function () {
+              body.style.height = body.scrollHeight + "px";
+            });
+            item.addEventListener("transitionend", function done() {
+              if (item.open) {
+                body.style.height = "";
+                body.style.overflow = "";
+                body.style.transition = "";
+              }
+              item.removeEventListener("transitionend", done);
+            });
+          } else {
+            body.style.height = body.scrollHeight + "px";
+            body.style.overflow = "hidden";
+            body.style.transition = "height .35s cubic-bezier(.22,.61,.36,1)";
+            requestAnimationFrame(function () { body.style.height = "0px"; });
+            item.addEventListener("transitionend", function done() {
+              if (!item.open) {
+                body.style.height = "";
+                body.style.overflow = "";
+                body.style.transition = "";
+              }
+              item.removeEventListener("transitionend", done);
+            });
+          }
         });
       });
     });
-  })();
+  }
 
-  /* ------------------------------------------------------ переход «иней» ---
-     Схема без мерцания:
-     1) клик -> html.leaving: занавес плавно накрывает экран (220 мс)
-     2) переход, флаг в sessionStorage
-     3) новая страница: <html class="from-nav"> (ставится инлайн-скриптом в <head>)
-        уже с непрозрачным занавесом -> сразу плавно убираем
-     Никаких вспышек: занавес рисуется до первой отрисовки страницы.
-  */
-  (function pageTransition() {
-    if (reduce) return;
-
-    var frost = document.querySelector(".frost");
-    var leaving = false;
-    var pending = null;
-
-    if (frost) {
-      if (root.classList.contains("from-nav")) {
-        // страница открыта после перехода: занавес уже на экране, убираем
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            root.classList.add("nav-ready");
-            setTimeout(function () {
-              root.classList.remove("from-nav", "nav-ready");
-              try { sessionStorage.removeItem("yg-nav"); } catch (e) {}
-            }, 980);
-          });
-        });
+  /* ---------------- мобильное меню ---------------- */
+  function startMenu() {
+    var burger = document.querySelector(".top__burger");
+    var menu = document.getElementById("menu");
+    if (!burger || !menu) return;
+    function setOpen(open) {
+      document.body.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var first = menu.querySelector(".rail__link");
+        if (first) window.setTimeout(function () { first.focus(); }, 60);
       }
     }
+    burger.addEventListener("click", function () {
+      setOpen(!document.body.classList.contains("menu-open"));
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest(".rail__link")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menu-open")) setOpen(false);
+    });
+  }
 
-    document.addEventListener("click", function (e) {
-      if (e.defaultPrevented || e.button !== 0) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  /* ---------------- занавес перехода ---------------- */
+  function startCurtain() {
+    if (reduceMotion) return;
+    var curtain = document.querySelector(".curtain");
+    if (!curtain) return;
 
+    if (document.documentElement.classList.contains("from-nav")) {
+      document.documentElement.classList.add("curtain-out");
+      window.setTimeout(function () {
+        try { sessionStorage.removeItem("yg-nav"); } catch (e) {}
+        document.documentElement.classList.remove("from-nav");
+      }, 900);
+    }
+
+    var trigger = function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
-
       var href = a.getAttribute("href");
-      if (!href || href.charAt(0) === "#") return;
-      if (a.target && a.target !== "_self") return;
-      if (a.hasAttribute("download")) return;
-      if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
-      if (a.host && a.host !== location.host) return;
-      if (leaving) { e.preventDefault(); return; }
-
+      if (!href || href.charAt(0) === "#" || a.target === "_blank"
+        || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      try {
+        var url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      } catch (err) { return; }
       e.preventDefault();
-      leaving = true;
-      pending = a.href;
-      try { sessionStorage.setItem("yg-nav", "1"); } catch (err) {}
-      root.classList.add("leaving");
+      document.body.classList.add("curtain-go");
+      window.setTimeout(function () {
+        try { sessionStorage.setItem("yg-nav", "1"); } catch (err) {}
+        location.href = a.href;
+      }, 430);
+    };
+    document.addEventListener("click", trigger);
+  }
 
-      // если вкладку свернули — таймеры душит браузер, поэтому уходим сразу
-      var go = function () {
-        if (pending) { location.href = pending; pending = null; }
-      };
-      setTimeout(go, 620);
-      // страховка: если по какой-то причине остались на странице — снимаем мороз
-      setTimeout(function () {
-        if (document.visibilityState === "hidden") return;
-        if (!leaving) return;
-        root.classList.remove("leaving");
-        leaving = false;
-        try { sessionStorage.removeItem("yg-nav"); } catch (err) {}
-      }, 2200);
-    });
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "hidden" && pending) {
-        location.href = pending;
-        pending = null;
-      }
-    });
-
-    // назад/вперёд из кэша: снимаем возможные классы
-    window.addEventListener("pageshow", function (ev) {
-      leaving = false;
-      if (ev.persisted) {
-        root.classList.remove("leaving", "from-nav", "nav-ready");
-      }
-    });
-  })();
-
-  /* ------------------------------------------------------------ меню --- */
-  (function menu() {
-    var burger = document.querySelector(".top__burger");
-    var panel = document.querySelector(".menu");
-    if (!burger || !panel) return;
-
-    function close() {
-      panel.classList.remove("open");
-      burger.classList.remove("open");
-      document.body.classList.remove("menu-open");
-    }
-
-    burger.addEventListener("click", function () {
-      var willOpen = !panel.classList.contains("open");
-      panel.classList.toggle("open", willOpen);
-      burger.classList.toggle("open", willOpen);
-      document.body.classList.toggle("menu-open", willOpen);
-    });
-
-    panel.addEventListener("click", function (e) {
-      if (e.target === panel) close();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close();
-    });
-  })();
-
-  /* -------------------------------------------------- курсор-снежинка --- */
-  (function cursor() {
-    if (reduce) return;
-    if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
-
-    var SPOKE = '<g stroke="currentColor" stroke-width="1" stroke-linecap="round">' +
-      [0, 60, 120, 180, 240, 300].map(function (a) {
-        return '<line x1="12" y1="12" x2="12" y2="2.6" transform="rotate(' + a + ' 12 12)"/>';
-      }).join("") + "</g>" +
-      '<g stroke="currentColor" stroke-width=".8" stroke-linecap="round" opacity=".85">' +
-      [0, 60, 120, 180, 240, 300].map(function (a) {
-        return '<path d="M12 5.4 L9.6 7.2 M12 5.4 L14.4 7.2" transform="rotate(' + a + ' 12 12)"/>';
-      }).join("") + "</g>";
-
-    var cur = document.createElement("div");
-    cur.className = "cur";
-    cur.innerHTML =
-      '<div class="cur__halo"></div>' +
-      '<div class="cur__wrap">' +
-      '<svg class="cur__snow" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + SPOKE + "</svg>" +
-      "</div>";
-    document.body.appendChild(cur);
+  /* ---------------- золотой курсор ---------------- */
+  function startCursor() {
+    if (reduceMotion || window.matchMedia("(hover: none)").matches) return;
+    var dot = document.createElement("div");
+    dot.className = "cursor";
+    var ring = document.createElement("div");
+    ring.className = "cursor__ring";
+    document.body.append(dot, ring);
 
     var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    var cx = mx, cy = my, shown = false;
-
-    document.addEventListener("mousemove", function (e) {
-      if (!shown) { shown = true; root.classList.add("cursor-on"); }
-      mx = e.clientX;
-      my = e.clientY;
-    }, { passive: true });
-
+    var rx = mx, ry = my;
+    window.addEventListener("mousemove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = "translate(" + (mx - 3) + "px," + (my - 3) + "px)";
+    });
+    document.addEventListener("mouseover", function (e) {
+      var hot = e.target.closest && e.target.closest("a, button, .idx, .acc__head, .mooncol, .rail__link");
+      ring.classList.toggle("hot", !!hot);
+    });
     (function loop() {
-      cx += (mx - cx) * 0.22;
-      cy += (my - cy) * 0.22;
-      cur.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      var s = ring.classList.contains("hot") ? 26 : 17;
+      ring.style.transform = "translate(" + (rx - s) + "px," + (ry - s) + "px)";
       requestAnimationFrame(loop);
     })();
+  }
 
-    var hot = "a, button, summary, .idx, .rail__link, .chips a, .mooncol, .acc__head";
-    document.addEventListener("mouseover", function (e) {
-      if (e.target.closest && e.target.closest(hot)) cur.classList.add("cur--hot");
-    });
-    document.addEventListener("mouseout", function (e) {
-      if (e.target.closest && e.target.closest(hot)) cur.classList.remove("cur--hot");
-    });
-
-    function flake(x, y, angle) {
-      var el = document.createElement("div");
-      el.className = "cur-flake";
-      el.style.left = x + "px";
-      el.style.top = y + "px";
-      el.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none">' + SPOKE + "</svg>";
-      document.body.appendChild(el);
-      var dist = 26 + Math.random() * 34;
-      var dx = Math.cos(angle) * dist;
-      var dy = Math.sin(angle) * dist;
-      requestAnimationFrame(function () {
-        el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) rotate(" + (angle * 57.3).toFixed(0) + "deg) scale(.4)";
-        el.style.opacity = "0";
-      });
-      setTimeout(function () { el.remove(); }, 800);
-    }
-
-    document.addEventListener("mousedown", function () {
-      for (var i = 0; i < 6; i++) {
-        flake(mx, my, (Math.PI * 2 / 6) * i + Math.random() * 0.4);
-      }
-    });
-  })();
+  /* ---------------- инициализация ---------------- */
+  function init() {
+    paintIcons();
+    startEmbers();
+    startReveals();
+    startAccordions();
+    startMenu();
+    startCurtain();
+    startCursor();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
