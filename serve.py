@@ -97,10 +97,14 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         if self.path.startswith(API):
             self.send_header("Cache-Control", "no-store")
+        else:
+            # локальный превью всегда должен показывать актуальные файлы,
+            # а не зафиксированный браузером кэш
+            self.send_header("Cache-Control", "no-store, must-revalidate")
         super().end_headers()
 
     def log_message(self, fmt, *args):
-        if API in (args[0] if args else ""):
+        if API in str(args[0] if args else ""):
             return
         super().log_message(fmt, *args)
 
