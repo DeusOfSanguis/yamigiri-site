@@ -11,77 +11,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-404 p-404">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="../">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link" href="../"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link" href="../shramy/"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link" href="../lotosy/"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="../travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link" href="../molitvy/"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link" href="../otnosheniya/"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
-<section class="s">
-  <div class="shead">
-    <span class="shead__kanji" aria-hidden="true">404</span>
-    <div class="shead__top"><span class="shead__num">404</span><span class="shead__line"></span></div>
-    <h2 class="shead__title"><span class="mask"><span class="t">Свиток не найден</span></span></h2>
-  </div>
-  <p class="lead">Такой страницы нет. Вернитесь к главам слева.</p>
-  <p><a class="btn btn--ghost" href="/"><span>На главную</span></a></p>
+<section>
+  <p class="h-meta"><span class="h-num">404</span></p>
+  <h2>Свиток не найден</h2>
+  <p class="lead">Такой страницы нет. Вернитесь к главам в меню сверху.</p>
+  <p><a href="/">На главную</a></p>
 </section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>

@@ -10,212 +10,157 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=1796151919">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<link rel="stylesheet" href="assets/style.css?v=1796152434">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-index ">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="./">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-<div class="tape" aria-hidden="true">
-  <div class="tape__track">
-      <span class="tape__q"><span class="tape__dot" aria-hidden="true"></span><span>Путь в Рай нам дашь в конце служения нашего, в конце жизни людской.</span><em class="tape__by">— Молитва выездного служения</em></span>
-      <span class="tape__q"><span class="tape__dot" aria-hidden="true"></span><span>Присно молящиеся покой да счастие покой находят подле стоп Твоих.</span><em class="tape__by">— Молитва воскресного служения</em></span>
-      <span class="tape__q"><span class="tape__dot" aria-hidden="true"></span><span>Вечное блаженство, вечное цветение.</span><em class="tape__by">— Молитва служения</em></span>
-      <span class="tape__q"><span class="tape__dot" aria-hidden="true"></span><span>Путь в Рай нам дашь в конце служения нашего, в конце жизни людской.</span><em class="tape__by">— Молитва выездного служения</em></span>
-      <span class="tape__q"><span class="tape__dot" aria-hidden="true"></span><span>Присно молящиеся покой да счастие покой находят подле стоп Твоих.</span><em class="tape__by">— Молитва воскресного служения</em></span>
-      <span class="tape__q"><span class="tape__dot" aria-hidden="true"></span><span>Вечное блаженство, вечное цветение.</span><em class="tape__by">— Молитва служения</em></span>
-  </div>
-</div>
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link on" href="./" aria-current="page"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link on" href="./" aria-current="page"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link" href="shramy/"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link" href="lotosy/"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link" href="molitvy/"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link" href="magiya-krovi/"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link" href="otnosheniya/"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link on" href="./" aria-current="page"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
 <section class="hero">
-  <div class="hero__bg" style="background-image:url('assets/img/img-01.png')"></div>
-  <div class="hero__veil"></div>
-  <div class="hero__in">
-    <p class="hero__eyebrow"><span class="hero__eyebrow-line"></span>Культ Вечного Рая<span class="hero__eyebrow-line"></span></p>
-    <h1 class="hero__title"><span class="w">ЯМИ</span> <span class="w">ГИРИ</span></h1>
-    <p class="hero__lead">Отряд демонов-культистов, что несёт веру под руководством смотрящей высшей луны.</p>
-    <p class="hero__by">Культ Вечного Рая</p>
-    <div class="idx-grid">
-      <a class="idx" href="ierarhiya/"><i class="seal" aria-hidden="true">位</i><b>01</b><span>Иерархия</span></a><a class="idx" href="shramy/"><i class="seal" aria-hidden="true">傷</i><b>02</b><span>Шрамы</span></a><a class="idx" href="lotosy/"><i class="seal" aria-hidden="true">蓮</i><b>03</b><span>Лотосы</span></a><a class="idx" href="blagosloveniya/"><i class="seal" aria-hidden="true">祝</i><b>04</b><span>Благословения</span></a><a class="idx" href="zhalovaniya/"><i class="seal" aria-hidden="true">俸</i><b>05</b><span>Жалования</span></a><a class="idx" href="meropriyatiya/"><i class="seal" aria-hidden="true">祭</i><b>06</b><span>Мероприятия</span></a><a class="idx" href="travy/"><i class="seal" aria-hidden="true">草</i><b>07</b><span>Травы</span></a><a class="idx" href="molitvy/"><i class="seal" aria-hidden="true">祈</i><b>08</b><span>Молитвы</span></a><a class="idx" href="magiya-krovi/"><i class="seal" aria-hidden="true">血</i><b>09</b><span>Магия крови</span></a><a class="idx" href="otnosheniya/"><i class="seal" aria-hidden="true">縁</i><b>10</b><span>Отношения</span></a>
-    </div>
-  </div>
-</section><!-- Главная: отряд, задачи, руководство, выдающиеся члены -->
-<section class="s" id="faction">
-    <div class="shead">
-      <span class="shead__kanji">闇</span>
-      <div class="shead__top"><span class="shead__num">01</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Отряд</span></span></h2>
-    </div>
-  <p class="lead">Ямигири - это отряд демонов - культистов, что работают в культе вечного рая и занимаются распространением своей веры под руководством своей смотрящей высшей луны.</p>
-</section>
-
-<hr>
-
-<section class="s" id="tasks">
-    <div class="shead">
-      <span class="shead__kanji">務</span>
-      <div class="shead__top"><span class="shead__num">02</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Задачи отряда</span></span></h2>
-    </div>
-  <ol>
-    <li>Работа в культе</li>
-    <li>Распространение веры культа</li>
-    <li>Проведение пиров</li>
+  <p class="hero__eyebrow">Культ Вечного Рая</p>
+  <h1 class="hero__title"><span class="w">ЯМИ</span> <span class="w">ГИРИ</span></h1>
+  <p class="hero__lead">Отряд демонов-культистов, что несёт веру под руководством смотрящей высшей луны.</p>
+  <p class="hero__by">Культ Вечного Рая</p>
+  <p class="hero__cap">Главы</p>
+  <ol class="chapters">
+    <li><a href="ierarhiya/"><b>01</b>Иерархия</a></li><li><a href="shramy/"><b>02</b>Шрамы</a></li><li><a href="lotosy/"><b>03</b>Лотосы</a></li><li><a href="blagosloveniya/"><b>04</b>Благословения</a></li><li><a href="zhalovaniya/"><b>05</b>Жалования</a></li><li><a href="meropriyatiya/"><b>06</b>Мероприятия</a></li><li><a href="travy/"><b>07</b>Травы</a></li><li><a href="molitvy/"><b>08</b>Молитвы</a></li><li><a href="magiya-krovi/"><b>09</b>Магия крови</a></li><li><a href="otnosheniya/"><b>10</b>Отношения</a></li>
   </ol>
+</section><!-- Главная: отряд, задачи, руководство, выдающиеся члены -->
+
+<section id="faction">
+
+<p class="h-meta"><span class="h-kanji">闇</span><span class="h-num">01</span></p>
+
+<h2>Отряд</h2>
+
+<p class="lead">Ямигири - это отряд демонов - культистов, что работают в культе вечного рая и занимаются распространением своей веры под руководством своей смотрящей высшей луны.</p>
+
 </section>
 
 <hr>
 
-<section class="s" id="moons">
-    <div class="shead">
-      <span class="shead__kanji">月</span>
-      <div class="shead__top"><span class="shead__num">03</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Руководство отряда</span></span></h2>
-    </div>
-  <div class="moons">
-    <div class="mooncol reveal">
-      <h3>Айзецу</h3>
-      <p class="mooncol__foot">4-я Высшая луна · Смотрящая Высшая луна</p>
-    </div>
-    <div class="mooncol reveal">
-      <h3>Доума</h3>
-      <p class="mooncol__foot">2-я Высшая луна · Смотрящая Высшая луна</p>
-    </div>
-    <div class="mooncol reveal">
-      <h3>Яширо Хашинаби</h3>
-      <p class="mooncol__foot">Должность · КМД-Отряда</p>
-    </div>
-    <div class="mooncol reveal">
-      <h3>Камануэ</h3>
-      <p class="mooncol__foot">6-я Низшая луна · Смотрящая Низшая луна</p>
-    </div>
-  </div>
+<section id="tasks">
+
+<p class="h-meta"><span class="h-kanji">務</span><span class="h-num">02</span></p>
+
+<h2>Задачи отряда</h2>
+
+<ol>
+<li>Работа в культе</li>
+<li>Распространение веры культа</li>
+<li>Проведение пиров</li>
+</ol>
+
 </section>
 
 <hr>
 
-<section class="s" id="members">
-    <div class="shead">
-      <span class="shead__kanji">誉</span>
-      <div class="shead__top"><span class="shead__num">04</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Выдающиеся члены</span></span></h2>
-    </div>
-  <div class="acc" data-acc="">
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">01</span>
-        <span class="acc__icon ico" data-ico="medal"></span>
-        <span class="acc__titles"><span class="acc__title">Сасан Хаттори</span><span class="acc__short">Зам.КМД</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Причина ухода: армия</p>
-          <p>Заслуги: преданность Культу</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">02</span>
-        <span class="acc__icon ico" data-ico="medal"></span>
-        <span class="acc__titles"><span class="acc__title">Фуджита Хаттори</span><span class="acc__short">Зам.КМД</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Причина ухода: так сказал Сасан</p>
-          <p>Заслуги: преданность Культу 2х + нафармил на нас 200кк</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">03</span>
-        <span class="acc__icon ico" data-ico="medal"></span>
-        <span class="acc__titles"><span class="acc__title">Аято Томи</span><span class="acc__short">Зам.КМД</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Причина ухода: армия</p>
-          <p>Заслуги: преданность Культу</p>
-      </div>
-    </details>
-  </div>
+<section id="moons">
+
+<p class="h-meta"><span class="h-kanji">月</span><span class="h-num">03</span></p>
+
+<h2>Руководство отряда</h2>
+
+<p>4-я Высшая луна · Смотрящая Высшая луна</p>
+
+<p>2-я Высшая луна · Смотрящая Высшая луна</p>
+
+<p>Должность · КМД-Отряда</p>
+
+<p>6-я Низшая луна · Смотрящая Низшая луна</p>
+
 </section>
 
 <hr>
 
-<section class="s" id="codex">
-    <div class="shead">
-      <span class="shead__kanji">典</span>
-      <div class="shead__top"><span class="shead__num">05</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Разделы устава</span></span></h2>
-    </div>
-  <div class="chips">
-    <a class="btn btn--ghost" href="ierarhiya/"><span>Иерархия</span></a>
-    <a class="btn btn--ghost" href="shramy/"><span>Шрамы</span></a>
-    <a class="btn btn--ghost" href="lotosy/"><span>Лотосы</span></a>
-    <a class="btn btn--ghost" href="blagosloveniya/"><span>Благословения</span></a>
-    <a class="btn btn--ghost" href="zhalovaniya/"><span>Жалования</span></a>
-    <a class="btn btn--ghost" href="meropriyatiya/"><span>Мероприятия</span></a>
-    <a class="btn btn--ghost" href="travy/"><span>Травы</span></a>
-    <a class="btn btn--ghost" href="molitvy/"><span>Молитвы</span></a>
-    <a class="btn btn--ghost" href="magiya-krovi/"><span>Магия крови</span></a>
-    <a class="btn btn--ghost" href="otnosheniya/"><span>Отношения</span></a>
-  </div>
+<section id="members">
+
+<p class="h-meta"><span class="h-kanji">誉</span><span class="h-num">04</span></p>
+
+<h2>Выдающиеся члены</h2>
+
+<h3><span class="h-num">01</span>Сасан Хаттори</h3>
+
+<p class="h-sub">Зам.КМД</p>
+
+<p>Причина ухода: армия</p>
+
+<p>Заслуги: преданность Культу</p>
+
+<h3><span class="h-num">02</span>Фуджита Хаттори</h3>
+
+<p class="h-sub">Зам.КМД</p>
+
+<p>Причина ухода: так сказал Сасан</p>
+
+<p>Заслуги: преданность Культу 2х + нафармил на нас 200кк</p>
+
+<h3><span class="h-num">03</span>Аято Томи</h3>
+
+<p class="h-sub">Зам.КМД</p>
+
+<p>Причина ухода: армия</p>
+
+<p>Заслуги: преданность Культу</p>
+
+</section>
+
+<hr>
+
+<section id="codex">
+
+<p class="h-meta"><span class="h-kanji">典</span><span class="h-num">05</span></p>
+
+<h2>Разделы устава</h2>
+
+<p class="chips">
+
+<a class="btn btn--ghost" href="ierarhiya/">Иерархия</a>
+
+<a class="btn btn--ghost" href="shramy/">Шрамы</a>
+
+<a class="btn btn--ghost" href="lotosy/">Лотосы</a>
+
+<a class="btn btn--ghost" href="blagosloveniya/">Благословения</a>
+
+<a class="btn btn--ghost" href="zhalovaniya/">Жалования</a>
+
+<a class="btn btn--ghost" href="meropriyatiya/">Мероприятия</a>
+
+<a class="btn btn--ghost" href="travy/">Травы</a>
+
+<a class="btn btn--ghost" href="molitvy/">Молитвы</a>
+
+<a class="btn btn--ghost" href="magiya-krovi/">Магия крови</a>
+
+<a class="btn btn--ghost" href="otnosheniya/">Отношения</a>
+
+</p>
+
 </section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
-<script src="assets/app.js?v=1796151919" defer></script>
+<script src="assets/app.js?v=1796152434" defer></script>
 </body>
 </html>

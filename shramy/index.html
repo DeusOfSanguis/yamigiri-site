@@ -10,392 +10,320 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=1796151919">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=1796152434">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-shramy ">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="../">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link on" href="../shramy/" aria-current="page"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link" href="../"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link on" href="../shramy/" aria-current="page"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link" href="../lotosy/"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="../travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link" href="../molitvy/"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link" href="../otnosheniya/"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link on" href="../shramy/" aria-current="page"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
 <header class="page">
-  <span class="seal seal--xl" aria-hidden="true">傷</span>
   <p class="page__uptitle">Устав</p>
   <h1 class="page__title">Шрамы</h1>
   <span class="page__rule"></span>
-</header><section class="s">
-    <div class="shead">
-      <span class="shead__kanji">傷</span>
-      <div class="shead__top"><span class="shead__num">01</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Шрамы членов культа</span></span></h2>
-    </div>
-  <div class="acc" data-acc="">
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">01</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Demon → Keikon</span><span class="acc__short">Первые жертвы</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Убить 5-х истребителей</p>
-          <p>Принести 1 тело в жертву в тайной комнате храме, попутно читая молитву. ( минимум 10 разных РП отыгровок )</p>
-          <p>Выполнить поручение от Апостола или Архиепископа | КМД/З.КМД</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">02</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Keikon → Hofuma</span><span class="acc__short">(Демон малой крови) Неофит веры</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Поучаствовать дважды в любом мероприятии во Фракции/Культа.</p>
-          <p>Раскаяться и помолитсья в Храме. ( минимум 5 рп действий )</p>
-          <p>Выполнить поручение от Камануэ/КМД.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">03</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Hofuma → Chisuma</span><span class="acc__short">Требования</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Научиться сопротивляться ядам глицинии под присмотром Архиепископа+ | З.КМД+ (Минимум 15 RP отыгровок с использованием команд /do, /me, /try)</p>
-          <p>Поучаствовать в одной тренировке от Лун.</p>
-          <p>Попросить легкое задание от Доумы/Айзецу.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">04</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Chisuma → Chikuma</span><span class="acc__short">Распространение веры</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Поучаствовать в 1 выездном служении и прочитать на них молитвы.</p>
-          <p>Ликвидация Цугуко+ и подвешение его трупа в ДК/НТ ( 5 рп действий ).</p>
-          <p>Выполнить среднее поручение от Доумы.</p>
-          <p>Получить признание от Архиепископа+.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">05</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Chikuma → Asakuma</span><span class="acc__short">(Демон средней крови) Под взором божьим</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Участие в проведение 2 испытаний для членов культа от Архиепископа+.</p>
-          <p>Вызов на битву крови Энму+ для получения одобрения.</p>
-          <p>Участие в одном фракционном МП.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">06</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Asakuma → Hobura</span><span class="acc__short">Благоденствия Культа</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Участвовать в проведение пира лун.</p>
-          <p>Устроить диверсии в НТ и ДК ( по 20 рп действий и 2 /grp ).</p>
-          <p>Выполнить 2 поручения от Археископа+.</p>
-          <p>Получить одобрение на повышение от Камануэ+.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">07</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Hobura → Shateigashira</span><span class="acc__short">(Демон магии крови) Инквизитор</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Участвовать в 2-х удачных инквизициях.</p>
-          <p>Взять под контроль 3 локации - ДК, НТ и ЗЛ ( по 3 скрина с любых точек, но важно с этих локаций ).</p>
-          <p>Выполнить среднее поручение от Доумы и Айзецу.</p>
-          <p>Получить одобрение на повышение от Камануэ+.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">08</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Shateigashira → Wakagashira</span><span class="acc__short">Искусный слуга божий</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Пройти 2 личных испытания от Архиепископа.</p>
-          <p>Получить признание от 3 высших Лун ( личности не в счет кроме Зохи ).</p>
-          <p>Убить 10 истребителей и принести их тела в жертву ( на каждого по 5 действий ).</p>
-          <p>Участие в любом фракционном событии.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">09</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Wakagashira → Tsukomon</span><span class="acc__short">Истинный культист</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Побывать на 3 воскресных служениях от Архиепископа+.</p>
-          <p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>
-          <p>Провести экспедицию в Деревне Кузнецов на полезные ресурсы ( 20 рп действий с /me и /do ).</p>
-          <p>Убить 15 истребителей и оставить метку им на лбу в виде Лотоса ( по 2 рп действия за каждый труп ).</p>
-          <p>Убить 3 разных Столпов.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">10</span>
-        <span class="acc__icon ico" data-ico="skull"></span>
-        <span class="acc__titles"><span class="acc__title">Tsukomon → Shiko</span><span class="acc__short">Божественные посредники</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Вызвать на бой Камануэ, Айзецу и КМД-Культа ( Зама-КМД в случае отсутствия ) и заслужить от них похвалу.</p>
-          <p>Вызвать на битву крови Доуму и получить одобрение.</p>
-          <p>Участие в 3 рп событиях культа.</p>
-          <p>Ликвидировать 20 истребителей и приготовить из них обед для Доумы. ( 20 рп действий готовки, после того убьете 20 истребителей )</p>
-          <p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>
-      </div>
-    </details>
-  </div>
+</header><section>
+
+<p class="h-meta"><span class="h-kanji">傷</span><span class="h-num">01</span></p>
+
+<h2>Шрамы членов культа</h2>
+
+<h3><span class="h-num">01</span>Demon → Keikon</h3>
+
+<p class="h-sub">Первые жертвы</p>
+
+<p>Убить 5-х истребителей</p>
+
+<p>Принести 1 тело в жертву в тайной комнате храме, попутно читая молитву. ( минимум 10 разных РП отыгровок )</p>
+
+<p>Выполнить поручение от Апостола или Архиепископа | КМД/З.КМД</p>
+
+<h3><span class="h-num">02</span>Keikon → Hofuma</h3>
+
+<p class="h-sub">(Демон малой крови) Неофит веры</p>
+
+<p>Поучаствовать дважды в любом мероприятии во Фракции/Культа.</p>
+
+<p>Раскаяться и помолитсья в Храме. ( минимум 5 рп действий )</p>
+
+<p>Выполнить поручение от Камануэ/КМД.</p>
+
+<h3><span class="h-num">03</span>Hofuma → Chisuma</h3>
+
+<p class="h-sub">Требования</p>
+
+<p>Научиться сопротивляться ядам глицинии под присмотром Архиепископа+ | З.КМД+ (Минимум 15 RP отыгровок с использованием команд /do, /me, /try)</p>
+
+<p>Поучаствовать в одной тренировке от Лун.</p>
+
+<p>Попросить легкое задание от Доумы/Айзецу.</p>
+
+<h3><span class="h-num">04</span>Chisuma → Chikuma</h3>
+
+<p class="h-sub">Распространение веры</p>
+
+<p>Поучаствовать в 1 выездном служении и прочитать на них молитвы.</p>
+
+<p>Ликвидация Цугуко+ и подвешение его трупа в ДК/НТ ( 5 рп действий ).</p>
+
+<p>Выполнить среднее поручение от Доумы.</p>
+
+<p>Получить признание от Архиепископа+.</p>
+
+<h3><span class="h-num">05</span>Chikuma → Asakuma</h3>
+
+<p class="h-sub">(Демон средней крови) Под взором божьим</p>
+
+<p>Участие в проведение 2 испытаний для членов культа от Архиепископа+.</p>
+
+<p>Вызов на битву крови Энму+ для получения одобрения.</p>
+
+<p>Участие в одном фракционном МП.</p>
+
+<h3><span class="h-num">06</span>Asakuma → Hobura</h3>
+
+<p class="h-sub">Благоденствия Культа</p>
+
+<p>Участвовать в проведение пира лун.</p>
+
+<p>Устроить диверсии в НТ и ДК ( по 20 рп действий и 2 /grp ).</p>
+
+<p>Выполнить 2 поручения от Археископа+.</p>
+
+<p>Получить одобрение на повышение от Камануэ+.</p>
+
+<h3><span class="h-num">07</span>Hobura → Shateigashira</h3>
+
+<p class="h-sub">(Демон магии крови) Инквизитор</p>
+
+<p>Участвовать в 2-х удачных инквизициях.</p>
+
+<p>Взять под контроль 3 локации - ДК, НТ и ЗЛ ( по 3 скрина с любых точек, но важно с этих локаций ).</p>
+
+<p>Выполнить среднее поручение от Доумы и Айзецу.</p>
+
+<p>Получить одобрение на повышение от Камануэ+.</p>
+
+<h3><span class="h-num">08</span>Shateigashira → Wakagashira</h3>
+
+<p class="h-sub">Искусный слуга божий</p>
+
+<p>Пройти 2 личных испытания от Архиепископа.</p>
+
+<p>Получить признание от 3 высших Лун ( личности не в счет кроме Зохи ).</p>
+
+<p>Убить 10 истребителей и принести их тела в жертву ( на каждого по 5 действий ).</p>
+
+<p>Участие в любом фракционном событии.</p>
+
+<h3><span class="h-num">09</span>Wakagashira → Tsukomon</h3>
+
+<p class="h-sub">Истинный культист</p>
+
+<p>Побывать на 3 воскресных служениях от Архиепископа+.</p>
+
+<p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>
+
+<p>Провести экспедицию в Деревне Кузнецов на полезные ресурсы ( 20 рп действий с /me и /do ).</p>
+
+<p>Убить 15 истребителей и оставить метку им на лбу в виде Лотоса ( по 2 рп действия за каждый труп ).</p>
+
+<p>Убить 3 разных Столпов.</p>
+
+<h3><span class="h-num">10</span>Tsukomon → Shiko</h3>
+
+<p class="h-sub">Божественные посредники</p>
+
+<p>Вызвать на бой Камануэ, Айзецу и КМД-Культа ( Зама-КМД в случае отсутствия ) и заслужить от них похвалу.</p>
+
+<p>Вызвать на битву крови Доуму и получить одобрение.</p>
+
+<p>Участие в 3 рп событиях культа.</p>
+
+<p>Ликвидировать 20 истребителей и приготовить из них обед для Доумы. ( 20 рп действий готовки, после того убьете 20 истребителей )</p>
+
+<p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">隊</span>
-      <div class="shead__top"><span class="shead__num">02</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Шрамы КМД отряда</span></span></h2>
-    </div>
-  <div class="acc" data-acc="">
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">01</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Demon → Keikon</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Проведение 1 служение в Храме</p>
-          <p>Организовать Жертвоприношение с участием 2+ культистов (желательно с живым истребителем)</p>
-          <p>Ликвидировать 5 истребителей.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">02</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Keikon → Hofuma</span><span class="acc__short">(Демон малой крови)</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>1 любое рп событие для отряда. (не включая 2 пункт)</p>
-          <p>Организовать 1 выездное служение.</p>
-          <p>Организовать захват точек для демонов 2 раза</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">03</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Hofuma → Chisuma</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>1 любое рп события для отряда.</p>
-          <p>Организовать диверсию на ДК/НТ</p>
-          <p>Выполнить любое задание от 12 лун.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">04</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Chisuma → Chikuma</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Организовать 1 выездное служение.</p>
-          <p>Организовать 1 инквизицию.</p>
-          <p>Выполнить поручение от Энму.</p>
-          <p>Сделать из 5 трупов истребителей ледяные статуи и преподнести их Доуме</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">05</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Chikuma → Asakuma</span><span class="acc__short">(Демон средней крови) Под взором божьим</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Создание испытания для членов культа.</p>
-          <p>Вызов на битву крови Энму+ для получения одобрения.</p>
-          <p>Участие в одном фракционном МП.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">06</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Asakuma → Hobura</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Провести пир для лун/отряда.</p>
-          <p>Устроить диверсию в НТ. ( 10 рп действий и 1 /grp )</p>
-          <p>Провести 2 служения.</p>
-          <p>Получить одобрение на повышение от Энму.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">07</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Hobura → Shateigashira</span><span class="acc__short">(Демон магии крови)</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Провести 2 инквизиции.</p>
-          <p>Организовать отряд на точки 2 раза.</p>
-          <p>Выполнить поручение от Доумы</p>
-          <p>Получить одобрение на повышение от Камануэ и Айзецу</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">08</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Shateigashira → Wakagashira</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Провести двум членам культа личное испытание.</p>
-          <p>Получить признание от 3 высших Лун ( личности не в счет кроме Зохи )</p>
-          <p>Принести 10 тел в жертву в Храме ( по 2 рп действия за каждый труп )</p>
-          <p>Участие в 2 фракционных событиях.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">09</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Wakagashira → Tsukomon</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Провести 2 воскресных служения.</p>
-          <p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>
-          <p>Выполнить поручение от Прародителя.</p>
-          <p>Участие в глобальном событии/межфраке.</p>
-          <p>Убить 3 разных Столпов.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">10</span>
-        <span class="acc__icon ico" data-ico="crown"></span>
-        <span class="acc__titles"><span class="acc__title">Tsukomon → Shiko</span><span class="acc__short">ступень</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Вызвать на бой Доуму и заслужить от него похвалу.</p>
-          <p>Вызвать на битву крови Доуму и получить одобрение.</p>
-          <p>Провести 4 рп события для культа.</p>
-          <p>Провести 2 инквизиции.</p>
-          <p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>
-      </div>
-    </details>
-  </div>
+<section>
+
+<p class="h-meta"><span class="h-kanji">隊</span><span class="h-num">02</span></p>
+
+<h2>Шрамы КМД отряда</h2>
+
+<h3><span class="h-num">01</span>Demon → Keikon</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Проведение 1 служение в Храме</p>
+
+<p>Организовать Жертвоприношение с участием 2+ культистов (желательно с живым истребителем)</p>
+
+<p>Ликвидировать 5 истребителей.</p>
+
+<h3><span class="h-num">02</span>Keikon → Hofuma</h3>
+
+<p class="h-sub">(Демон малой крови)</p>
+
+<p>1 любое рп событие для отряда. (не включая 2 пункт)</p>
+
+<p>Организовать 1 выездное служение.</p>
+
+<p>Организовать захват точек для демонов 2 раза</p>
+
+<h3><span class="h-num">03</span>Hofuma → Chisuma</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>1 любое рп события для отряда.</p>
+
+<p>Организовать диверсию на ДК/НТ</p>
+
+<p>Выполнить любое задание от 12 лун.</p>
+
+<h3><span class="h-num">04</span>Chisuma → Chikuma</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Организовать 1 выездное служение.</p>
+
+<p>Организовать 1 инквизицию.</p>
+
+<p>Выполнить поручение от Энму.</p>
+
+<p>Сделать из 5 трупов истребителей ледяные статуи и преподнести их Доуме</p>
+
+<h3><span class="h-num">05</span>Chikuma → Asakuma</h3>
+
+<p class="h-sub">(Демон средней крови) Под взором божьим</p>
+
+<p>Создание испытания для членов культа.</p>
+
+<p>Вызов на битву крови Энму+ для получения одобрения.</p>
+
+<p>Участие в одном фракционном МП.</p>
+
+<h3><span class="h-num">06</span>Asakuma → Hobura</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести пир для лун/отряда.</p>
+
+<p>Устроить диверсию в НТ. ( 10 рп действий и 1 /grp )</p>
+
+<p>Провести 2 служения.</p>
+
+<p>Получить одобрение на повышение от Энму.</p>
+
+<h3><span class="h-num">07</span>Hobura → Shateigashira</h3>
+
+<p class="h-sub">(Демон магии крови)</p>
+
+<p>Провести 2 инквизиции.</p>
+
+<p>Организовать отряд на точки 2 раза.</p>
+
+<p>Выполнить поручение от Доумы</p>
+
+<p>Получить одобрение на повышение от Камануэ и Айзецу</p>
+
+<h3><span class="h-num">08</span>Shateigashira → Wakagashira</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести двум членам культа личное испытание.</p>
+
+<p>Получить признание от 3 высших Лун ( личности не в счет кроме Зохи )</p>
+
+<p>Принести 10 тел в жертву в Храме ( по 2 рп действия за каждый труп )</p>
+
+<p>Участие в 2 фракционных событиях.</p>
+
+<h3><span class="h-num">09</span>Wakagashira → Tsukomon</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести 2 воскресных служения.</p>
+
+<p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>
+
+<p>Выполнить поручение от Прародителя.</p>
+
+<p>Участие в глобальном событии/межфраке.</p>
+
+<p>Убить 3 разных Столпов.</p>
+
+<h3><span class="h-num">10</span>Tsukomon → Shiko</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Вызвать на бой Доуму и заслужить от него похвалу.</p>
+
+<p>Вызвать на битву крови Доуму и получить одобрение.</p>
+
+<p>Провести 4 рп события для культа.</p>
+
+<p>Провести 2 инквизиции.</p>
+
+<p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">時</span>
-      <div class="shead__top"><span class="shead__num">03</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Кулдаун на повышение</span></span></h2>
-    </div>
-            <div class="moonrow"><span class="r"><span class="num">01</span><span class="who">1 - 2 ранг</span></span><span class="val">1 день</span></div>
-      <div class="moonrow"><span class="r"><span class="num">02</span><span class="who">2 - 3 ранг</span></span><span class="val">1 день</span></div>
-      <div class="moonrow"><span class="r"><span class="num">03</span><span class="who">3 - 4 ранг</span></span><span class="val">1 день</span></div>
-      <div class="moonrow"><span class="r"><span class="num">04</span><span class="who">4 - 5 ранг</span></span><span class="val">2 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">05</span><span class="who">5 - 6 ранг</span></span><span class="val">2 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">06</span><span class="who">6 - 7 ранг</span></span><span class="val">2 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">07</span><span class="who">7 - 8 ранг</span></span><span class="val">3 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">08</span><span class="who">8 - 9 ранг</span></span><span class="val">3 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">09</span><span class="who">9 - 10 ранг</span></span><span class="val">3 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">10</span><span class="who">10 - 11 ранг</span></span><span class="val">3 дня</span></div>
-      <div class="moonrow"><span class="r"><span class="num">11</span><span class="who">11 - 12 ранг</span></span><span class="val">3 дня</span></div>
+<section>
+
+<p class="h-meta"><span class="h-kanji">時</span><span class="h-num">03</span></p>
+
+<h2>Кулдаун на повышение</h2>
+
+<p class="kv"><i class="kv-num">01</i><b>1 - 2 ранг</b><span class="kv-val">1 день</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>2 - 3 ранг</b><span class="kv-val">1 день</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>3 - 4 ранг</b><span class="kv-val">1 день</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>4 - 5 ранг</b><span class="kv-val">2 дня</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>5 - 6 ранг</b><span class="kv-val">2 дня</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>6 - 7 ранг</b><span class="kv-val">2 дня</span></p>
+
+<p class="kv"><i class="kv-num">07</i><b>7 - 8 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">08</i><b>8 - 9 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">09</i><b>9 - 10 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">10</i><b>10 - 11 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">11</i><b>11 - 12 ранг</b><span class="kv-val">3 дня</span></p>
+
 </section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
-<script src="../assets/app.js?v=1796151919" defer></script>
+<script src="../assets/app.js?v=1796152434" defer></script>
 </body>
 </html>

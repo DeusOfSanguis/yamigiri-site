@@ -10,144 +10,88 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=1796151919">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=1796152434">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-magiya-krovi ">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="../">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link on" href="../magiya-krovi/" aria-current="page"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link" href="../"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link" href="../shramy/"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link" href="../lotosy/"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="../travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link" href="../molitvy/"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link on" href="../magiya-krovi/" aria-current="page"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link" href="../otnosheniya/"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link on" href="../magiya-krovi/" aria-current="page"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
 <header class="page">
-  <span class="seal seal--xl" aria-hidden="true">血</span>
   <p class="page__uptitle">Сила</p>
   <h1 class="page__title">Магия крови</h1>
   <span class="page__rule"></span>
-</header><section class="s">
-    <div class="shead">
-      <span class="shead__kanji">血</span>
-      <div class="shead__top"><span class="shead__num">01</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Способности</span></span></h2>
-    </div>
-  <div class="acc" data-acc="">
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">01</span>
-        <span class="acc__icon ico" data-ico="drops"></span>
-        <span class="acc__titles"><span class="acc__title">Клавиша E</span><span class="acc__short">по области</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Урон: 10х12 1х51</p>
-          <p>Эффекты: стан</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">02</span>
-        <span class="acc__icon ico" data-ico="drops"></span>
-        <span class="acc__titles"><span class="acc__title">Клавиша Shift+E</span><span class="acc__short">по области</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Урон: —</p>
-          <p>Эффекты: хилл ( 4х26 по Ямигири и 13 по всем остальным)</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">03</span>
-        <span class="acc__icon ico" data-ico="drops"></span>
-        <span class="acc__titles"><span class="acc__title">Клавиша R</span><span class="acc__short">по области</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Урон: 10х19 1х51</p>
-          <p>Эффекты: хилл (30x4), бессмертие (тиковое), стан</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">04</span>
-        <span class="acc__icon ico" data-ico="drops"></span>
-        <span class="acc__titles"><span class="acc__title">Клавиша F</span><span class="acc__short">по области</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Урон: 8х20</p>
-          <p>Эффекты: стягивание</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">05</span>
-        <span class="acc__icon ico" data-ico="drops"></span>
-        <span class="acc__titles"><span class="acc__title">Клавиша Shift+F</span><span class="acc__short">прицельная</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Урон: 102</p>
-          <p>Эффекты: стан, передвижение</p>
-      </div>
-    </details>
-  </div>
-  <p class="note">P.s - все тесты проводились на максимальном ранге демонов - Shiko (цифры урона и описание некоторых способностей не актуально, в ближайшие дни актуализируем)</p>
+</header><section>
+
+<p class="h-meta"><span class="h-kanji">血</span><span class="h-num">01</span></p>
+
+<h2>Способности</h2>
+
+<h3><span class="h-num">01</span>Клавиша E</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: 10х12 1х51</p>
+
+<p>Эффекты: стан</p>
+
+<h3><span class="h-num">02</span>Клавиша Shift+E</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: —</p>
+
+<p>Эффекты: хилл ( 4х26 по Ямигири и 13 по всем остальным)</p>
+
+<h3><span class="h-num">03</span>Клавиша R</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: 10х19 1х51</p>
+
+<p>Эффекты: хилл (30x4), бессмертие (тиковое), стан</p>
+
+<h3><span class="h-num">04</span>Клавиша F</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: 8х20</p>
+
+<p>Эффекты: стягивание</p>
+
+<h3><span class="h-num">05</span>Клавиша Shift+F</h3>
+
+<p class="h-sub">прицельная</p>
+
+<p>Урон: 102</p>
+
+<p>Эффекты: стан, передвижение</p>
+
+<blockquote class="note">P.s - все тесты проводились на максимальном ранге демонов - Shiko (цифры урона и описание некоторых способностей не актуально, в ближайшие дни актуализируем)</blockquote>
+
 </section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
-<script src="../assets/app.js?v=1796151919" defer></script>
+<script src="../assets/app.js?v=1796152434" defer></script>
 </body>
 </html>

@@ -10,111 +10,86 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=1796151919">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=1796152434">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-otnosheniya ">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="../">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link on" href="../otnosheniya/" aria-current="page"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link" href="../"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link" href="../shramy/"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link" href="../lotosy/"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="../travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link" href="../molitvy/"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link on" href="../otnosheniya/" aria-current="page"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link on" href="../otnosheniya/" aria-current="page"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
 <header class="page">
-  <span class="seal seal--xl" aria-hidden="true">縁</span>
   <p class="page__uptitle">Дипломатия</p>
   <h1 class="page__title">Отношения</h1>
   <span class="page__rule"></span>
-</header><section class="s">
-    <div class="shead">
-      <span class="shead__kanji">縁</span>
-      <div class="shead__top"><span class="shead__num">01</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Основные отряды</span></span></h2>
-    </div>
-            <div class="moonrow"><span class="r"><span class="num">01</span><span class="who">Полумесяц</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">02</span><span class="who">Раншики</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">03</span><span class="who">Сакуран</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">04</span><span class="who">Обигири</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
+</header><section>
+
+<p class="h-meta"><span class="h-kanji">縁</span><span class="h-num">01</span></p>
+
+<h2>Основные отряды</h2>
+
+<p class="kv"><i class="kv-num">01</i><b>Полумесяц</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Раншики</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Сакуран</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Обигири</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">縁</span>
-      <div class="shead__top"><span class="shead__num">02</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Подотряды</span></span></h2>
-    </div>
-            <div class="moonrow"><span class="r"><span class="num">01</span><span class="who">Жнецы</span></span><span class="val">100/100 · Отличное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">02</span><span class="who">Отрекшиеся</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
+<section>
+
+<p class="h-meta"><span class="h-kanji">縁</span><span class="h-num">02</span></p>
+
+<h2>Подотряды</h2>
+
+<p class="kv"><i class="kv-num">01</i><b>Жнецы</b><span class="kv-val">100/100 · Отличное отношение</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Отрекшиеся</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">縁</span>
-      <div class="shead__top"><span class="shead__num">03</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Иные формирования</span></span></h2>
-    </div>
-            <div class="moonrow"><span class="r"><span class="num">01</span><span class="who">Песок</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">02</span><span class="who">Семья пауков</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">03</span><span class="who">Демоны света</span></span><span class="val">0/100 · Нейтральное отношение</span></div>
-      <div class="moonrow"><span class="r"><span class="num">04</span><span class="who">Церберы</span></span><span class="val">50/100 · Хорошее отношение ( Доума любит собак)</span></div>
-</section
+<section>
+
+<p class="h-meta"><span class="h-kanji">縁</span><span class="h-num">03</span></p>
+
+<h2>Иные формирования</h2>
+
+<p class="kv"><i class="kv-num">01</i><b>Песок</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Семья пауков</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Демоны света</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Церберы</b><span class="kv-val">50/100 · Хорошее отношение ( Доума любит собак)</span></p>
+
+</section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
-<script src="../assets/app.js?v=1796151919" defer></script>
+<script src="../assets/app.js?v=1796152434" defer></script>
 </body>
 </html>

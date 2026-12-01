@@ -10,117 +10,88 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=1796151919">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=1796152434">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-molitvy ">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="../">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link on" href="../molitvy/" aria-current="page"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link" href="../"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link" href="../shramy/"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link" href="../lotosy/"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="../travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link on" href="../molitvy/" aria-current="page"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link" href="../otnosheniya/"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link" href="../lotosy/"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link on" href="../molitvy/" aria-current="page"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
 <header class="page">
-  <span class="seal seal--xl" aria-hidden="true">祈</span>
   <p class="page__uptitle">Культ</p>
   <h1 class="page__title">Проповеди и молитвы</h1>
   <span class="page__rule"></span>
-</header><section class="s">
-    <div class="shead">
-      <span class="shead__kanji">祈</span>
-      <div class="shead__top"><span class="shead__num">01</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Молитвы для выездных служений</span></span></h2>
-    </div>
-  <p class="lead">Всемогущий господь, всевидящий господин всея мира, молюсь тебе, господу моему о твоей доброте, о том что жив народ человеческий, чтоб грешники наказаны за непослушание тебе, за то что путь в Рай нам дашь в конце служения нашего, в конце жизни людской. Ноги мои всегда будут ходить и работать ради тебя, руки мои будут двигаться и трудиться ради тебя, голова моя будет думать о тебе. Аминь!</p>
-  <p class="lead">О Господь, услышь наши молитвы и благослови нас своим милосердием. Пусть наши сердца наполнены светом и любовью, пусть мы идем по пути истины и добра, и вечный рай будет нашим уделом. Дай нам силу и мудрость преодолеть все трудности и сомнения, пусть наша вера не ослабевает, а становится непоколебимой как скала. Помоги нам сохранить чистоту мыслей и сердец, чтобы мы могли достойно войти в вечный рай. Будь с нами и направляй наши шаги по пути истинному. Пусть мы всегда остаемся верными своим принципам и учениям, и несем свет и радость в этот мир. Слава тебе, о великий культ вечного рая, прими наши молитвы и благослови нас на пути к вечной радости и счастью. Аминь.</p>
+</header><section>
+
+<p class="h-meta"><span class="h-kanji">祈</span><span class="h-num">01</span></p>
+
+<h2>Молитвы для выездных служений</h2>
+
+<p class="lead">Всемогущий господь, всевидящий господин всея мира, молюсь тебе, господу моему о твоей доброте, о том что жив народ человеческий, чтоб грешники наказаны за непослушание тебе, за то что путь в Рай нам дашь в конце служения нашего, в конце жизни людской. Ноги мои всегда будут ходить и работать ради тебя, руки мои будут двигаться и трудиться ради тебя, голова моя будет думать о тебе. Аминь!</p>
+
+<p class="lead">О Господь, услышь наши молитвы и благослови нас своим милосердием. Пусть наши сердца наполнены светом и любовью, пусть мы идем по пути истины и добра, и вечный рай будет нашим уделом. Дай нам силу и мудрость преодолеть все трудности и сомнения, пусть наша вера не ослабевает, а становится непоколебимой как скала. Помоги нам сохранить чистоту мыслей и сердец, чтобы мы могли достойно войти в вечный рай. Будь с нами и направляй наши шаги по пути истинному. Пусть мы всегда остаемся верными своим принципам и учениям, и несем свет и радость в этот мир. Слава тебе, о великий культ вечного рая, прими наши молитвы и благослови нас на пути к вечной радости и счастью. Аминь.</p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">祈</span>
-      <div class="shead__top"><span class="shead__num">02</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Молитвы для воскресных служений</span></span></h2>
-    </div>
-  <p class="lead">Господин, о великий наш, прародитель наш сильнейший! Да взлетит слово мое к Престолу Твоему, да не затеряется оно в моленьях других, да не осквернится оно помыслами греховными! Каждое дитя свое ты благословляешь на житие вечное и могущественное. Каждое дитя сильнейшее Ты поощараешь и милуешь своей каплей крови, аурой Своею исцеляя наши души омывая всë во круг кровью истребительской. Присно молящиеся покой да счастие покой находят подле стоп Твоих. Даруй мне, Господи, цель и смысл жизни, задания Вам угодных. Во имя Господина, Прародителя, и все могучего мы сделаем всë. Аминь!</p>
+<section>
+
+<p class="h-meta"><span class="h-kanji">祈</span><span class="h-num">02</span></p>
+
+<h2>Молитвы для воскресных служений</h2>
+
+<p class="lead">Господин, о великий наш, прародитель наш сильнейший! Да взлетит слово мое к Престолу Твоему, да не затеряется оно в моленьях других, да не осквернится оно помыслами греховными! Каждое дитя свое ты благословляешь на житие вечное и могущественное. Каждое дитя сильнейшее Ты поощараешь и милуешь своей каплей крови, аурой Своею исцеляя наши души омывая всë во круг кровью истребительской. Присно молящиеся покой да счастие покой находят подле стоп Твоих. Даруй мне, Господи, цель и смысл жизни, задания Вам угодных. Во имя Господина, Прародителя, и все могучего мы сделаем всë. Аминь!</p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">祈</span>
-      <div class="shead__top"><span class="shead__num">03</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Молитвы для жертвоприношений</span></span></h2>
-    </div>
-  <p class="lead">Моя сущность просит молитвы во тьме, Великий Источник Крови, услышь меня. Открой мне путь в глубины запретных знаний, Раскрой тайны, замыслы, силы забытых веков. Силой Крови обладая, я прославляю тебя, О, Владыка Крови, даруй мне мощь и упорство. Пусть кровь моих молитв затмит свет истины, И путь мой будет усеян преградами и трудностями. Великий Источник Крови, даруй мне прозрение, Позволь моей воле найти смысл в бездне бесконечности. Пусть великая Кровь Хозяина наполняет мое сердце, И я буду идти по пути крови, без колебаний и страха. Скрываясь от света, я иду в мире теней, Моя молитва пусть звучит в голосе пустоты. Пусть моя сила растет с каждым мгновением, И я стану непоколебимым, истинным слугой Крови. Исполни, Владыка, мою молитву во тьме, Все, что я желаю, я отдаю Тебе. Пусть воля Крови направит мои шаги, И я буду служить Тебе, во всем покоряться. Аминь.</p>
-  <p class="lead">О, великий Хранитель Крови, Прими мои слова во мраке этой ночи. Обрати свое внимание ко мне, твоему верному слуге, Чей дух окружен злом и силой, которую ты мне дал. Из тьмы возношу свои молитвы, Темным словом произношу их во мраке. Даруй мне силу и мудрость темной сущности, Позволь мне ощутить пламя забытых звезд. Великий Крови, я поклоняюсь тебе, Твое величие окутывает меня во тьме. Открой двери запретных знаний и магии, Позволь мне стать инструментом твоей воли. Придай мне силу разрушения и возрождения, Чтобы моя воля стала оружием для свержения. Я принимаю твою сущность в свою тьму, Служить тебе и твоим целям, вечно. Великий Хранитель Крови, услышь мои слова, Дай мне силу и мощь для темных дел. Я предан тебе, во всем тебя прославляю, Во имя Крови , я возношу свою молитву.</p>
+<section>
+
+<p class="h-meta"><span class="h-kanji">祈</span><span class="h-num">03</span></p>
+
+<h2>Молитвы для жертвоприношений</h2>
+
+<p class="lead">Моя сущность просит молитвы во тьме, Великий Источник Крови, услышь меня. Открой мне путь в глубины запретных знаний, Раскрой тайны, замыслы, силы забытых веков. Силой Крови обладая, я прославляю тебя, О, Владыка Крови, даруй мне мощь и упорство. Пусть кровь моих молитв затмит свет истины, И путь мой будет усеян преградами и трудностями. Великий Источник Крови, даруй мне прозрение, Позволь моей воле найти смысл в бездне бесконечности. Пусть великая Кровь Хозяина наполняет мое сердце, И я буду идти по пути крови, без колебаний и страха. Скрываясь от света, я иду в мире теней, Моя молитва пусть звучит в голосе пустоты. Пусть моя сила растет с каждым мгновением, И я стану непоколебимым, истинным слугой Крови. Исполни, Владыка, мою молитву во тьме, Все, что я желаю, я отдаю Тебе. Пусть воля Крови направит мои шаги, И я буду служить Тебе, во всем покоряться. Аминь.</p>
+
+<p class="lead">О, великий Хранитель Крови, Прими мои слова во мраке этой ночи. Обрати свое внимание ко мне, твоему верному слуге, Чей дух окружен злом и силой, которую ты мне дал. Из тьмы возношу свои молитвы, Темным словом произношу их во мраке. Даруй мне силу и мудрость темной сущности, Позволь мне ощутить пламя забытых звезд. Великий Крови, я поклоняюсь тебе, Твое величие окутывает меня во тьме. Открой двери запретных знаний и магии, Позволь мне стать инструментом твоей воли. Придай мне силу разрушения и возрождения, Чтобы моя воля стала оружием для свержения. Я принимаю твою сущность в свою тьму, Служить тебе и твоим целям, вечно. Великий Хранитель Крови, услышь мои слова, Дай мне силу и мощь для темных дел. Я предан тебе, во всем тебя прославляю, Во имя Крови , я возношу свою молитву.</p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">祈</span>
-      <div class="shead__top"><span class="shead__num">04</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Молитвы для служений</span></span></h2>
-    </div>
-  <p class="lead">О, Свет Неугасимый, Сад Бессмертный, Ты, чей покров простирается над миром, Где нет ни боли, ни разлуки, Где время течёт, как мёд, — сладко и неспешно. Прими хвалу нашу, О Вечный Рай, Царство без теней, без увядания, Где каждый лист шепчет имя твоё, Где каждая песнь — гимн твоей славе. Дай нам вкусить твоей бесконечности, Объять твои луга, где тьма не ступала, Стать частью твоего нетленного хора, Где души сияют, как звёзды в лазури. Да пребудет воля Твоя — Вечное блаженство, вечное цветение. И да воссияем мы в Твоём свете, Ныне, присно и во веки веков. Аминь.</p>
-</section
+<section>
+
+<p class="h-meta"><span class="h-kanji">祈</span><span class="h-num">04</span></p>
+
+<h2>Молитвы для служений</h2>
+
+<p class="lead">О, Свет Неугасимый, Сад Бессмертный, Ты, чей покров простирается над миром, Где нет ни боли, ни разлуки, Где время течёт, как мёд, — сладко и неспешно. Прими хвалу нашу, О Вечный Рай, Царство без теней, без увядания, Где каждый лист шепчет имя твоё, Где каждая песнь — гимн твоей славе. Дай нам вкусить твоей бесконечности, Объять твои луга, где тьма не ступала, Стать частью твоего нетленного хора, Где души сияют, как звёзды в лазури. Да пребудет воля Твоя — Вечное блаженство, вечное цветение. И да воссияем мы в Твоём свете, Ныне, присно и во веки веков. Аминь.</p>
+
+</section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
-<script src="../assets/app.js?v=1796151919" defer></script>
+<script src="../assets/app.js?v=1796152434" defer></script>
 </body>
 </html>

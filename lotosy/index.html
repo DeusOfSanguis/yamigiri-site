@@ -10,160 +10,132 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=1796151919">
-<script>try{if(sessionStorage.getItem("yg-nav"))document.documentElement.classList.add("from-nav");}catch(e){}</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.mask{overflow:visible}.mask.is-in .t{transform:none}.curtain{display:none}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=1796152434">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="p-lotosy ">
-<canvas id="embers" aria-hidden="true"></canvas>
-
 <header class="top">
   <a class="top__mark" href="../">
-    <span class="seal seal--lg" aria-hidden="true">闇</span>
     <span class="top__name">ЯМИГИРИ</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
-
-  <button class="top__burger" type="button" aria-label="Открыть главы" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<aside class="rail">
-  <p class="rail__cap">Главы</p>
-  <nav class="rail__nav" aria-label="Главы">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link on" href="../lotosy/" aria-current="page"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
+  <nav class="top__nav" aria-label="Главы">
+    <a class="top__link" href="../"><b>01</b><span>Главная</span></a>
+    <a class="top__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span></a>
+    <a class="top__link" href="../shramy/"><b>03</b><span>Шрамы</span></a>
+    <a class="top__link on" href="../lotosy/" aria-current="page"><b>04</b><span>Лотосы</span></a>
+    <a class="top__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span></a>
+    <a class="top__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span></a>
+    <a class="top__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span></a>
+    <a class="top__link" href="../travy/"><b>08</b><span>Травы</span></a>
+    <a class="top__link" href="../molitvy/"><b>09</b><span>Молитвы</span></a>
+    <a class="top__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span></a>
+    <a class="top__link" href="../otnosheniya/"><b>11</b><span>Отношения</span></a>
   </nav>
-  <p class="rail__foot">Культ Вечного Рая · отряд Ямигири</p>
-</aside>
-<div class="menu" role="dialog" aria-modal="true" aria-label="Главы" id="menu">
-  <div class="menu__in">
-    <p class="menu__cap">Главы</p>
-    <nav class="menu__list">
-      <a class="rail__link" href="./"><b>01</b><span>Главная</span><i class="rail__seal" aria-hidden="true">闇</i></a>
-      <a class="rail__link" href="../ierarhiya/"><b>02</b><span>Иерархия</span><i class="rail__seal" aria-hidden="true">位</i></a>
-      <a class="rail__link" href="../shramy/"><b>03</b><span>Шрамы</span><i class="rail__seal" aria-hidden="true">傷</i></a>
-      <a class="rail__link on" href="../lotosy/" aria-current="page"><b>04</b><span>Лотосы</span><i class="rail__seal" aria-hidden="true">蓮</i></a>
-      <a class="rail__link" href="../blagosloveniya/"><b>05</b><span>Благословения</span><i class="rail__seal" aria-hidden="true">祝</i></a>
-      <a class="rail__link" href="../zhalovaniya/"><b>06</b><span>Жалования</span><i class="rail__seal" aria-hidden="true">俸</i></a>
-      <a class="rail__link" href="../meropriyatiya/"><b>07</b><span>Мероприятия</span><i class="rail__seal" aria-hidden="true">祭</i></a>
-      <a class="rail__link" href="../travy/"><b>08</b><span>Травы</span><i class="rail__seal" aria-hidden="true">草</i></a>
-      <a class="rail__link" href="../molitvy/"><b>09</b><span>Молитвы</span><i class="rail__seal" aria-hidden="true">祈</i></a>
-      <a class="rail__link" href="../magiya-krovi/"><b>10</b><span>Магия крови</span><i class="rail__seal" aria-hidden="true">血</i></a>
-      <a class="rail__link" href="../otnosheniya/"><b>11</b><span>Отношения</span><i class="rail__seal" aria-hidden="true">縁</i></a>
-    </nav>
-    <p class="menu__foot">Культ Вечного Рая · отряд Ямигири</p>
-  </div>
-</div>
-
+</header>
 <main class="sheet">
 <header class="page">
-  <span class="seal seal--xl" aria-hidden="true">蓮</span>
   <p class="page__uptitle">Устав</p>
   <h1 class="page__title">Лотосы</h1>
   <span class="page__rule"></span>
-</header><section class="s">
-    <div class="shead">
-      <span class="shead__kanji">蓮</span>
-      <div class="shead__top"><span class="shead__num">01</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Начисления</span></span></h2>
-    </div>
-            <div class="moonrow"><span class="r"><span class="num">01</span><span class="who">Убийство истребителя</span></span><span class="val">1 лотоса. (6-8 макс. для всех)</span></div>
-      <div class="moonrow"><span class="r"><span class="num">02</span><span class="who">Убийство столпа</span></span><span class="val">2 лотоса (8-10 макс. для всех)</span></div>
-      <div class="moonrow"><span class="r"><span class="num">03</span><span class="who">Участие в РП событиях/ивентах</span></span><span class="val">5 лотоса.</span></div>
-      <div class="moonrow"><span class="r"><span class="num">04</span><span class="who">Участие в мероприятиях от состава Ямигири</span></span><span class="val">10 лотосов. (40 - макс. для всех)</span></div>
-      <div class="moonrow"><span class="r"><span class="num">05</span><span class="who">Участие в глобальном РП событии</span></span><span class="val">20 лотосов.</span></div>
-      <div class="moonrow"><span class="r"><span class="num">06</span><span class="who">Участие в тренировке</span></span><span class="val">3 лотоса. (макс. = Млад. состава - 9 | Средн. состава - 12 | Старш. состава - 15. )</span></div>
-      <div class="moonrow"><span class="r"><span class="num">07</span><span class="who">Выполнить поручение от Луны</span></span><span class="val">6 лотоса.</span></div>
-      <div class="moonrow"><span class="r"><span class="num">08</span><span class="who">Выполнение поручений от КМД</span></span><span class="val">4 лотоса.</span></div>
-      <div class="moonrow"><span class="r"><span class="num">09</span><span class="who">Рекомендация от Луны</span></span><span class="val">10 лотоса. ( с получения поощрения 2 степени и то лишь на действующий ранг )</span></div>
-      <div class="moonrow"><span class="r"><span class="num">10</span><span class="who">Участие в жертвоприношении</span></span><span class="val">3 лотоса.</span></div>
-      <div class="moonrow"><span class="r"><span class="num">11</span><span class="who">Участие в диверсиях на НТ/ДК</span></span><span class="val">6 лотоса.</span></div>
-      <div class="moonrow"><span class="r"><span class="num">12</span><span class="who">Участие в Инквизиции</span></span><span class="val">8 лотосов.</span></div>
+</header><section>
+
+<p class="h-meta"><span class="h-kanji">蓮</span><span class="h-num">01</span></p>
+
+<h2>Начисления</h2>
+
+<p class="kv"><i class="kv-num">01</i><b>Убийство истребителя</b><span class="kv-val">1 лотоса. (6-8 макс. для всех)</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Убийство столпа</b><span class="kv-val">2 лотоса (8-10 макс. для всех)</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Участие в РП событиях/ивентах</b><span class="kv-val">5 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Участие в мероприятиях от состава Ямигири</b><span class="kv-val">10 лотосов. (40 - макс. для всех)</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>Участие в глобальном РП событии</b><span class="kv-val">20 лотосов.</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>Участие в тренировке</b><span class="kv-val">3 лотоса. (макс. = Млад. состава - 9 | Средн. состава - 12 | Старш. состава - 15. )</span></p>
+
+<p class="kv"><i class="kv-num">07</i><b>Выполнить поручение от Луны</b><span class="kv-val">6 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">08</i><b>Выполнение поручений от КМД</b><span class="kv-val">4 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">09</i><b>Рекомендация от Луны</b><span class="kv-val">10 лотоса. ( с получения поощрения 2 степени и то лишь на действующий ранг )</span></p>
+
+<p class="kv"><i class="kv-num">10</i><b>Участие в жертвоприношении</b><span class="kv-val">3 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">11</i><b>Участие в диверсиях на НТ/ДК</b><span class="kv-val">6 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">12</i><b>Участие в Инквизиции</b><span class="kv-val">8 лотосов.</span></p>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">賞</span>
-      <div class="shead__top"><span class="shead__num">02</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Степени поощрений</span></span></h2>
-    </div>
-  <div class="acc" data-acc="">
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">01</span>
-        <span class="acc__icon ico" data-ico="medal"></span>
-        <span class="acc__titles"><span class="acc__title">Поощрение Третьей Степени</span><span class="acc__short">повышение на 1 ранг</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Даёт повышение на один ранг.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">02</span>
-        <span class="acc__icon ico" data-ico="medal"></span>
-        <span class="acc__titles"><span class="acc__title">Поощрение Второй степени</span><span class="acc__short">половина лотосов</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Даёт половину лотосов от основной суммы для повышения нужного ранга. Пример: на Хофуму нужно 20 — с рекомендацией требование снижается вдвое.</p>
-      </div>
-    </details>
-    <details class="acc__item reveal">
-      <summary class="acc__head">
-        <span class="acc__num">03</span>
-        <span class="acc__icon ico" data-ico="medal"></span>
-        <span class="acc__titles"><span class="acc__title">Поощрение Первой степени</span><span class="acc__short">четверть лотосов</span></span>
-        <span class="acc__plus">+</span>
-      </summary>
-      <div class="acc__body">
-          <p>Даёт четверть лотосов для повышения нужного ранга. Пример: для Хобуры нужно 40, делите на 4.</p>
-      </div>
-    </details>
-  </div>
-  <p class="note">Поощрения не складываются. После повышения ранга рекомендацию нужно получать заново.</p>
+<section>
+
+<p class="h-meta"><span class="h-kanji">賞</span><span class="h-num">02</span></p>
+
+<h2>Степени поощрений</h2>
+
+<h3><span class="h-num">01</span>Поощрение Третьей Степени</h3>
+
+<p class="h-sub">повышение на 1 ранг</p>
+
+<p>Даёт повышение на один ранг.</p>
+
+<h3><span class="h-num">02</span>Поощрение Второй степени</h3>
+
+<p class="h-sub">половина лотосов</p>
+
+<p>Даёт половину лотосов от основной суммы для повышения нужного ранга. Пример: на Хофуму нужно 20 — с рекомендацией требование снижается вдвое.</p>
+
+<h3><span class="h-num">03</span>Поощрение Первой степени</h3>
+
+<p class="h-sub">четверть лотосов</p>
+
+<p>Даёт четверть лотосов для повышения нужного ранга. Пример: для Хобуры нужно 40, делите на 4.</p>
+
+<blockquote class="note">Поощрения не складываются. После повышения ранга рекомендацию нужно получать заново.</blockquote>
+
 </section>
 
 <hr>
 
-<section class="s">
-    <div class="shead">
-      <span class="shead__kanji">階</span>
-      <div class="shead__top"><span class="shead__num">03</span><span class="shead__line"></span></div>
-      <h2 class="shead__title"><span class="mask"><span class="t">Лестница рангов</span></span></h2>
-    </div>
-            <div class="moonrow"><span class="r"><span class="num">01</span><span class="who">Демон → Кейкон</span></span><span class="val">信仰</span></div>
-      <div class="moonrow"><span class="r"><span class="num">02</span><span class="who">Кейкон → Хофума</span></span><span class="val">信</span></div>
-      <div class="moonrow"><span class="r"><span class="num">03</span><span class="who">Хофума → Чисума</span></span><span class="val">門徒</span></div>
-      <div class="moonrow"><span class="r"><span class="num">04</span><span class="who">Чисума → Чикума</span></span><span class="val">もっと</span></div>
-      <div class="moonrow"><span class="r"><span class="num">05</span><span class="who">Чикума → Асакума</span></span><span class="val">原</span></div>
-      <div class="moonrow"><span class="r"><span class="num">06</span><span class="who">Асакума → Хобура</span></span><span class="val">葉</span></div>
-      <div class="moonrow"><span class="r"><span class="num">07</span><span class="who">Хобура → Шатейгашира</span></span><span class="val">氷道</span></div>
-      <div class="moonrow"><span class="r"><span class="num">08</span><span class="who">Шатейгашира → Вакагашира</span></span><span class="val">嵐</span></div>
-      <div class="moonrow"><span class="r"><span class="num">09</span><span class="who">Вакагашира → Тсукомон</span></span><span class="val">結晶</span></div>
-      <div class="moonrow"><span class="r"><span class="num">10</span><span class="who">Тсукомон → Шико</span></span><span class="val">絶頂</span></div>
-  <p class="note">П.С. Для получения ранга Шико, вам нужно вызвать Доуму и Айзецу на Битву Крови получив одобрение от них.</p>
+<section>
+
+<p class="h-meta"><span class="h-kanji">階</span><span class="h-num">03</span></p>
+
+<h2>Лестница рангов</h2>
+
+<p class="kv"><i class="kv-num">01</i><b>Демон → Кейкон</b><span class="kv-val">信仰</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Кейкон → Хофума</b><span class="kv-val">信</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Хофума → Чисума</b><span class="kv-val">門徒</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Чисума → Чикума</b><span class="kv-val">もっと</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>Чикума → Асакума</b><span class="kv-val">原</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>Асакума → Хобура</b><span class="kv-val">葉</span></p>
+
+<p class="kv"><i class="kv-num">07</i><b>Хобура → Шатейгашира</b><span class="kv-val">氷道</span></p>
+
+<p class="kv"><i class="kv-num">08</i><b>Шатейгашира → Вакагашира</b><span class="kv-val">嵐</span></p>
+
+<p class="kv"><i class="kv-num">09</i><b>Вакагашира → Тсукомон</b><span class="kv-val">結晶</span></p>
+
+<p class="kv"><i class="kv-num">10</i><b>Тсукомон → Шико</b><span class="kv-val">絶頂</span></p>
+
+<blockquote class="note">П.С. Для получения ранга Шико, вам нужно вызвать Доуму и Айзецу на Битву Крови получив одобрение от них.</blockquote>
+
 </section>
 <footer class="foot">
   <span>Культ Вечного Рая · отряд Ямигири</span>
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
-<div class="curtain" aria-hidden="true"><span class="curtain__seal">闇</span></div>
-<script src="../assets/app.js?v=1796151919" defer></script>
+<script src="../assets/app.js?v=1796152434" defer></script>
 </body>
 </html>
