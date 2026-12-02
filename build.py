@@ -29,10 +29,10 @@ FONTS = (
 FAVICON = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-    "%3Crect width='100' height='100' rx='12' fill='%230a0c10'/%3E"
-    "%3Ccircle cx='50' cy='44' r='26' fill='%238a1020'/%3E"
-    "%3Ccircle cx='50' cy='44' r='26' fill='none' stroke='%23c01e34' stroke-width='2'/%3E"
-    "%3Cpath d='M50 72 a7 7 0 1 0 0.1 0z' fill='%23c01e34'/%3E"
+    "%3Crect width='100' height='100' rx='12' fill='%23050910'/%3E"
+    "%3Ccircle cx='50' cy='44' r='26' fill='%236fb8ec'/%3E"
+    "%3Ccircle cx='50' cy='44' r='26' fill='none' stroke='%238fcaf5' stroke-width='2'/%3E"
+    "%3Ccircle cx='58' cy='40' r='26' fill='%23050910'/%3E"
     "%3C/svg%3E"
 )
 
@@ -116,7 +116,6 @@ def topbar(data, current, prefix=""):
     links = "\n    ".join(items)
     return f"""<header class="top">
   <a class="top__mark" href="{home}">
-    <span class="top__crest" aria-hidden="true"></span>
     <span class="top__name">{esc(site.get("home_label") or "Ямигири")}</span>
     <span class="top__cult">Культ Вечного Рая</span>
   </a>
@@ -168,7 +167,7 @@ def document(data, page, body, css_link, js_link, body_class=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(site.get("description"))}">
-<meta name="theme-color" content="#0a0c10">
+<meta name="theme-color" content="#050910">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,6 +184,7 @@ def document(data, page, body, css_link, js_link, body_class=""):
   <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
 </footer>
 </main>
+<div class="crust" aria-hidden="true"></div>
 <script src="{js_link}" defer></script>
 </body>
 </html>

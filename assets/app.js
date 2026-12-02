@@ -1,17 +1,19 @@
 /* ============================================================================
-   Ямигири — каркас «Текст»
-   Минимальный скрипт: только лёгкое проявление блоков админки при прокрутке.
-   Ни частиц, ни курсора, ни занавеса, ни меню — текст читается сразу.
+   Ямигири — каркас «Лед»
+   Минимальный скрипт: лёгкое проявление блоков админки и переход между
+   страницами ледяной коркой.
    ========================================================================== */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
 
-  function init() {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- проявление (только для блоков админки) ---------------- */
+  function initReveal() {
     var targets = document.querySelectorAll(".reveal");
     if (!targets.length) return;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
       targets.forEach(function (el) { el.classList.add("is-in"); });
       return;
     }
@@ -26,6 +28,56 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------------- ледяная корка: переход ---------------- */
+  function initCrust() {
+    if (reduceMotion) return;
+    var crust = document.querySelector(".crust");
+    if (!crust) return;
+    var html = document.documentElement;
+
+    // Заходим: корка нарастает сверху вниз, потом — переход.
+    function cover(href) {
+      html.classList.add("crust-over");
+      window.setTimeout(function () {
+        try { sessionStorage.setItem("yg-crust", "1"); } catch (e) {}
+        location.href = href;
+      }, 520);
+    }
+
+    // Приходим: корка накрыла экран, затем отступает снизу вверх.
+    if (sessionStorage.getItem("yg-crust")) {
+      html.classList.add("crust-in");
+      window.setTimeout(function () {
+        html.classList.remove("crust-in");
+        html.classList.add("crust-away");
+        window.setTimeout(function () {
+          html.classList.remove("crust-away");
+          try { sessionStorage.removeItem("yg-crust"); } catch (e) {}
+        }, 620);
+      }, 60);
+    }
+
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || a.target === "_blank"
+        || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      try {
+        var url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      } catch (err) { return; }
+      e.preventDefault();
+      cover(a.href);
+    });
+  }
+
+  function init() {
+    initReveal();
+    initCrust();
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
