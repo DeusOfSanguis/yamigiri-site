@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Сборка сайта Ямигири — каркас «Текст».
+"""Сборка сайта Ямигири — мир «Лед Доумы».
 
-Структура страницы — только текст:
-  <header class="top">   верхняя полоса: название + текстовое меню глав
-  <main class="sheet">    заголовок (обложка главной /头 внутренней страницы),
-                          свиток текста, подпись
+Вся старая обёртка страниц удалена: сайт — это одна интерактивная
+панорама-мир на canvas, где по заледённой равнине можно «ходить»
+(перетаскивание / WASD / колесо), а главы представлены парящими
+томами-кристаллами. Клик по тому открывает главу в читателе-книге
+с переходом ледяной коркой.
 
-Контент: content/pages.json (метаданные) + content/<slug>.html (фрагменты
-чистой семантической разметки: section, h2/h3, p, ul/ol, blockquote, hr).
-Тема и скрипты: content/theme.css, content/app.js -> assets/.
+Контент: content/pages.json (метаданные) + content/<slug>.html (текст
+главы в чистой семантической разметке). build.py инкапсулирует текст
+глав в конфиг мира и генерирует:
+  index.html            — мир
+  <slug>/index.html     — редирект на /?b=<slug>
+  404.html              — минимальная страница
 """
 import html
 import json
@@ -29,10 +33,9 @@ FONTS = (
 FAVICON = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-    "%3Crect width='100' height='100' rx='12' fill='%23050910'/%3E"
+    "%3Crect width='100' height='100' rx='12' fill='%2304080f'/%3E"
     "%3Ccircle cx='50' cy='44' r='26' fill='%236fb8ec'/%3E"
-    "%3Ccircle cx='50' cy='44' r='26' fill='none' stroke='%238fcaf5' stroke-width='2'/%3E"
-    "%3Ccircle cx='58' cy='40' r='26' fill='%23050910'/%3E"
+    "%3Ccircle cx='58' cy='40' r='26' fill='%2304080f'/%3E"
     "%3C/svg%3E"
 )
 
@@ -48,7 +51,6 @@ def load():
 
 
 def asset_version():
-    """Версия для ссылок на CSS/JS: браузер не должен держать старьё."""
     parts = []
     for name in ("theme.css", "app.js"):
         path = os.path.join(CONTENT, name)
@@ -71,121 +73,156 @@ def resolve_pages(body, prefix):
     return re.sub(r"\{\{page:([\w-]+)\}\}", repl, body)
 
 
-def fragment(slug, prefix=""):
+def fragment(slug):
     path = os.path.join(CONTENT, slug + ".html")
     if not os.path.exists(path):
         return ""
     with open(path, encoding="utf-8") as f:
-        return resolve_pages(f.read().strip(), prefix)
+        return resolve_pages(f.read().strip(), "").strip()
 
 
 def esc(value):
     return html.escape(str(value or ""))
 
 
-def asset(name, prefix=""):
-    """Картинка из assets/img или внешний URL."""
-    if not name:
-        return ""
-    if name.startswith("http"):
-        return name
-    if os.path.exists(os.path.join(IMG, name)):
-        return f"{prefix}assets/img/{name}"
-    return f"{prefix}assets/img/{name}"
-
-
-def page_href(page):
-    return "./" if page["slug"] == "index" else "../"
-
-
-def topbar(data, current, prefix=""):
+def build_config(data):
+    """Конфиг мира: все главы с текстом, вложенный в страницу."""
+    chapters = []
+    for i, p in enumerate(data["pages"], start=1):
+        chapters.append({
+            "n": f"{i:02d}",
+            "slug": p["slug"],
+            "kanji": p.get("sigil") or "",
+            "title": p.get("nav") or ("Главная" if p["slug"] == "index" else p["title"]),
+            "full": p["title"],
+            "uptitle": p.get("cover_uptitle") or "",
+            "html": fragment(p["slug"]),
+        })
     site = data["site"]
-    home = prefix or "./"
-    items = []
-    i = 0
-    for p in data["pages"]:
-        i += 1
-        on = p["slug"] == current["slug"]
-        href = home if p["slug"] == "index" else f"{prefix}{p['slug']}/"
-        label = p.get("nav") or ("Главная" if p["slug"] == "index" else p["title"])
-        items.append(
-            f'<a class="top__link{" on" if on else ""}" href="{href}"'
-            + (' aria-current="page"' if on else "")
-            + f'><b>{i:02d}</b><span>{esc(label)}</span></a>'
-        )
-    links = "\n    ".join(items)
-    return f"""<header class="top">
-  <a class="top__mark" href="{home}">
-    <span class="top__name">{esc(site.get("home_label") or "Ямигири")}</span>
-    <span class="top__cult">Культ Вечного Рая</span>
-  </a>
-  <nav class="top__nav" aria-label="Главы">
-    {links}
-  </nav>
-</header>"""
+    return {
+        "name": site.get("name"),
+        "homeLabel": site.get("home_label") or "Ямигири",
+        "cult": "Культ Вечного Рая",
+        "quote": data["pages"][0].get("hero_quote") or "",
+        "quoteBy": data["pages"][0].get("hero_quote_author") or "",
+        "chapters": chapters,
+    }
 
 
-def hero_index(data, prefix=""):
-    site = data["site"]
-    page = data["pages"][0]
-    words = ((page.get("hero_title_1") or "ЯМИ") + " " + (page.get("hero_title_2") or "ГИРИ")).split()
-    title = " ".join(f'<span class="w">{esc(w)}</span>' for w in words) or '<span class="w">ЯМИГИРИ</span>'
-    items = []
-    i = 0
-    for p in data["pages"][1:]:
-        i += 1
-        items.append(
-            f'<li><a href="{p["slug"]}/"><b>{i:02d}</b>{esc(p.get("nav") or p["title"])}</a></li>'
-        )
-    return f"""<section class="hero">
-  <p class="hero__eyebrow">Культ Вечного Рая</p>
-  <h1 class="hero__title">{title}</h1>
-  <p class="hero__lead">{esc(page.get("hero_quote") or "")}</p>
-  <p class="hero__by">{esc(page.get("hero_quote_author") or "")}</p>
-  <p class="hero__cap">Главы</p>
-  <ol class="chapters">
-    {"".join(items)}
-  </ol>
-</section>"""
-
-
-def page_head(page, prefix=""):
-    return f"""<header class="page">
-  <p class="page__uptitle">{esc(page.get("cover_uptitle") or "")}</p>
-  <h1 class="page__title">{esc(page.get("cover_title") or page["title"])}</h1>
-  <span class="page__rule"></span>
-</header>"""
-
-
-def document(data, page, body, css_link, js_link, body_class=""):
-    site = data["site"]
-    title = site["name"] if page["slug"] == "index" else f'{page["title"]} — {site["name"]}'
+def document_world(cfg, css_link, js_link):
+    cfg_json = json.dumps(cfg, ensure_ascii=False)
     return f"""<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(site.get("description"))}">
-<meta name="theme-color" content="#050910">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(cfg["name"])}</title>
+<meta name="description" content="Ямигири — отряд Культа Вечного Рая">
+<meta name="theme-color" content="#04080f">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{css_link}">
-<noscript><style>.reveal{{opacity:1!important;transform:none!important}}</style></noscript>
 </head>
-<body class="p-{esc(page["slug"])} {body_class}">
-{topbar(data, page, "" if page["slug"] == "index" else "../")}
-<main class="sheet">
-{body}
-<footer class="foot">
-  <span>Культ Вечного Рая · отряд Ямигири</span>
-  <span class="foot__kanji" aria-hidden="true">蓮 · 氷 · 月</span>
-</footer>
-</main>
+<body class="world-body">
+<canvas id="world" aria-label="Заледённый мир Ямигири. Перетащите, чтобы двигаться."></canvas>
+
 <div class="crust" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="hud__mark" href="/">
+    <span class="hud__name">{esc(cfg["homeLabel"])}</span>
+    <span class="hud__cult">{esc(cfg["cult"])}</span>
+  </a>
+  <button class="hud__btn" type="button" id="btn-chapters">
+    <span class="hud__btn-ico" aria-hidden="true">☰</span>Главы
+  </button>
+</header>
+
+<div class="panel chapters" id="chapters" role="dialog" aria-label="Главы" hidden>
+  <p class="panel__cap">Тома</p>
+  <nav class="panel__list">
+    {"".join(
+        f'<button type="button" class="chap" data-slug="{esc(c["slug"])}">'
+        f'<i class="chap__kanji" aria-hidden="true">{esc(c["kanji"])}</i>'
+        f'<b>{esc(c["n"])}</b><span>{esc(c["title"])}</span></button>'
+        for c in cfg["chapters"]
+    )}
+  </nav>
+  <p class="panel__foot">{esc(cfg["cult"])} · отряд Ямигири</p>
+</div>
+
+<p class="hint" id="hint">Перетащите экран — идти по льду · кликайте по парящим томам</p>
+
+<div class="intro" id="intro">
+  <div class="intro__in">
+    <p class="intro__eyebrow">{esc(cfg["cult"])}</p>
+    <h1 class="intro__title">{esc(cfg["homeLabel"])}</h1>
+    <p class="intro__quote">{esc(cfg["quote"])}</p>
+    <button class="intro__enter" type="button" id="btn-enter">Войти в мир</button>
+  </div>
+</div>
+
+<div class="reader" id="reader" hidden>
+  <div class="reader__veil" data-close></div>
+  <div class="reader__book">
+    <header class="reader__head">
+      <span class="reader__kanji" aria-hidden="true"></span>
+      <div class="reader__heading">
+        <p class="reader__uptitle"></p>
+        <h2 class="reader__title"></h2>
+      </div>
+      <button class="reader__close" type="button" data-close aria-label="Закрыть">✕</button>
+    </header>
+    <div class="reader__body" id="reader-body"></div>
+    <nav class="reader__nav">
+      <button type="button" id="reader-prev">← Предыдущая</button>
+      <span class="reader__count" id="reader-count"></span>
+      <button type="button" id="reader-next">Следующая →</button>
+    </nav>
+  </div>
+</div>
+
+<script>window.YG = {cfg_json};</script>
 <script src="{js_link}" defer></script>
+</body>
+</html>
+"""
+
+
+def redirect_page(slug):
+    return f"""<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=/?b={slug}">
+<link rel="canonical" href="/?b={slug}">
+<title>Ямигири — мир</title>
+</head>
+<body>
+<p>Переход в мир Ямигири… <a href="/?b={slug}">открыть</a>.</p>
+</body>
+</html>
+"""
+
+
+def page404():
+    return """<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — Ямигири</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="world-body">
+<div class="notfound">
+  <p class="notfound__kanji" aria-hidden="true">404</p>
+  <h1>Свиток не найден</h1>
+  <p>Такой страницы нет в заледённом мире. Вернитесь к главным томам.</p>
+  <p><a class="notfound__btn" href="/">На главную</a></p>
+</div>
 </body>
 </html>
 """
@@ -205,34 +242,25 @@ def build():
         with open(os.path.join(SITE, "CNAME"), "w", encoding="utf-8") as f:
             f.write(domain + "\n")
 
+    cfg = build_config(data)
+    world = document_world(cfg, f"/assets/style.css?v={VER}", f"/assets/app.js?v={VER}")
+    with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
+        f.write(world)
+
     for page in data["pages"]:
-        is_index = page["slug"] == "index"
-        prefix = "" if is_index else "../"
-        body = fragment(page["slug"], prefix)
-        content = (hero_index(data, prefix) if is_index else page_head(page, prefix)) + body
-        out = document(data, page, content,
-                       f"{prefix}assets/style.css?v={VER}",
-                       f"{prefix}assets/app.js?v={VER}")
-        out_dir = SITE if is_index else os.path.join(SITE, page["slug"])
+        if page["slug"] == "index":
+            continue
+        out_dir = os.path.join(SITE, page["slug"])
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(out)
+            f.write(redirect_page(page["slug"]))
 
-    # 404
-    page404 = {"slug": "404", "title": "Страница не найдена"}
-    body404 = """<section>
-  <p class="h-meta"><span class="h-num">404</span></p>
-  <h2>Свиток не найден</h2>
-  <p class="lead">Такой страницы нет. Вернитесь к главам в меню сверху.</p>
-  <p><a href="/">На главную</a></p>
-</section>"""
-    out404 = document(data, page404, body404, "/assets/style.css", "/assets/app.js", "p-404")
     with open(os.path.join(SITE, "404.html"), "w", encoding="utf-8") as f:
-        f.write(out404)
+        f.write(page404())
 
-    print("Собрано страниц:", len(data["pages"]))
-    for p in data["pages"]:
-        print(f"  /{'' if p['slug'] == 'index' else p['slug'] + '/'}  ({p['title']})")
+    print("Мир собран. Глав-томов:", len(cfg["chapters"]))
+    for c in cfg["chapters"]:
+        print(f"  {c['n']} · {c['kanji']} {c['title']}  ({c['slug']})")
     if domain:
         print("Домен:", domain)
 
