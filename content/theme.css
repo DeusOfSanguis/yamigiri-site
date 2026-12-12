@@ -40,6 +40,7 @@ a { color: var(--ice-bri); }
   display: block;
   touch-action: none;
   cursor: grab;
+  background: #04080f;
 }
 #world.dragging { cursor: grabbing; }
 
@@ -170,6 +171,25 @@ a { color: var(--ice-bri); }
   color: var(--muted);
 }
 .reveal.is-in { opacity: 1; transform: none; }
+
+/* подсказка у тома в мире */
+.world-tip {
+  position: fixed;
+  z-index: 80;
+  transform: translate(-50%, -100%);
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(6, 14, 22, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ice-bri);
+  pointer-events: none;
+  white-space: nowrap;
+  display: none;
+}
 
 /* ---------------- подсказка ---------------- */
 .hint {
@@ -485,6 +505,19 @@ a { color: var(--ice-bri); }
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   color: var(--muted);
+}
+
+/* отсутствие WebGL */
+.nowebgl {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 /* ---------------- 404 ---------------- */

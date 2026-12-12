@@ -153,7 +153,7 @@ def document_world(cfg, css_link, js_link):
   <p class="panel__foot">{esc(cfg["cult"])} · отряд Ямигири</p>
 </div>
 
-<p class="hint" id="hint">Перетащите экран — идти по льду · кликайте по парящим томам</p>
+<p class="hint" id="hint">Перетащите — обойти храм · колесо — зум · клик по тому — глава</p>
 
 <div class="intro" id="intro">
   <div class="intro__in">
