@@ -62,11 +62,15 @@
     var c = Math.cos(a), s = Math.sin(a);
     out.fill(0); out[5] = c; out[6] = -s; out[9] = s; out[10] = c; out[15] = 1; return out;
   }
+  // mul(out, a, b) -> out = a * b; mul(out, b) -> out = out * b
   function mul(out, a, b) {
+    if (b === undefined) { b = a; a = out; }
+    var o = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
-      out[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1]
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1]
         + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
     }
+    for (var i = 0; i < 16; i++) out[i] = o[i];
     return out;
   }
   function transformPoint(m, p) {
@@ -258,7 +262,9 @@
   var GLOW_VERT = [
     "attribute vec2 aCorner;",
     "uniform mat4 uProj, uView; uniform vec3 uPos; uniform float uSize;",
+    "varying vec2 vCorner;",
     "void main() {",
+    "  vCorner = aCorner;",
     "  vec3 viewPos = (uView * vec4(uPos, 1.0)).xyz;",
     "  vec3 right = vec3(uView[0][0], uView[1][0], uView[2][0]);",
     "  vec3 up = vec3(uView[0][1], uView[1][1], uView[2][1]);",
@@ -323,15 +329,12 @@
 
   function makeBuffers(g) {
     var buf = { n: g.n };
-    buf.pos = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.pos);
-    gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW);
-    buf.norm = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.norm);
-    gl.bufferData(gl.ARRAY_BUFFER, g.norm, gl.STATIC_DRAW);
-    buf.col = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.col);
-    gl.bufferData(gl.ARRAY_BUFFER, g.col, gl.STATIC_DRAW);
+    ["pos", "norm", "col"].forEach(function (key) {
+      if (!g[key]) return;              // у служебных квадов нет нормалей/цвета
+      buf[key] = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf[key]);
+      gl.bufferData(gl.ARRAY_BUFFER, g[key], gl.STATIC_DRAW);
+    });
     buf.idx = gl.createBuffer();
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.idx);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.idx, gl.STATIC_DRAW);
@@ -583,7 +586,7 @@
   }
   function project(p) {
     var m = mat4();
-    mul(m, VIEW, PROJ);
+    mul(m, PROJ, VIEW);
     var clip = transformPoint(m, [p[0], p[1], p[2], 1]);
     var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
     if (w <= 0 || clip[2] / w <= 0) return null;
@@ -712,6 +715,9 @@
   var W = 0, H = 0, DPR = 1;
   var PROJ = mat4(), VIEW = mat4(), MODEL = mat4();
   var eyeMat = mat4();
+  function identity(m) {
+    m.fill(0); m[0] = 1; m[5] = 1; m[10] = 1; m[15] = 1; return m;
+  }
 
   function resize() {
     W = window.innerWidth;
@@ -755,9 +761,10 @@
     gl.depthMask(false);
     gl.cullFace(gl.FRONT);
     gl.enable(gl.CULL_FACE);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.pos);
+    gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf.pos);
     gl.enableVertexAttribArray(LSky.aPos);
     gl.vertexAttribPointer(LSky.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, skyBuf.idx);
     gl.uniformMatrix4fv(LSky.uProj, false, PROJ);
     gl.uniformMatrix4fv(LSky.uView, false, VIEW);
     gl.uniform1f(LSky.uTime, TIME);
@@ -880,6 +887,7 @@
 
     for (var i = 0; i < temple.length; i++) {
       var obj = temple[i];
+      identity(MODEL);
       var m = obj.model(MODEL);
       drawMesh(obj.buf, m, obj.emissive);
     }
