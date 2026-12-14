@@ -116,6 +116,8 @@
     return geo(pos, norm, idx, col);
   }
   function cyl(r, h, seg, topR, botR) {
+    if (topR === undefined) topR = r;
+    if (botR === undefined) botR = r;
     var pos = [], norm = [], idx = [], col = [];
     var dark = [0.30, 0.52, 0.68], light = [0.42, 0.66, 0.84];
     var i, a0, a1, x0, z0, x1, z1;
@@ -342,8 +344,29 @@
   }
   function locs(prog, names) {
     var out = {};
-    names.forEach(function (n) { out[n] = gl.getUniformLocation(prog, n); });
+    names.forEach(function (n) {
+      var a = gl.getAttribLocation(prog, n);
+      out[n] = (a >= 0) ? a : gl.getUniformLocation(prog, n);
+    });
     return out;
+  }
+  // Включает только нужные атрибуты и выключает оставшиеся от прошлой программы,
+  // иначе указатели указывают на чужие VBO и WebGL ругается на размер буфера.
+  var attribOn = {};
+  function bindAttribs(list) {
+    var used = {};
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (it[0] === null || it[0] === undefined || it[0] < 0) continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, it[1]);
+      gl.enableVertexAttribArray(it[0]);
+      gl.vertexAttribPointer(it[0], it[2], gl.FLOAT, false, 0, 0);
+      used[it[0]] = true;
+    }
+    for (var k in attribOn) {
+      if (attribOn[k] && !used[k]) gl.disableVertexAttribArray(+k);
+    }
+    attribOn = used;
   }
   var LMesh = locs(progMesh, ["aPos", "aNorm", "aCol", "uProj", "uView", "uModel",
     "uLightDir", "uAmbient", "uFogColor", "uEmissive", "uFogDensity"]);
@@ -733,15 +756,11 @@
 
   function drawMesh(buf, model, emissive) {
     gl.useProgram(progMesh);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.pos);
-    gl.enableVertexAttribArray(LMesh.aPos);
-    gl.vertexAttribPointer(LMesh.aPos, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.norm);
-    gl.enableVertexAttribArray(LMesh.aNorm);
-    gl.vertexAttribPointer(LMesh.aNorm, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf.col);
-    gl.enableVertexAttribArray(LMesh.aCol);
-    gl.vertexAttribPointer(LMesh.aCol, 3, gl.FLOAT, false, 0, 0);
+    bindAttribs([
+      [LMesh.aPos, buf.pos, 3],
+      [LMesh.aNorm, buf.norm, 3],
+      [LMesh.aCol, buf.col, 3],
+    ]);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.idx);
     gl.uniformMatrix4fv(LMesh.uProj, false, PROJ);
     gl.uniformMatrix4fv(LMesh.uView, false, VIEW);
@@ -761,9 +780,7 @@
     gl.depthMask(false);
     gl.cullFace(gl.FRONT);
     gl.enable(gl.CULL_FACE);
-    gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf.pos);
-    gl.enableVertexAttribArray(LSky.aPos);
-    gl.vertexAttribPointer(LSky.aPos, 3, gl.FLOAT, false, 0, 0);
+    bindAttribs([[LSky.aPos, skyBuf.pos, 3]]);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, skyBuf.idx);
     gl.uniformMatrix4fv(LSky.uProj, false, PROJ);
     gl.uniformMatrix4fv(LSky.uView, false, VIEW);
@@ -786,9 +803,8 @@
     gl.depthMask(false);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    gl.bindBuffer(gl.ARRAY_BUFFER, glowBuf.pos);
-    gl.enableVertexAttribArray(LGlow.aCorner);
-    gl.vertexAttribPointer(LGlow.aCorner, 2, gl.FLOAT, false, 0, 0);
+    bindAttribs([[LGlow.aCorner, glowBuf.pos, 2]]);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glowBuf.idx);
     gl.uniformMatrix4fv(LGlow.uProj, false, PROJ);
     gl.uniformMatrix4fv(LGlow.uView, false, VIEW);
     for (var i = 0; i < glows.length; i++) {
@@ -834,15 +850,11 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
     gl.depthMask(false);
-    gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf.p);
-    gl.enableVertexAttribArray(LPoint.aPos);
-    gl.vertexAttribPointer(LPoint.aPos, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf.ph);
-    gl.enableVertexAttribArray(LPoint.aPhase);
-    gl.vertexAttribPointer(LPoint.aPhase, 1, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf.sz);
-    gl.enableVertexAttribArray(LPoint.aSize);
-    gl.vertexAttribPointer(LPoint.aSize, 1, gl.FLOAT, false, 0, 0);
+    bindAttribs([
+      [LPoint.aPos, moteBuf.p, 3],
+      [LPoint.aPhase, moteBuf.ph, 1],
+      [LPoint.aSize, moteBuf.sz, 1],
+    ]);
     gl.uniformMatrix4fv(LPoint.uProj, false, PROJ);
     gl.uniformMatrix4fv(LPoint.uView, false, VIEW);
     gl.uniform1f(LPoint.uTime, TIME);
