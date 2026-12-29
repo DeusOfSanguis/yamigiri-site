@@ -1,0 +1,55 @@
+{
+  "models": [
+    {
+      "file": "room.glb, props.glb",
+      "title": "Процедурные архитектура, алтарь, лёд-лотос, реквизит, 11 документов, реестр и фонари",
+      "author": "Yamigiri project",
+      "source": "tools/temple/build_scene.py",
+      "license": "CC0 / собственная работа проекта",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Сгенерировано скриптом; текстуры Poly Haven встроены в GLB"
+    }
+  ],
+  "textures": [
+    {
+      "file": "room.glb (floor_wood)",
+      "title": "Old Wooden Floor 02",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/old_wooden_floor_02",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "changes": "1K diffuse/normal GL, roughness упакована в PNG для glTF"
+    },
+    {
+      "file": "room.glb (table_planks), props.glb (item_wood)",
+      "title": "Old Planks 02",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/old_planks_02",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "changes": "1K diffuse/normal GL, roughness упакована в PNG для glTF; лёгкая тонировка"
+    }
+  ],
+  "audio": [
+    {
+      "file": "content/temple/music.mp3",
+      "title": "Eastern Thought",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100682",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Оригинальный MP3 с incompetech.com без изменений; воспроизведение в цикле (loop), громкость 15%"
+    }
+  ],
+  "libraries": [
+    {
+      "file": "content/temple/vendor/",
+      "title": "three.js 0.187.0",
+      "author": "three.js authors",
+      "source": "https://threejs.org/",
+      "license": "MIT",
+      "licenseUrl": "content/temple/vendor/LICENSE",
+      "changes": "Только необходимые файлы: three.module.js, three.core.js, GLTFLoader, BufferGeometryUtils, SkeletonUtils"
+    }
+  ]
+}

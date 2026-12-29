@@ -3,70 +3,1189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Культ Вечного Рая</title>
+<title>Ямигири — Культ Вечного Рая</title>
 <meta name="description" content="Ямигири — отряд Культа Вечного Рая">
+<link rel="canonical" href="https://yamigiri.bloodpact.su/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yamigiri.bloodpact.su/">
+<meta property="og:title" content="Ямигири — Культ Вечного Рая">
+<meta property="og:description" content="Ямигири — отряд Культа Вечного Рая">
+<meta property="og:image" content="https://yamigiri.bloodpact.su/assets/entry-ea21cacb.jpg">
+<meta name="twitter:image" content="https://yamigiri.bloodpact.su/assets/entry-ea21cacb.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Культ Вечного Рая">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ямигири — Культ Вечного Рая">
+<meta name="twitter:description" content="Ямигири — отряд Культа Вечного Рая">
 <meta name="theme-color" content="#04080f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%2304080f'/%3E%3Ccircle cx='50' cy='44' r='26' fill='%236fb8ec'/%3E%3Ccircle cx='58' cy='40' r='26' fill='%2304080f'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=1797257051">
+<link rel="stylesheet" href="/assets/style.css?v=9cee47657dde">
+<style>:root { --entry-image: url("/assets/entry-ea21cacb.jpg"); }</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/assets/temple/b8ace3f4cb8b/vendor/three.module.js",
+    "three/addons/": "/assets/temple/b8ace3f4cb8b/vendor/addons/"
+  }
+}
+</script>
 </head>
-<body class="world-body">
-<canvas id="world" aria-label="Заледённый мир Ямигири. Перетащите, чтобы двигаться."></canvas>
-
-<div class="crust" aria-hidden="true"></div>
-
-<header class="hud">
-  <a class="hud__mark" href="/">
-    <span class="hud__name">ЯМИГИРИ</span>
-    <span class="hud__cult">Культ Вечного Рая</span>
-  </a>
-  <button class="hud__btn" type="button" id="btn-chapters">
-    <span class="hud__btn-ico" aria-hidden="true">☰</span>Главы
-  </button>
-</header>
-
-<div class="panel chapters" id="chapters" role="dialog" aria-label="Главы" hidden>
-  <p class="panel__cap">Тома</p>
-  <nav class="panel__list">
-    <button type="button" class="chap" data-slug="index"><i class="chap__kanji" aria-hidden="true">闇</i><b>01</b><span>Главная</span></button><button type="button" class="chap" data-slug="ierarhiya"><i class="chap__kanji" aria-hidden="true">位</i><b>02</b><span>Иерархия</span></button><button type="button" class="chap" data-slug="shramy"><i class="chap__kanji" aria-hidden="true">傷</i><b>03</b><span>Шрамы</span></button><button type="button" class="chap" data-slug="lotosy"><i class="chap__kanji" aria-hidden="true">蓮</i><b>04</b><span>Лотосы</span></button><button type="button" class="chap" data-slug="blagosloveniya"><i class="chap__kanji" aria-hidden="true">祝</i><b>05</b><span>Благословения</span></button><button type="button" class="chap" data-slug="zhalovaniya"><i class="chap__kanji" aria-hidden="true">俸</i><b>06</b><span>Жалования</span></button><button type="button" class="chap" data-slug="meropriyatiya"><i class="chap__kanji" aria-hidden="true">祭</i><b>07</b><span>Мероприятия</span></button><button type="button" class="chap" data-slug="travy"><i class="chap__kanji" aria-hidden="true">草</i><b>08</b><span>Травы</span></button><button type="button" class="chap" data-slug="molitvy"><i class="chap__kanji" aria-hidden="true">祈</i><b>09</b><span>Молитвы</span></button><button type="button" class="chap" data-slug="magiya-krovi"><i class="chap__kanji" aria-hidden="true">血</i><b>10</b><span>Магия крови</span></button><button type="button" class="chap" data-slug="otnosheniya"><i class="chap__kanji" aria-hidden="true">縁</i><b>11</b><span>Отношения</span></button>
-  </nav>
-  <p class="panel__foot">Культ Вечного Рая · отряд Ямигири</p>
+<body class="world-body is-booting" data-view="home">
+<noscript>
+<div class="noscript">
+<p class="noscript__title">Для чтения нужен JavaScript…</p>
+<p class="noscript__text">Включите JavaScript или откройте главы по ссылкам:</p>
+<ul class="noscript__list">
+<li><a class="noscript__link" href="/">Главная страница</a></li>
+<li><a class="noscript__link" href="/ierarhiya/">Внутренняя иерархия</a></li>
+<li><a class="noscript__link" href="/shramy/">Шрамы культа</a></li>
+<li><a class="noscript__link" href="/lotosy/">Лотосы</a></li>
+<li><a class="noscript__link" href="/blagosloveniya/">Благословения</a></li>
+<li><a class="noscript__link" href="/zhalovaniya/">Жалования</a></li>
+<li><a class="noscript__link" href="/meropriyatiya/">Мероприятия культа</a></li>
+<li><a class="noscript__link" href="/travy/">Энциклопедия трав</a></li>
+<li><a class="noscript__link" href="/molitvy/">Проповеди и молитвы</a></li>
+<li><a class="noscript__link" href="/magiya-krovi/">Магия крови</a></li>
+<li><a class="noscript__link" href="/otnosheniya/">Отношение к отрядам</a></li>
+</ul>
+<p class="noscript__foot"><a class="noscript__link" href="/?mode=read">Каталог глав</a></p>
 </div>
-
-<p class="hint" id="hint">Перетащите — обойти храм · колесо — зум · клик по тому — глава</p>
-
-<div class="intro" id="intro">
-  <div class="intro__in">
+</noscript>
+<section class="home" id="home" aria-label="Вход в Ямигири">
+  <div class="home__bg" aria-hidden="true"></div>
+  <div class="home__in">
     <p class="intro__eyebrow">Культ Вечного Рая</p>
     <h1 class="intro__title">ЯМИГИРИ</h1>
     <p class="intro__quote">Отряд демонов-культистов, что несёт веру под руководством смотрящей высшей луны.</p>
-    <button class="intro__enter" type="button" id="btn-enter">Войти в мир</button>
+    <div class="home__actions">
+      <button class="intro__enter" type="button" id="btn-enter-temple">Войти в храм</button>
+      <button class="intro__enter intro__enter--ghost" type="button" id="btn-read-fast">Читать без 3D</button>
+    </div>
+    <button class="home__credits" type="button" data-credits-open>Авторы</button>
+  </div>
+</section>
+
+<div class="lib" id="library" hidden>
+  <h1 class="visually-hidden" id="lib-catalog-title">Каталог глав</h1>
+  <header class="lib__top">
+    <a class="hud__mark" href="/" data-home-link>
+      <span class="hud__name">ЯМИГИРИ</span>
+      <span class="hud__cult">Культ Вечного Рая</span>
+    </a>
+    <div class="lib__top-actions">
+      <button class="hud__btn" type="button" data-credits-open>Авторы</button>
+      <button class="hud__btn lib__temple-btn" type="button" id="btn-temple-from-catalog">Войти в храм</button>
+    </div>
+  </header>
+  <div class="lib__layout">
+    <aside class="lib__side" id="lib-side" aria-label="Каталог глав">
+      <label class="lib__search">
+        <span class="visually-hidden">Поиск по главам</span>
+        <input id="search-input" type="search" placeholder="Поиск по заголовкам и тексту…" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="lib__notice" id="lib-notice" role="status" hidden></p>
+      <nav class="lib__toc" id="toc-list" aria-label="Главы"></nav>
+      <p class="lib__empty" id="lib-empty" role="status" hidden></p>
+    </aside>
+    <main class="lib__main" id="lib-main">
+      <div class="lib__placeholder" id="lib-placeholder">
+        <p class="lib__placeholder-cap">Каталог глав</p>
+        <p>Выберите главу в оглавлении.</p>
+      </div>
+      <article class="lib__article" id="fast-article" hidden>
+        <div class="lib__chapter-bar">
+          <button class="hud__btn lib__back" type="button" id="btn-fast-close">← К списку</button>
+        </div>
+        <header class="reader__head lib__head">
+          <span class="reader__kanji" lang="ja" aria-hidden="true"></span>
+          <div class="reader__heading">
+            <p class="reader__uptitle"></p>
+            <h1 class="reader__title" id="fast-title" tabindex="-1"></h1>
+          </div>
+        </header>
+        <div class="reader__body doc-body" id="fast-body"></div>
+        <nav class="reader__nav" aria-label="Навигация по главам">
+          <button type="button" id="fast-prev">← Предыдущая глава</button>
+          <span class="reader__count" id="fast-count"></span>
+          <button type="button" id="fast-next">Следующая глава →</button>
+        </nav>
+      </article>
+    </main>
   </div>
 </div>
 
-<div class="reader" id="reader" hidden>
+<div class="temple" id="temple" hidden>
+  <div class="temple__stage" id="temple-stage"></div>
+  <header class="hud">
+    <a class="hud__mark" href="/" data-home-link>
+      <span class="hud__name">ЯМИГИРИ</span>
+      <span class="hud__cult">Культ Вечного Рая</span>
+    </a>
+    <div class="hud__actions">
+      <button class="hud__btn" type="button" data-credits-open>Авторы</button>
+      <button class="hud__btn" type="button" id="btn-temple-help" aria-haspopup="dialog">
+        <span class="hud__btn-ico" aria-hidden="true">⌨</span>Клавиши
+      </button>
+      <button class="hud__btn" type="button" id="btn-temple-music" aria-pressed="false" hidden>Включить музыку</button>
+      <button class="hud__btn" type="button" id="btn-temple-lock" aria-pressed="false" hidden>Захват мыши</button>
+      <button class="hud__btn" type="button" id="btn-temple-catalog">
+        <span class="hud__btn-ico" aria-hidden="true">☰</span>К главам
+      </button>
+    </div>
+  </header>
+  <div class="temple__crosshair" id="temple-crosshair" aria-hidden="true" hidden></div>
+  <div class="temple__hover" id="temple-hover" aria-hidden="true" hidden>
+    <span class="temple__hover-name" id="temple-hover-name"></span>
+    <span class="temple__hover-act" id="temple-hover-action"></span>
+  </div>
+  <div class="temple__status" id="temple-status" role="status" hidden></div>
+</div>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" tabindex="-1" hidden>
   <div class="reader__veil" data-close></div>
   <div class="reader__book">
     <header class="reader__head">
-      <span class="reader__kanji" aria-hidden="true"></span>
+      <span class="reader__kanji" lang="ja" aria-hidden="true"></span>
       <div class="reader__heading">
         <p class="reader__uptitle"></p>
-        <h2 class="reader__title"></h2>
+        <h1 class="reader__title" id="reader-title"></h1>
       </div>
       <button class="reader__close" type="button" data-close aria-label="Закрыть">✕</button>
     </header>
-    <div class="reader__body" id="reader-body"></div>
-    <nav class="reader__nav">
-      <button type="button" id="reader-prev">← Предыдущая</button>
+    <div class="reader__body doc-body" id="reader-body"><div class="reader__flow" id="reader-flow"></div></div>
+    <div class="reader__pager" id="reader-pager" hidden>
+      <button type="button" id="reader-page-prev">← Страница</button>
+      <span class="reader__page-count" id="reader-page-count"></span>
+      <button type="button" id="reader-page-next">Страница →</button>
+    </div>
+    <nav class="reader__nav" aria-label="Навигация по главам">
+      <button type="button" id="reader-prev">← Предыдущая глава</button>
       <span class="reader__count" id="reader-count"></span>
-      <button type="button" id="reader-next">Следующая →</button>
+      <button type="button" id="reader-next">Следующая глава →</button>
     </nav>
   </div>
 </div>
 
-<script>window.YG = {"name": "Культ Вечного Рая", "homeLabel": "ЯМИГИРИ", "cult": "Культ Вечного Рая", "quote": "Отряд демонов-культистов, что несёт веру под руководством смотрящей высшей луны.", "quoteBy": "Культ Вечного Рая", "chapters": [{"n": "01", "slug": "index", "kanji": "闇", "title": "Главная", "full": "Главная страница", "uptitle": "Культ Вечного Рая", "html": "<!-- Главная: отряд, задачи, руководство, выдающиеся члены -->\n\n<section id=\"faction\">\n\n<p class=\"h-meta\"><span class=\"h-kanji\">闇</span><span class=\"h-num\">01</span></p>\n\n<h2>Отряд</h2>\n\n<p class=\"lead\">Ямигири - это отряд демонов - культистов, что работают в культе вечного рая и занимаются распространением своей веры под руководством своей смотрящей высшей луны.</p>\n\n</section>\n\n<hr>\n\n<section id=\"tasks\">\n\n<p class=\"h-meta\"><span class=\"h-kanji\">務</span><span class=\"h-num\">02</span></p>\n\n<h2>Задачи отряда</h2>\n\n<ol>\n<li>Работа в культе</li>\n<li>Распространение веры культа</li>\n<li>Проведение пиров</li>\n</ol>\n\n</section>\n\n<hr>\n\n<section id=\"moons\">\n\n<p class=\"h-meta\"><span class=\"h-kanji\">月</span><span class=\"h-num\">03</span></p>\n\n<h2>Руководство отряда</h2>\n\n<p>4-я Высшая луна · Смотрящая Высшая луна</p>\n\n<p>2-я Высшая луна · Смотрящая Высшая луна</p>\n\n<p>Должность · КМД-Отряда</p>\n\n<p>6-я Низшая луна · Смотрящая Низшая луна</p>\n\n</section>\n\n<hr>\n\n<section id=\"members\">\n\n<p class=\"h-meta\"><span class=\"h-kanji\">誉</span><span class=\"h-num\">04</span></p>\n\n<h2>Выдающиеся члены</h2>\n\n<h3><span class=\"h-num\">01</span>Сасан Хаттори</h3>\n\n<p class=\"h-sub\">Зам.КМД</p>\n\n<p>Причина ухода: армия</p>\n\n<p>Заслуги: преданность Культу</p>\n\n<h3><span class=\"h-num\">02</span>Фуджита Хаттори</h3>\n\n<p class=\"h-sub\">Зам.КМД</p>\n\n<p>Причина ухода: так сказал Сасан</p>\n\n<p>Заслуги: преданность Культу 2х + нафармил на нас 200кк</p>\n\n<h3><span class=\"h-num\">03</span>Аято Томи</h3>\n\n<p class=\"h-sub\">Зам.КМД</p>\n\n<p>Причина ухода: армия</p>\n\n<p>Заслуги: преданность Культу</p>\n\n</section>\n\n<hr>\n\n<section id=\"codex\">\n\n<p class=\"h-meta\"><span class=\"h-kanji\">典</span><span class=\"h-num\">05</span></p>\n\n<h2>Разделы устава</h2>\n\n<p class=\"chips\">\n\n<a class=\"btn btn--ghost\" href=\"ierarhiya/\">Иерархия</a>\n\n<a class=\"btn btn--ghost\" href=\"shramy/\">Шрамы</a>\n\n<a class=\"btn btn--ghost\" href=\"lotosy/\">Лотосы</a>\n\n<a class=\"btn btn--ghost\" href=\"blagosloveniya/\">Благословения</a>\n\n<a class=\"btn btn--ghost\" href=\"zhalovaniya/\">Жалования</a>\n\n<a class=\"btn btn--ghost\" href=\"meropriyatiya/\">Мероприятия</a>\n\n<a class=\"btn btn--ghost\" href=\"travy/\">Травы</a>\n\n<a class=\"btn btn--ghost\" href=\"molitvy/\">Молитвы</a>\n\n<a class=\"btn btn--ghost\" href=\"magiya-krovi/\">Магия крови</a>\n\n<a class=\"btn btn--ghost\" href=\"otnosheniya/\">Отношения</a>\n\n</p>\n\n</section>"}, {"n": "02", "slug": "ierarhiya", "kanji": "位", "title": "Иерархия", "full": "Внутренняя иерархия", "uptitle": "Устав", "html": "<section>\n\n<p class=\"lead\">(без учета демонов 12-ти лун, они стоят выше внут. Иерархии)</p>\n\n</section>\n\n<h3><span class=\"h-num\">01</span>Апостол ( КМД- Отряда)</h3>\n\n<p class=\"h-sub\">слоты: 1</p>\n\n<p>Полномочия: выдача благословений, выговоров и предупреждений членам Культа. + все полномочия нижестоящих</p>\n\n<p>Требования: прохождение личного обзвона от Высшей луны отряда.</p>\n\n<p>Яширо Хашинаби — ранг 12 (Шико), предел 5-й, @Des Hade, STEAM_0:0:440387284</p>\n\n<h3><span class=\"h-num\">02</span>Архиепископ ( Зам.КМД)</h3>\n\n<p class=\"h-sub\">слоты: 2</p>\n\n<p>Полномочия: Проведение членам культа воскресных служений служений и жертвоприношений, выдача предов членам культа, ношение шапки без выполненного задания, выдача благословений с одобрения высшего состава ( КМД+). + все полномочия нижестоящих.</p>\n\n<p>Требования: прохождение личного обзвона от КМД-Отряда и одобрение на становление на должность от Высшей/Низшей луны отряда.</p>\n\n<p>Аято Томи — ранг 8 (Шико), предел 4-й, @mr.agat, STEAM_0:1:868273615</p>\n\n<p>Фуджита Хаттори — ранг 12 ( Шико), предел 5-й, @roopotzzz, STEAM_0:0:781904757</p>\n\n<h3><span class=\"h-num\">03</span>Инквизитор (Старшие храмовники)</h3>\n\n<p class=\"h-sub\">слоты: 6</p>\n\n<p>Полномочия: проведение испытаний демонам, выдача наказаний членам Культа вплоть до выговора ( с одобрением Архиепископа/Апостола+) + все полномочия нижестоящих.</p>\n\n<p>Требования: побывать на 7 удачных инквизициях, провести 3 испытания демонам и 1 членам культа, под присмотром Лун, не иметь выговоров в отряде, иметь по крайней мере 2 благословения.</p>\n\n<h3><span class=\"h-num\">04</span>Храмовник (Элитная гвардия Культа)</h3>\n\n<p class=\"h-sub\">слоты: 10</p>\n\n<p>Полномочия: проведение тренировок членам культа, выдача наказаний членам Культа минимального ранга с одобрения КМД+ , проведение инквизиций с одобрения КМД+ , + все полномочия нижестоящих.</p>\n\n<p>Требования: находится в культе 7 дней+, быть на пяти событиях Культа, пройти 1 испытание, не иметь выговоров, иметь по крайней мере 1 благословение.</p>\n\n<h3><span class=\"h-num\">05</span>Жрец (Ср. Состав Культа)</h3>\n\n<p class=\"h-sub\">слоты: infinite</p>\n\n<p>Полномочия: Проведение выездных служений под присмотром КМД+, распространение веры Культа.</p>\n\n<p>Требования: находится в культе 7 дней+, быть на трех событиях Культа, не иметь выговоров в культе.</p>\n\n<h3><span class=\"h-num\">06</span>Послушник (Мл. Состав Культа)</h3>\n\n<p class=\"h-sub\">слоты: infinite</p>\n\n<p>Полномочия: участие в событиях Культа.</p>\n\n<p>Требования: вступить в Культ.</p>"}, {"n": "03", "slug": "shramy", "kanji": "傷", "title": "Шрамы", "full": "Шрамы культа", "uptitle": "Устав", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">傷</span><span class=\"h-num\">01</span></p>\n\n<h2>Шрамы членов культа</h2>\n\n<h3><span class=\"h-num\">01</span>Demon → Keikon</h3>\n\n<p class=\"h-sub\">Первые жертвы</p>\n\n<p>Убить 5-х истребителей</p>\n\n<p>Принести 1 тело в жертву в тайной комнате храме, попутно читая молитву. ( минимум 10 разных РП отыгровок )</p>\n\n<p>Выполнить поручение от Апостола или Архиепископа | КМД/З.КМД</p>\n\n<h3><span class=\"h-num\">02</span>Keikon → Hofuma</h3>\n\n<p class=\"h-sub\">(Демон малой крови) Неофит веры</p>\n\n<p>Поучаствовать дважды в любом мероприятии во Фракции/Культа.</p>\n\n<p>Раскаяться и помолитсья в Храме. ( минимум 5 рп действий )</p>\n\n<p>Выполнить поручение от Камануэ/КМД.</p>\n\n<h3><span class=\"h-num\">03</span>Hofuma → Chisuma</h3>\n\n<p class=\"h-sub\">Требования</p>\n\n<p>Научиться сопротивляться ядам глицинии под присмотром Архиепископа+ | З.КМД+ (Минимум 15 RP отыгровок с использованием команд /do, /me, /try)</p>\n\n<p>Поучаствовать в одной тренировке от Лун.</p>\n\n<p>Попросить легкое задание от Доумы/Айзецу.</p>\n\n<h3><span class=\"h-num\">04</span>Chisuma → Chikuma</h3>\n\n<p class=\"h-sub\">Распространение веры</p>\n\n<p>Поучаствовать в 1 выездном служении и прочитать на них молитвы.</p>\n\n<p>Ликвидация Цугуко+ и подвешение его трупа в ДК/НТ ( 5 рп действий ).</p>\n\n<p>Выполнить среднее поручение от Доумы.</p>\n\n<p>Получить признание от Архиепископа+.</p>\n\n<h3><span class=\"h-num\">05</span>Chikuma → Asakuma</h3>\n\n<p class=\"h-sub\">(Демон средней крови) Под взором божьим</p>\n\n<p>Участие в проведение 2 испытаний для членов культа от Архиепископа+.</p>\n\n<p>Вызов на битву крови Энму+ для получения одобрения.</p>\n\n<p>Участие в одном фракционном МП.</p>\n\n<h3><span class=\"h-num\">06</span>Asakuma → Hobura</h3>\n\n<p class=\"h-sub\">Благоденствия Культа</p>\n\n<p>Участвовать в проведение пира лун.</p>\n\n<p>Устроить диверсии в НТ и ДК ( по 20 рп действий и 2 /grp ).</p>\n\n<p>Выполнить 2 поручения от Археископа+.</p>\n\n<p>Получить одобрение на повышение от Камануэ+.</p>\n\n<h3><span class=\"h-num\">07</span>Hobura → Shateigashira</h3>\n\n<p class=\"h-sub\">(Демон магии крови) Инквизитор</p>\n\n<p>Участвовать в 2-х удачных инквизициях.</p>\n\n<p>Взять под контроль 3 локации - ДК, НТ и ЗЛ ( по 3 скрина с любых точек, но важно с этих локаций ).</p>\n\n<p>Выполнить среднее поручение от Доумы и Айзецу.</p>\n\n<p>Получить одобрение на повышение от Камануэ+.</p>\n\n<h3><span class=\"h-num\">08</span>Shateigashira → Wakagashira</h3>\n\n<p class=\"h-sub\">Искусный слуга божий</p>\n\n<p>Пройти 2 личных испытания от Архиепископа.</p>\n\n<p>Получить признание от 3 высших Лун ( личности не в счет кроме Зохи ).</p>\n\n<p>Убить 10 истребителей и принести их тела в жертву ( на каждого по 5 действий ).</p>\n\n<p>Участие в любом фракционном событии.</p>\n\n<h3><span class=\"h-num\">09</span>Wakagashira → Tsukomon</h3>\n\n<p class=\"h-sub\">Истинный культист</p>\n\n<p>Побывать на 3 воскресных служениях от Архиепископа+.</p>\n\n<p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>\n\n<p>Провести экспедицию в Деревне Кузнецов на полезные ресурсы ( 20 рп действий с /me и /do ).</p>\n\n<p>Убить 15 истребителей и оставить метку им на лбу в виде Лотоса ( по 2 рп действия за каждый труп ).</p>\n\n<p>Убить 3 разных Столпов.</p>\n\n<h3><span class=\"h-num\">10</span>Tsukomon → Shiko</h3>\n\n<p class=\"h-sub\">Божественные посредники</p>\n\n<p>Вызвать на бой Камануэ, Айзецу и КМД-Культа ( Зама-КМД в случае отсутствия ) и заслужить от них похвалу.</p>\n\n<p>Вызвать на битву крови Доуму и получить одобрение.</p>\n\n<p>Участие в 3 рп событиях культа.</p>\n\n<p>Ликвидировать 20 истребителей и приготовить из них обед для Доумы. ( 20 рп действий готовки, после того убьете 20 истребителей )</p>\n\n<p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">隊</span><span class=\"h-num\">02</span></p>\n\n<h2>Шрамы КМД отряда</h2>\n\n<h3><span class=\"h-num\">01</span>Demon → Keikon</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>Проведение 1 служение в Храме</p>\n\n<p>Организовать Жертвоприношение с участием 2+ культистов (желательно с живым истребителем)</p>\n\n<p>Ликвидировать 5 истребителей.</p>\n\n<h3><span class=\"h-num\">02</span>Keikon → Hofuma</h3>\n\n<p class=\"h-sub\">(Демон малой крови)</p>\n\n<p>1 любое рп событие для отряда. (не включая 2 пункт)</p>\n\n<p>Организовать 1 выездное служение.</p>\n\n<p>Организовать захват точек для демонов 2 раза</p>\n\n<h3><span class=\"h-num\">03</span>Hofuma → Chisuma</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>1 любое рп события для отряда.</p>\n\n<p>Организовать диверсию на ДК/НТ</p>\n\n<p>Выполнить любое задание от 12 лун.</p>\n\n<h3><span class=\"h-num\">04</span>Chisuma → Chikuma</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>Организовать 1 выездное служение.</p>\n\n<p>Организовать 1 инквизицию.</p>\n\n<p>Выполнить поручение от Энму.</p>\n\n<p>Сделать из 5 трупов истребителей ледяные статуи и преподнести их Доуме</p>\n\n<h3><span class=\"h-num\">05</span>Chikuma → Asakuma</h3>\n\n<p class=\"h-sub\">(Демон средней крови) Под взором божьим</p>\n\n<p>Создание испытания для членов культа.</p>\n\n<p>Вызов на битву крови Энму+ для получения одобрения.</p>\n\n<p>Участие в одном фракционном МП.</p>\n\n<h3><span class=\"h-num\">06</span>Asakuma → Hobura</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>Провести пир для лун/отряда.</p>\n\n<p>Устроить диверсию в НТ. ( 10 рп действий и 1 /grp )</p>\n\n<p>Провести 2 служения.</p>\n\n<p>Получить одобрение на повышение от Энму.</p>\n\n<h3><span class=\"h-num\">07</span>Hobura → Shateigashira</h3>\n\n<p class=\"h-sub\">(Демон магии крови)</p>\n\n<p>Провести 2 инквизиции.</p>\n\n<p>Организовать отряд на точки 2 раза.</p>\n\n<p>Выполнить поручение от Доумы</p>\n\n<p>Получить одобрение на повышение от Камануэ и Айзецу</p>\n\n<h3><span class=\"h-num\">08</span>Shateigashira → Wakagashira</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>Провести двум членам культа личное испытание.</p>\n\n<p>Получить признание от 3 высших Лун ( личности не в счет кроме Зохи )</p>\n\n<p>Принести 10 тел в жертву в Храме ( по 2 рп действия за каждый труп )</p>\n\n<p>Участие в 2 фракционных событиях.</p>\n\n<h3><span class=\"h-num\">09</span>Wakagashira → Tsukomon</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>Провести 2 воскресных служения.</p>\n\n<p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>\n\n<p>Выполнить поручение от Прародителя.</p>\n\n<p>Участие в глобальном событии/межфраке.</p>\n\n<p>Убить 3 разных Столпов.</p>\n\n<h3><span class=\"h-num\">10</span>Tsukomon → Shiko</h3>\n\n<p class=\"h-sub\">ступень</p>\n\n<p>Вызвать на бой Доуму и заслужить от него похвалу.</p>\n\n<p>Вызвать на битву крови Доуму и получить одобрение.</p>\n\n<p>Провести 4 рп события для культа.</p>\n\n<p>Провести 2 инквизиции.</p>\n\n<p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">時</span><span class=\"h-num\">03</span></p>\n\n<h2>Кулдаун на повышение</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>1 - 2 ранг</b><span class=\"kv-val\">1 день</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>2 - 3 ранг</b><span class=\"kv-val\">1 день</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>3 - 4 ранг</b><span class=\"kv-val\">1 день</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>4 - 5 ранг</b><span class=\"kv-val\">2 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">05</i><b>5 - 6 ранг</b><span class=\"kv-val\">2 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">06</i><b>6 - 7 ранг</b><span class=\"kv-val\">2 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">07</i><b>7 - 8 ранг</b><span class=\"kv-val\">3 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">08</i><b>8 - 9 ранг</b><span class=\"kv-val\">3 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">09</i><b>9 - 10 ранг</b><span class=\"kv-val\">3 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">10</i><b>10 - 11 ранг</b><span class=\"kv-val\">3 дня</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">11</i><b>11 - 12 ранг</b><span class=\"kv-val\">3 дня</span></p>\n\n</section>"}, {"n": "04", "slug": "lotosy", "kanji": "蓮", "title": "Лотосы", "full": "Лотосы", "uptitle": "Устав", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">蓮</span><span class=\"h-num\">01</span></p>\n\n<h2>Начисления</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Убийство истребителя</b><span class=\"kv-val\">1 лотоса. (6-8 макс. для всех)</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Убийство столпа</b><span class=\"kv-val\">2 лотоса (8-10 макс. для всех)</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>Участие в РП событиях/ивентах</b><span class=\"kv-val\">5 лотоса.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>Участие в мероприятиях от состава Ямигири</b><span class=\"kv-val\">10 лотосов. (40 - макс. для всех)</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">05</i><b>Участие в глобальном РП событии</b><span class=\"kv-val\">20 лотосов.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">06</i><b>Участие в тренировке</b><span class=\"kv-val\">3 лотоса. (макс. = Млад. состава - 9 | Средн. состава - 12 | Старш. состава - 15. )</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">07</i><b>Выполнить поручение от Луны</b><span class=\"kv-val\">6 лотоса.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">08</i><b>Выполнение поручений от КМД</b><span class=\"kv-val\">4 лотоса.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">09</i><b>Рекомендация от Луны</b><span class=\"kv-val\">10 лотоса. ( с получения поощрения 2 степени и то лишь на действующий ранг )</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">10</i><b>Участие в жертвоприношении</b><span class=\"kv-val\">3 лотоса.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">11</i><b>Участие в диверсиях на НТ/ДК</b><span class=\"kv-val\">6 лотоса.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">12</i><b>Участие в Инквизиции</b><span class=\"kv-val\">8 лотосов.</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">賞</span><span class=\"h-num\">02</span></p>\n\n<h2>Степени поощрений</h2>\n\n<h3><span class=\"h-num\">01</span>Поощрение Третьей Степени</h3>\n\n<p class=\"h-sub\">повышение на 1 ранг</p>\n\n<p>Даёт повышение на один ранг.</p>\n\n<h3><span class=\"h-num\">02</span>Поощрение Второй степени</h3>\n\n<p class=\"h-sub\">половина лотосов</p>\n\n<p>Даёт половину лотосов от основной суммы для повышения нужного ранга. Пример: на Хофуму нужно 20 — с рекомендацией требование снижается вдвое.</p>\n\n<h3><span class=\"h-num\">03</span>Поощрение Первой степени</h3>\n\n<p class=\"h-sub\">четверть лотосов</p>\n\n<p>Даёт четверть лотосов для повышения нужного ранга. Пример: для Хобуры нужно 40, делите на 4.</p>\n\n<blockquote class=\"note\">Поощрения не складываются. После повышения ранга рекомендацию нужно получать заново.</blockquote>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">階</span><span class=\"h-num\">03</span></p>\n\n<h2>Лестница рангов</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Демон → Кейкон</b><span class=\"kv-val\">信仰</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Кейкон → Хофума</b><span class=\"kv-val\">信</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>Хофума → Чисума</b><span class=\"kv-val\">門徒</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>Чисума → Чикума</b><span class=\"kv-val\">もっと</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">05</i><b>Чикума → Асакума</b><span class=\"kv-val\">原</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">06</i><b>Асакума → Хобура</b><span class=\"kv-val\">葉</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">07</i><b>Хобура → Шатейгашира</b><span class=\"kv-val\">氷道</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">08</i><b>Шатейгашира → Вакагашира</b><span class=\"kv-val\">嵐</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">09</i><b>Вакагашира → Тсукомон</b><span class=\"kv-val\">結晶</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">10</i><b>Тсукомон → Шико</b><span class=\"kv-val\">絶頂</span></p>\n\n<blockquote class=\"note\">П.С. Для получения ранга Шико, вам нужно вызвать Доуму и Айзецу на Битву Крови получив одобрение от них.</blockquote>\n\n</section>"}, {"n": "05", "slug": "blagosloveniya", "kanji": "祝", "title": "Благословения", "full": "Благословения", "uptitle": "Награды", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祝</span><span class=\"h-num\">01</span></p>\n\n<h2>За что выдают</h2>\n\n<h3><span class=\"h-num\">01</span>Образцовый культист</h3>\n\n<p class=\"h-sub\">задание</p>\n\n<p>Посетить за 2 любых недели суммарно 4 мероприятия</p>\n\n<h3><span class=\"h-num\">02</span>Совершенный солдат Божий</h3>\n\n<p class=\"h-sub\">задание</p>\n\n<p>Участие в 3-х удачных инквизициях культ</p>\n\n<h3><span class=\"h-num\">03</span>Жертвенная милость</h3>\n\n<p class=\"h-sub\">задание</p>\n\n<p>Участие в двух жертвоприношениях и на обоих нужно принести живую жертву и убив ее прочитать над ней молитву ( скрины поимки жертвы в “отчеты” культа)</p>\n\n<h3><span class=\"h-num\">04</span>Испытанный</h3>\n\n<p class=\"h-sub\">задание</p>\n\n<p>Успешно пройти 3 испытания культа</p>\n\n<h3><span class=\"h-num\">05</span>истинноверующий</h3>\n\n<p class=\"h-sub\">задание</p>\n\n<p>Участвовать в 5-ти служениях и на каждом читать 2+ молитвы.</p>\n\n<blockquote class=\"note\">Задания одноразовые, повторить задание можно только после траты благословений. ИЛИ пожертвование в культ 1кк (одноразово, подобно заданиям). ИЛИ индивидуальные достижения ( например: 1-2-3 место в турнире демонов).</blockquote>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">費</span><span class=\"h-num\">02</span></p>\n\n<h2>На что тратить</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>1</b><span class=\"kv-val\">пассивный бафф жалования на 10к.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>2</b><span class=\"kv-val\">пассивный бафф жалования на 20к.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>3</b><span class=\"kv-val\">пассивный бафф жалования на 30к. Можно потратить на игнорирование половины требований в повышении по внут. иерархии ( выполняете часть требований, пишете отчет на повышение и указываете, какие требования скипнули. ( сброс до 1 благословения)</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>4</b><span class=\"kv-val\">пассивный бафф жалования на 40к и можно потратить на снос 50% требования у шрама, где это реализуемо</span></p>\n\n</section>"}, {"n": "06", "slug": "zhalovaniya", "kanji": "俸", "title": "Жалования", "full": "Жалования", "uptitle": "Экономика", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">俸</span><span class=\"h-num\">01</span></p>\n\n<h2>Жалование по должностям</h2>\n\n<p class=\"lead\">Жалования зависят от 4 параметров: наличие благословений, посещение мероприятий, звание во внут. иерархии, сбор и передача руководству культа различных трав ( цены за сбор трав указаны в \"энциклопедии трав\")</p>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Апостол ( КМД- Отряда)</b><span class=\"kv-val\">100к</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Архиепископ ( Зам.КМД)</b><span class=\"kv-val\">80к</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>Инквизитор (Старшие храмовники)</b><span class=\"kv-val\">70к</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>Храмовник (Элитная гвардия Культа)</b><span class=\"kv-val\">60к</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">05</i><b>Жрец (Ср. Состав Культа)</b><span class=\"kv-val\">40к</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">06</i><b>Послушник (Мл. Состав Культа)</b><span class=\"kv-val\">30к</span></p>\n\n<blockquote class=\"note\">За каждое полученное благословение демон пассивно получает +10к к зп</blockquote>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祭</span><span class=\"h-num\">02</span></p>\n\n<h2>Мероприятия</h2>\n\n<ul class=\"banlist\">\n<li>За каждое посещенное мероприятие вы получаете 40к</li>\n<li>За каждое ПРОВЕДЕННОЕ мероприятие вы получаете 80к + 1 благословение за каждые 5 проведенных мероприятий ( отчет кидаете сами)</li>\n<li>P.s - каждый член Культа уполномочен проводить на неделе мероприятия из списка мероприятий не более 1 раза ( т.е, если член культа провел воскресное служение, то второй раз он уже не может провести его на этой неделе).</li>\n<li>Любое событие, не описанное в канале мероприятий культа классифицируется как тренировка или ивент, в зависимости от масштабов и также не может проводиться более 1 раза в неделю конкретным культистом.</li>\n<li>Если человек не посетил ни 1-го мероприятия на неделе, он не получает зп за внут. иерархию и благословения.</li>\n</ul>\n\n</section>"}, {"n": "07", "slug": "meropriyatiya", "kanji": "祭", "title": "Мероприятия", "full": "Мероприятия культа", "uptitle": "Культ", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祭</span><span class=\"h-num\">01</span></p>\n\n<h2>Список событий</h2>\n\n<h3><span class=\"h-num\">01</span>Жертвоприношение</h3>\n\n<p>Это мероприятие Культа, на котором члены отрядов мрака и Ямигири будут возносить жертвы своему богу, при этом читая молитвы. Условия: каждый культист должен принести минимум 3 тела истребителей ( отчеты об убийстве кидать в канал “отчеты” в категории культа), либо 1+ живого для жертвоприношения, в противном случае сам культист будет использован для жертвы богу.</p>\n\n<h3><span class=\"h-num\">02</span>Воскресное служение</h3>\n\n<p>на этом мероприятии члены культа собираются в храме для чтения молитв и выдачи жалований.</p>\n\n<h3><span class=\"h-num\">03</span>Испытание веры</h3>\n\n<p>событие, которое испытает членов культа в определенной сфере, может представлять из себя как тренировку, так и подобное ивенту событие.</p>\n\n<h3><span class=\"h-num\">04</span>Инквизиция</h3>\n\n<p>ряд мероприятий, в общей сути нацеленный на истребление еретиков и иных лиц. Например: уничтожение вражеского храма/деревни/лагеря/города(ивентовых), или типикл диверсия.</p>\n\n<h3><span class=\"h-num\">05</span>Выездное служение</h3>\n\n<p>Члены Культа открывают резеденцию вне храма и проводят там служение.</p>\n\n<h3><span class=\"h-num\">06</span>Пир лун</h3>\n\n<p>члены культа используют ранее заготовленные тела для проведения пира для демонов 12-ти лун и их отрядов. Пир может сопровождаться другими событиями для развлечения лун.</p>\n\n</section>"}, {"n": "08", "slug": "travy", "kanji": "草", "title": "Травы", "full": "Энциклопедия трав", "uptitle": "Ресурсы", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">草</span><span class=\"h-num\">01</span></p>\n\n<h2>Зимний лес</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Цветок удачи</b><span class=\"kv-val\">Legendary · 1? шт · 30 000 йен/ед.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Гнилая жердь</b><span class=\"kv-val\">Rare · 4 шт · 2500 йен/ед.</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">草</span><span class=\"h-num\">02</span></p>\n\n<h2>Деревня кузнецов</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Слепой лотос</b><span class=\"kv-val\">Mythical · 3 шт · 15 000 йен/ед.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Бамбук</b><span class=\"kv-val\">Legendary · 2 шт · 25 000 йен/ед.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>Трава дзёгэ</b><span class=\"kv-val\">Common · 5 шт · 500 йен/ед.</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>Безымянный цветок</b><span class=\"kv-val\">Ethereal · 1 шт · 30 000 йен/ед.</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">草</span><span class=\"h-num\">03</span></p>\n\n<h2>Новое Токио</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Ягоды юдзу</b><span class=\"kv-val\">Common · 5 шт · 500 йен/ед.</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">草</span><span class=\"h-num\">04</span></p>\n\n<h2>Холм отбора</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Семена лотоса</b><span class=\"kv-val\">Uncommon · 4 шт · 1000 йен/ед.</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">規</span><span class=\"h-num\">05</span></p>\n\n<h2>Правила</h2>\n\n<p class=\"lead\">P.s суммарные выплаты за сборы трав за неделю не могут превышать 200к йен, передача трав осуществляется руководству культа: Смотрящие луны и КМД</p>\n\n</section>"}, {"n": "09", "slug": "molitvy", "kanji": "祈", "title": "Молитвы", "full": "Проповеди и молитвы", "uptitle": "Культ", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祈</span><span class=\"h-num\">01</span></p>\n\n<h2>Молитвы для выездных служений</h2>\n\n<p class=\"lead\">Всемогущий господь, всевидящий господин всея мира, молюсь тебе, господу моему о твоей доброте, о том что жив народ человеческий, чтоб грешники наказаны за непослушание тебе, за то что путь в Рай нам дашь в конце служения нашего, в конце жизни людской. Ноги мои всегда будут ходить и работать ради тебя, руки мои будут двигаться и трудиться ради тебя, голова моя будет думать о тебе. Аминь!</p>\n\n<p class=\"lead\">О Господь, услышь наши молитвы и благослови нас своим милосердием. Пусть наши сердца наполнены светом и любовью, пусть мы идем по пути истины и добра, и вечный рай будет нашим уделом. Дай нам силу и мудрость преодолеть все трудности и сомнения, пусть наша вера не ослабевает, а становится непоколебимой как скала. Помоги нам сохранить чистоту мыслей и сердец, чтобы мы могли достойно войти в вечный рай. Будь с нами и направляй наши шаги по пути истинному. Пусть мы всегда остаемся верными своим принципам и учениям, и несем свет и радость в этот мир. Слава тебе, о великий культ вечного рая, прими наши молитвы и благослови нас на пути к вечной радости и счастью. Аминь.</p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祈</span><span class=\"h-num\">02</span></p>\n\n<h2>Молитвы для воскресных служений</h2>\n\n<p class=\"lead\">Господин, о великий наш, прародитель наш сильнейший! Да взлетит слово мое к Престолу Твоему, да не затеряется оно в моленьях других, да не осквернится оно помыслами греховными! Каждое дитя свое ты благословляешь на житие вечное и могущественное. Каждое дитя сильнейшее Ты поощараешь и милуешь своей каплей крови, аурой Своею исцеляя наши души омывая всë во круг кровью истребительской. Присно молящиеся покой да счастие покой находят подле стоп Твоих. Даруй мне, Господи, цель и смысл жизни, задания Вам угодных. Во имя Господина, Прародителя, и все могучего мы сделаем всë. Аминь!</p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祈</span><span class=\"h-num\">03</span></p>\n\n<h2>Молитвы для жертвоприношений</h2>\n\n<p class=\"lead\">Моя сущность просит молитвы во тьме, Великий Источник Крови, услышь меня. Открой мне путь в глубины запретных знаний, Раскрой тайны, замыслы, силы забытых веков. Силой Крови обладая, я прославляю тебя, О, Владыка Крови, даруй мне мощь и упорство. Пусть кровь моих молитв затмит свет истины, И путь мой будет усеян преградами и трудностями. Великий Источник Крови, даруй мне прозрение, Позволь моей воле найти смысл в бездне бесконечности. Пусть великая Кровь Хозяина наполняет мое сердце, И я буду идти по пути крови, без колебаний и страха. Скрываясь от света, я иду в мире теней, Моя молитва пусть звучит в голосе пустоты. Пусть моя сила растет с каждым мгновением, И я стану непоколебимым, истинным слугой Крови. Исполни, Владыка, мою молитву во тьме, Все, что я желаю, я отдаю Тебе. Пусть воля Крови направит мои шаги, И я буду служить Тебе, во всем покоряться. Аминь.</p>\n\n<p class=\"lead\">О, великий Хранитель Крови, Прими мои слова во мраке этой ночи. Обрати свое внимание ко мне, твоему верному слуге, Чей дух окружен злом и силой, которую ты мне дал. Из тьмы возношу свои молитвы, Темным словом произношу их во мраке. Даруй мне силу и мудрость темной сущности, Позволь мне ощутить пламя забытых звезд. Великий Крови, я поклоняюсь тебе, Твое величие окутывает меня во тьме. Открой двери запретных знаний и магии, Позволь мне стать инструментом твоей воли. Придай мне силу разрушения и возрождения, Чтобы моя воля стала оружием для свержения. Я принимаю твою сущность в свою тьму, Служить тебе и твоим целям, вечно. Великий Хранитель Крови, услышь мои слова, Дай мне силу и мощь для темных дел. Я предан тебе, во всем тебя прославляю, Во имя Крови , я возношу свою молитву.</p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">祈</span><span class=\"h-num\">04</span></p>\n\n<h2>Молитвы для служений</h2>\n\n<p class=\"lead\">О, Свет Неугасимый, Сад Бессмертный, Ты, чей покров простирается над миром, Где нет ни боли, ни разлуки, Где время течёт, как мёд, — сладко и неспешно. Прими хвалу нашу, О Вечный Рай, Царство без теней, без увядания, Где каждый лист шепчет имя твоё, Где каждая песнь — гимн твоей славе. Дай нам вкусить твоей бесконечности, Объять твои луга, где тьма не ступала, Стать частью твоего нетленного хора, Где души сияют, как звёзды в лазури. Да пребудет воля Твоя — Вечное блаженство, вечное цветение. И да воссияем мы в Твоём свете, Ныне, присно и во веки веков. Аминь.</p>\n\n</section>"}, {"n": "10", "slug": "magiya-krovi", "kanji": "血", "title": "Магия крови", "full": "Магия крови", "uptitle": "Сила", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">血</span><span class=\"h-num\">01</span></p>\n\n<h2>Способности</h2>\n\n<h3><span class=\"h-num\">01</span>Клавиша E</h3>\n\n<p class=\"h-sub\">по области</p>\n\n<p>Урон: 10х12 1х51</p>\n\n<p>Эффекты: стан</p>\n\n<h3><span class=\"h-num\">02</span>Клавиша Shift+E</h3>\n\n<p class=\"h-sub\">по области</p>\n\n<p>Урон: —</p>\n\n<p>Эффекты: хилл ( 4х26 по Ямигири и 13 по всем остальным)</p>\n\n<h3><span class=\"h-num\">03</span>Клавиша R</h3>\n\n<p class=\"h-sub\">по области</p>\n\n<p>Урон: 10х19 1х51</p>\n\n<p>Эффекты: хилл (30x4), бессмертие (тиковое), стан</p>\n\n<h3><span class=\"h-num\">04</span>Клавиша F</h3>\n\n<p class=\"h-sub\">по области</p>\n\n<p>Урон: 8х20</p>\n\n<p>Эффекты: стягивание</p>\n\n<h3><span class=\"h-num\">05</span>Клавиша Shift+F</h3>\n\n<p class=\"h-sub\">прицельная</p>\n\n<p>Урон: 102</p>\n\n<p>Эффекты: стан, передвижение</p>\n\n<blockquote class=\"note\">P.s - все тесты проводились на максимальном ранге демонов - Shiko (цифры урона и описание некоторых способностей не актуально, в ближайшие дни актуализируем)</blockquote>\n\n</section>"}, {"n": "11", "slug": "otnosheniya", "kanji": "縁", "title": "Отношения", "full": "Отношение к отрядам", "uptitle": "Дипломатия", "html": "<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">縁</span><span class=\"h-num\">01</span></p>\n\n<h2>Основные отряды</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Полумесяц</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Раншики</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>Сакуран</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>Обигири</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">縁</span><span class=\"h-num\">02</span></p>\n\n<h2>Подотряды</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Жнецы</b><span class=\"kv-val\">100/100 · Отличное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Отрекшиеся</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n</section>\n\n<hr>\n\n<section>\n\n<p class=\"h-meta\"><span class=\"h-kanji\">縁</span><span class=\"h-num\">03</span></p>\n\n<h2>Иные формирования</h2>\n\n<p class=\"kv\"><i class=\"kv-num\">01</i><b>Песок</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">02</i><b>Семья пауков</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">03</i><b>Демоны света</b><span class=\"kv-val\">0/100 · Нейтральное отношение</span></p>\n\n<p class=\"kv\"><i class=\"kv-num\">04</i><b>Церберы</b><span class=\"kv-val\">50/100 · Хорошее отношение ( Доума любит собак)</span></p>\n\n</section>"}]};</script>
-<script src="/assets/app.js?v=1797257051" defer></script>
+<div class="reader registry" id="registry" role="dialog" aria-modal="true" aria-labelledby="registry-title" tabindex="-1" hidden>
+  <div class="reader__veil" data-registry-close></div>
+  <div class="reader__book">
+    <header class="reader__head">
+      <span class="reader__kanji" lang="ja" aria-hidden="true">録</span>
+      <div class="reader__heading">
+        <p class="reader__uptitle">Реестр храма</p>
+        <h2 class="reader__title" id="registry-title">Реестр глав</h2>
+      </div>
+      <button class="reader__close" type="button" data-registry-close aria-label="Закрыть">✕</button>
+    </header>
+    <div class="reader__body" id="registry-body">
+      <p class="registry__note">Выберите главу из общего реестра храма.</p>
+      <nav class="registry__list" id="registry-list" aria-label="Все главы"></nav>
+    </div>
+  </div>
+</div>
+
+<div class="reader credits" id="credits" role="dialog" aria-modal="true" aria-labelledby="credits-title" tabindex="-1" hidden>
+  <div class="reader__veil" data-credits-close></div>
+  <div class="reader__book">
+    <header class="reader__head">
+      <span class="reader__kanji" lang="ja" aria-hidden="true">作</span>
+      <div class="reader__heading">
+        <p class="reader__uptitle">Список работ</p>
+        <h2 class="reader__title" id="credits-title">Авторы</h2>
+      </div>
+      <button class="reader__close" type="button" data-credits-close aria-label="Закрыть">✕</button>
+    </header>
+    <div class="reader__body" id="credits-body"></div>
+  </div>
+</div>
+
+<div class="reader help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" tabindex="-1" hidden>
+  <div class="reader__veil" data-help-close></div>
+  <div class="reader__book">
+    <header class="reader__head">
+      <span class="reader__kanji" lang="ja" aria-hidden="true">鍵</span>
+      <div class="reader__heading">
+        <p class="reader__uptitle">Справка храма</p>
+        <h2 class="reader__title" id="help-title">Клавиши</h2>
+      </div>
+      <button class="reader__close" type="button" data-help-close aria-label="Закрыть">✕</button>
+    </header>
+    <div class="help__tabs" id="help-tabs" role="tablist" aria-label="Разделы справки"></div>
+    <div class="reader__body help__body" id="help-body"></div>
+  </div>
+</div>
+
+<template data-chapter="index"><!-- Главная: отряд, задачи, руководство, выдающиеся члены -->
+
+<section id="faction">
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">闇</span><span class="h-num">01</span></p>
+
+<h2>Отряд</h2>
+
+<p class="lead">Ямигири — это отряд демонов-культистов, что работают в Культе Вечного Рая и занимаются распространением своей веры под руководством своей смотрящей высшей луны.</p>
+
+<p class="lead">За стенами храма — стужа и молчание ночных улиц, внутри — тёплый свет фонарей и твёрдое слово веры. Сюда приходят те, кто выбрал путь служения, и здесь каждый обет звучит как присяга, а каждый шаг отмерен волей луны.</p>
+
+</section>
+
+<hr>
+
+<section id="tasks">
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">務</span><span class="h-num">02</span></p>
+
+<h2>Задачи отряда</h2>
+
+<p>У отряда немного целей, но каждая из них требует терпения, дисциплины и твёрдой руки. Дни отряда подчинены вере, а вера — действию.</p>
+
+<ol>
+<li>Работа в культе</li>
+<li>Распространение веры культа</li>
+<li>Проведение пиров</li>
+</ol>
+
+<p>За каждым из этих дел стоит одно: чтобы вера росла, а круг верных становился шире.</p>
+
+</section>
+
+<hr>
+
+<section id="moons">
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">月</span><span class="h-num">03</span></p>
+
+<h2>Руководство отряда</h2>
+
+<p>Над отрядом стоят луны — те, чьё слово решает судьбу идущих по пути веры. Их немного, и каждое место среди них отмечено не пышным титулом, а правом вести за собой.</p>
+
+<p>4-я Высшая луна · Смотрящая Высшая луна</p>
+
+<p>2-я Высшая луна · Смотрящая Высшая луна</p>
+
+<p>Должность · КМД-Отряда</p>
+
+<p>6-я Низшая луна · Смотрящая Низшая луна</p>
+
+<p>Пока эти строки хранят лишь знаки и ступени, но за каждой из них — живое слово и воля, которыми отряд живёт изо дня в день.</p>
+
+</section>
+
+<hr>
+
+<section id="members">
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">誉</span><span class="h-num">04</span></p>
+
+<h2>Выдающиеся члены</h2>
+
+<p class="lead">В уставе остаются имена тех, кто служил отряду верой и делом. Их помнят не по громким речам, а по тому, что они успели сделать для культа.</p>
+
+<h3><span class="h-num">01</span>Сасан Хаттори</h3>
+
+<p class="h-sub">Зам.КМД</p>
+
+<p>Причина ухода: армия</p>
+
+<p>Заслуги: преданность Культу</p>
+
+<h3><span class="h-num">02</span>Фуджита Хаттори</h3>
+
+<p class="h-sub">Зам.КМД</p>
+
+<p>Причина ухода: так сказал Сасан</p>
+
+<p>Заслуги: преданность Культу 2х + добыл для отряда 200кк</p>
+
+<h3><span class="h-num">03</span>Аято Томи</h3>
+
+<p class="h-sub">Зам.КМД</p>
+
+<p>Причина ухода: армия</p>
+
+<p>Заслуги: преданность Культу</p>
+
+<p>Тех, кто ушёл, здесь помнят по делам их — и эта запись остаётся частью устава.</p>
+
+</section>
+
+<hr>
+
+<section id="codex">
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">典</span><span class="h-num">05</span></p>
+
+<h2>Разделы устава</h2>
+
+<p class="lead">Устав разбит на главы: каждая — о своём, но вместе они складываются в один путь. Выберите раздел, чтобы читать дальше.</p>
+
+<p class="chips">
+
+<a class="btn btn--ghost" href="ierarhiya/">Иерархия</a>
+
+<a class="btn btn--ghost" href="shramy/">Шрамы</a>
+
+<a class="btn btn--ghost" href="lotosy/">Лотосы</a>
+
+<a class="btn btn--ghost" href="blagosloveniya/">Благословения</a>
+
+<a class="btn btn--ghost" href="zhalovaniya/">Жалования</a>
+
+<a class="btn btn--ghost" href="meropriyatiya/">Мероприятия</a>
+
+<a class="btn btn--ghost" href="travy/">Травы</a>
+
+<a class="btn btn--ghost" href="molitvy/">Молитвы</a>
+
+<a class="btn btn--ghost" href="magiya-krovi/">Магия крови</a>
+
+<a class="btn btn--ghost" href="otnosheniya/">Отношения</a>
+
+</p>
+
+</section></template>
+<template data-chapter="ierarhiya"><section>
+
+<p class="lead">(без учета демонов 12-ти лун, они стоят выше внут. Иерархии)</p>
+
+<p class="lead">Внутренняя иерархия — это лестница служения, где каждая ступень измеряется не громкими словами, а делами. Одни читают молитвы и несут веру в мир, другие испытывают верных, третьи держат в руках право судить и миловать.</p>
+
+<p class="lead">Чем выше поднимается демон, тем больше на нём обязанностей и тем строже с него спрашивают. Ступени ниже — основание, ступени выше — опора, и от того, кто где стоит, зависит порядок всего культа. Каждая ступень здесь — не награда, а испытание, и пройти её можно только делом.</p>
+
+</section>
+
+<h3><span class="h-num">01</span>Апостол (КМД- Отряда)</h3>
+
+<p class="h-sub">слоты: 1</p>
+
+<p>Полномочия: выдача благословений, выговоров и предупреждений членам Культа, а также все полномочия нижестоящих.</p>
+
+<p>Требования: прохождение личного обзвона от Высшей луны отряда.</p>
+
+<p>Яширо Хашинаби — ранг 12 (Шико), предел 5-й, @Des Hade, STEAM_0:0:440387284</p>
+
+<h3><span class="h-num">02</span>Архиепископ (Зам.КМД)</h3>
+
+<p class="h-sub">слоты: 2</p>
+
+<p>Полномочия: проведение членам Культа воскресных служений и жертвоприношений, выдача предов членам Культа, ношение шапки без выполненного задания, выдача благословений с одобрения высшего состава (КМД+), а также все полномочия нижестоящих.</p>
+
+<p>Требования: прохождение личного обзвона от КМД-Отряда и одобрение на становление на должность от Высшей/Низшей луны отряда.</p>
+
+<p>Аято Томи — ранг 8 (Шико), предел 4-й, @mr.agat, STEAM_0:1:868273615</p>
+
+<p>Фуджита Хаттори — ранг 12 (Шико), предел 5-й, @roopotzzz, STEAM_0:0:781904757</p>
+
+<h3><span class="h-num">03</span>Инквизитор (Старшие храмовники)</h3>
+
+<p class="h-sub">слоты: 6</p>
+
+<p>Полномочия: проведение испытаний демонам, выдача наказаний членам Культа вплоть до выговора (с одобрением Архиепископа/Апостола+), а также все полномочия нижестоящих.</p>
+
+<p>Требования: побывать на 7 удачных инквизициях, провести 3 испытания демонам и 1 членам культа под присмотром Лун, не иметь выговоров в отряде, иметь по крайней мере 2 благословения.</p>
+
+<h3><span class="h-num">04</span>Храмовник (Элитная гвардия Культа)</h3>
+
+<p class="h-sub">слоты: 10</p>
+
+<p>Полномочия: проведение тренировок членам Культа, выдача наказаний членам Культа минимального ранга с одобрения КМД+, проведение инквизиций с одобрения КМД+, а также все полномочия нижестоящих.</p>
+
+<p>Требования: находиться в культе 7 дней+, быть на пяти событиях Культа, пройти 1 испытание, не иметь выговоров, иметь по крайней мере 1 благословение.</p>
+
+<h3><span class="h-num">05</span>Жрец (Ср. Состав Культа)</h3>
+
+<p class="h-sub">слоты: infinite</p>
+
+<p>Полномочия: проведение выездных служений под присмотром КМД+, распространение веры Культа.</p>
+
+<p>Требования: находиться в культе 7 дней+, быть на трех событиях Культа, не иметь выговоров в культе.</p>
+
+<h3><span class="h-num">06</span>Послушник (Мл. Состав Культа)</h3>
+
+<p class="h-sub">слоты: infinite</p>
+
+<p>Полномочия: участие в событиях Культа.</p>
+
+<p>Требования: вступить в Культ.</p></template>
+<template data-chapter="shramy"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">傷</span><span class="h-num">01</span></p>
+
+<h2>Шрамы членов культа</h2>
+
+<p class="lead">Шрамы — это ступени, которыми демон поднимается по лестнице культа. За каждым переходом стоят жертвы, молитвы и поручения, и ни одну ступень нельзя перешагнуть по слову или по знакомству.</p>
+
+<h3><span class="h-num">01</span>Demon → Keikon</h3>
+
+<p class="h-sub">Первые жертвы</p>
+
+<p>Убить 5-х истребителей</p>
+
+<p>Принести 1 тело в жертву в тайной комнате храма, попутно читая молитву. (минимум 10 разных РП отыгровок)</p>
+
+<p>Выполнить поручение от Апостола или Архиепископа | КМД/З.КМД</p>
+
+<h3><span class="h-num">02</span>Keikon → Hofuma</h3>
+
+<p class="h-sub">(Демон малой крови) Неофит веры</p>
+
+<p>Поучаствовать дважды в любом мероприятии во Фракции/Культа.</p>
+
+<p>Раскаяться и помолиться в Храме. (минимум 5 рп действий)</p>
+
+<p>Выполнить поручение от Камануэ/КМД.</p>
+
+<h3><span class="h-num">03</span>Hofuma → Chisuma</h3>
+
+<p class="h-sub">Требования</p>
+
+<p>Научиться сопротивляться ядам глицинии под присмотром Архиепископа+ | З.КМД+ (Минимум 15 RP отыгровок с использованием команд /do, /me, /try)</p>
+
+<p>Поучаствовать в одной тренировке от Лун.</p>
+
+<p>Попросить легкое задание от Доумы/Айзецу.</p>
+
+<h3><span class="h-num">04</span>Chisuma → Chikuma</h3>
+
+<p class="h-sub">Распространение веры</p>
+
+<p>Поучаствовать в 1 выездном служении и прочитать на нём молитвы.</p>
+
+<p>Ликвидация Цугуко+ и повешение его трупа в ДК/НТ (5 рп действий).</p>
+
+<p>Выполнить среднее поручение от Доумы.</p>
+
+<p>Получить признание от Архиепископа+.</p>
+
+<h3><span class="h-num">05</span>Chikuma → Asakuma</h3>
+
+<p class="h-sub">(Демон средней крови) Под взором божьим</p>
+
+<p>Участие в проведении 2 испытаний для членов культа от Архиепископа+.</p>
+
+<p>Вызов на битву крови Энму+ для получения одобрения.</p>
+
+<p>Участие в одном фракционном МП.</p>
+
+<h3><span class="h-num">06</span>Asakuma → Hobura</h3>
+
+<p class="h-sub">Благоденствия Культа</p>
+
+<p>Участвовать в проведении пира лун.</p>
+
+<p>Устроить диверсии в НТ и ДК (по 20 рп действий и 2 /grp).</p>
+
+<p>Выполнить 2 поручения от Архиепископа+.</p>
+
+<p>Получить одобрение на повышение от Камануэ+.</p>
+
+<h3><span class="h-num">07</span>Hobura → Shateigashira</h3>
+
+<p class="h-sub">(Демон магии крови) Инквизитор</p>
+
+<p>Участвовать в 2-х удачных инквизициях.</p>
+
+<p>Взять под контроль 3 локации — ДК, НТ и ЗЛ (по 3 скрина с любых точек, но важно с этих локаций).</p>
+
+<p>Выполнить среднее поручение от Доумы и Айзецу.</p>
+
+<p>Получить одобрение на повышение от Камануэ+.</p>
+
+<h3><span class="h-num">08</span>Shateigashira → Wakagashira</h3>
+
+<p class="h-sub">Искусный слуга божий</p>
+
+<p>Пройти 2 личных испытания от Архиепископа.</p>
+
+<p>Получить признание от 3 высших Лун (личности не в счет кроме Зохи).</p>
+
+<p>Убить 10 истребителей и принести их тела в жертву (на каждого по 5 действий).</p>
+
+<p>Участие в любом фракционном событии.</p>
+
+<h3><span class="h-num">09</span>Wakagashira → Tsukomon</h3>
+
+<p class="h-sub">Истинный культист</p>
+
+<p>Побывать на 3 воскресных служениях от Архиепископа+.</p>
+
+<p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>
+
+<p>Провести экспедицию в Деревне Кузнецов на полезные ресурсы (20 рп действий с /me и /do).</p>
+
+<p>Убить 15 истребителей и оставить метку им на лбу в виде Лотоса (по 2 рп действия за каждый труп).</p>
+
+<p>Убить 3 разных Столпов.</p>
+
+<h3><span class="h-num">10</span>Tsukomon → Shiko</h3>
+
+<p class="h-sub">Божественные посредники</p>
+
+<p>Вызвать на бой Камануэ, Айзецу и КМД-Культа (Зама-КМД в случае отсутствия) и заслужить от них похвалу.</p>
+
+<p>Вызвать на битву крови Доуму и получить одобрение.</p>
+
+<p>Участие в 3 рп событиях культа.</p>
+
+<p>Ликвидировать 20 истребителей и приготовить из них обед для Доумы. (20 рп действий готовки, после того как убьёте 20 истребителей)</p>
+
+<p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>
+
+<p>Пройденная ступень остаётся шрамом — знаком того, что демон выдержал испытание и доказал верность.</p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">隊</span><span class="h-num">02</span></p>
+
+<h2>Шрамы КМД отряда</h2>
+
+<p class="lead">Своя лестница есть и у командного состава отряда: здесь ступени требуют уже не личного рвения, а умения вести других — собрать служение, повести отряд на точку, провести инквизицию.</p>
+
+<h3><span class="h-num">01</span>Demon → Keikon</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести 1 служение в Храме</p>
+
+<p>Организовать Жертвоприношение с участием 2+ культистов (желательно с живым истребителем)</p>
+
+<p>Ликвидировать 5 истребителей.</p>
+
+<h3><span class="h-num">02</span>Keikon → Hofuma</h3>
+
+<p class="h-sub">(Демон малой крови)</p>
+
+<p>1 любое рп событие для отряда. (не включая 2 пункт)</p>
+
+<p>Организовать 1 выездное служение.</p>
+
+<p>Организовать захват точек для демонов 2 раза</p>
+
+<h3><span class="h-num">03</span>Hofuma → Chisuma</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>1 любое рп события для отряда.</p>
+
+<p>Организовать диверсию на ДК/НТ</p>
+
+<p>Выполнить любое задание от 12 лун.</p>
+
+<h3><span class="h-num">04</span>Chisuma → Chikuma</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Организовать 1 выездное служение.</p>
+
+<p>Организовать 1 инквизицию.</p>
+
+<p>Выполнить поручение от Энму.</p>
+
+<p>Сделать из 5 трупов истребителей ледяные статуи и преподнести их Доуме</p>
+
+<h3><span class="h-num">05</span>Chikuma → Asakuma</h3>
+
+<p class="h-sub">(Демон средней крови) Под взором божьим</p>
+
+<p>Создание испытания для членов культа.</p>
+
+<p>Вызов на битву крови Энму+ для получения одобрения.</p>
+
+<p>Участие в одном фракционном МП.</p>
+
+<h3><span class="h-num">06</span>Asakuma → Hobura</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести пир для лун/отряда.</p>
+
+<p>Устроить диверсию в НТ. (10 рп действий и 1 /grp)</p>
+
+<p>Провести 2 служения.</p>
+
+<p>Получить одобрение на повышение от Энму.</p>
+
+<h3><span class="h-num">07</span>Hobura → Shateigashira</h3>
+
+<p class="h-sub">(Демон магии крови)</p>
+
+<p>Провести 2 инквизиции.</p>
+
+<p>Организовать отряд на точки 2 раза.</p>
+
+<p>Выполнить поручение от Доумы</p>
+
+<p>Получить одобрение на повышение от Камануэ и Айзецу</p>
+
+<h3><span class="h-num">08</span>Shateigashira → Wakagashira</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести двум членам культа личное испытание.</p>
+
+<p>Получить признание от 3 высших Лун (личности не в счет кроме Зохи)</p>
+
+<p>Принести 10 тел в жертву в Храме (по 2 рп действия за каждый труп)</p>
+
+<p>Участие в 2 фракционных событиях.</p>
+
+<h3><span class="h-num">09</span>Wakagashira → Tsukomon</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Провести 2 воскресных служения.</p>
+
+<p>Получить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.</p>
+
+<p>Выполнить поручение от Прародителя.</p>
+
+<p>Участие в глобальном событии/межфраке.</p>
+
+<p>Убить 3 разных Столпов.</p>
+
+<h3><span class="h-num">10</span>Tsukomon → Shiko</h3>
+
+<p class="h-sub">ступень</p>
+
+<p>Вызвать на бой Доуму и заслужить от него похвалу.</p>
+
+<p>Вызвать на битву крови Доуму и получить одобрение.</p>
+
+<p>Провести 4 рп события для культа.</p>
+
+<p>Провести 2 инквизиции.</p>
+
+<p>Получить ЛИЧНОЕ одобрение прародителя демонов на повышение.</p>
+
+<p>Каждая из этих ступеней — не привилегия, а обязанность: командир отвечает за отряд перед лунами и перед культом.</p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">時</span><span class="h-num">03</span></p>
+
+<h2>Кулдаун на повышение</h2>
+
+<p class="lead">После каждого повышения демон не поднимается дальше сразу: между ступенями положено время, чтобы новая ноша успела стать привычной.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>1 - 2 ранг</b><span class="kv-val">1 день</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>2 - 3 ранг</b><span class="kv-val">1 день</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>3 - 4 ранг</b><span class="kv-val">1 день</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>4 - 5 ранг</b><span class="kv-val">2 дня</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>5 - 6 ранг</b><span class="kv-val">2 дня</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>6 - 7 ранг</b><span class="kv-val">2 дня</span></p>
+
+<p class="kv"><i class="kv-num">07</i><b>7 - 8 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">08</i><b>8 - 9 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">09</i><b>9 - 10 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">10</i><b>10 - 11 ранг</b><span class="kv-val">3 дня</span></p>
+
+<p class="kv"><i class="kv-num">11</i><b>11 - 12 ранг</b><span class="kv-val">3 дня</span></p>
+
+</section></template>
+<template data-chapter="lotosy"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">蓮</span><span class="h-num">01</span></p>
+
+<h2>Начисления</h2>
+
+<p class="lead">Лотос — мера верного служения. Его дают за дела, а не за слова: за убитого истребителя, за стойкость в инквизиции, за труд на благо культа. Ниже — за что и сколько начисляют.</p>
+
+<p class="lead">Счёт ведётся строго: за одно дело лотосы дают один раз, а у каждой строки есть свой предел.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Убийство истребителя</b><span class="kv-val">1 лотоса. (6-8 макс. для всех)</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Убийство столпа</b><span class="kv-val">2 лотоса (8-10 макс. для всех)</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Участие в РП событиях/ивентах</b><span class="kv-val">5 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Участие в мероприятиях от состава Ямигири</b><span class="kv-val">10 лотосов. (40 - макс. для всех)</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>Участие в глобальном РП событии</b><span class="kv-val">20 лотосов.</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>Участие в тренировке</b><span class="kv-val">3 лотоса. (макс. = Млад. состава - 9 | Средн. состава - 12 | Старш. состава - 15.)</span></p>
+
+<p class="kv"><i class="kv-num">07</i><b>Выполнить поручение от Луны</b><span class="kv-val">6 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">08</i><b>Выполнение поручений от КМД</b><span class="kv-val">4 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">09</i><b>Рекомендация от Луны</b><span class="kv-val">10 лотоса. (с получения поощрения 2 степени и то лишь на действующий ранг)</span></p>
+
+<p class="kv"><i class="kv-num">10</i><b>Участие в жертвоприношении</b><span class="kv-val">3 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">11</i><b>Участие в диверсиях на НТ/ДК</b><span class="kv-val">6 лотоса.</span></p>
+
+<p class="kv"><i class="kv-num">12</i><b>Участие в Инквизиции</b><span class="kv-val">8 лотосов.</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">賞</span><span class="h-num">02</span></p>
+
+<h2>Степени поощрений</h2>
+
+<p class="lead">Поощрение — это право подняться по лестнице быстрее. Чем выше степень, тем меньше лотосов нужно собрать до следующего ранга.</p>
+
+<h3><span class="h-num">01</span>Поощрение Третьей Степени</h3>
+
+<p class="h-sub">повышение на 1 ранг</p>
+
+<p>Даёт повышение на один ранг.</p>
+
+<h3><span class="h-num">02</span>Поощрение Второй степени</h3>
+
+<p class="h-sub">половина лотосов</p>
+
+<p>Даёт половину лотосов от основной суммы для повышения нужного ранга. Пример: на Хофуму нужно 20 — с рекомендацией требование снижается вдвое.</p>
+
+<h3><span class="h-num">03</span>Поощрение Первой степени</h3>
+
+<p class="h-sub">четверть лотосов</p>
+
+<p>Даёт четверть лотосов для повышения нужного ранга. Пример: для Хобуры нужно 40, делите на 4.</p>
+
+<blockquote class="note">Поощрения не складываются. После повышения ранга рекомендацию нужно получать заново.</blockquote>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">階</span><span class="h-num">03</span></p>
+
+<h2>Лестница рангов</h2>
+
+<p class="lead">Лестница рангов ведёт от первого обета до вершины служения — от демона до Шико. Рядом с каждой ступенью — её знак, вырезанный на страницах устава.</p>
+
+<p class="lead">Каждая ступень даётся не сразу: право подняться выше подтверждают делами, а слова о готовности проверяют на деле.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Демон → Кейкон</b><span class="kv-val">信仰</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Кейкон → Хофума</b><span class="kv-val">信</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Хофума → Чисума</b><span class="kv-val">門徒</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Чисума → Чикума</b><span class="kv-val">もっと</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>Чикума → Асакума</b><span class="kv-val">原</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>Асакума → Хобура</b><span class="kv-val">葉</span></p>
+
+<p class="kv"><i class="kv-num">07</i><b>Хобура → Шатейгашира</b><span class="kv-val">氷道</span></p>
+
+<p class="kv"><i class="kv-num">08</i><b>Шатейгашира → Вакагашира</b><span class="kv-val">嵐</span></p>
+
+<p class="kv"><i class="kv-num">09</i><b>Вакагашира → Тсукомон</b><span class="kv-val">結晶</span></p>
+
+<p class="kv"><i class="kv-num">10</i><b>Тсукомон → Шико</b><span class="kv-val">絶頂</span></p>
+
+<blockquote class="note">П.С. Для получения ранга Шико нужно вызвать Доуму и Айзецу на Битву Крови и получить одобрение от них.</blockquote>
+
+</section></template>
+<template data-chapter="blagosloveniya"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祝</span><span class="h-num">01</span></p>
+
+<h2>За что выдают</h2>
+
+<p class="lead">Благословение — знак того, что культ увидел в демоне верность и усердие. Его не просят, его заслуживают делами, и каждое из заданий ниже — путь к нему.</p>
+
+<p class="lead">Но благословение — не только честь: им открывают дорогу выше. Тот, кто получил его, хранит его как знак доверия.</p>
+
+<h3><span class="h-num">01</span>Образцовый культист</h3>
+
+<p class="h-sub">задание</p>
+
+<p>Посетить суммарно 4 мероприятия за 2 любых недели</p>
+
+<h3><span class="h-num">02</span>Совершенный солдат Божий</h3>
+
+<p class="h-sub">задание</p>
+
+<p>Участие в 3-х удачных инквизициях культа</p>
+
+<h3><span class="h-num">03</span>Жертвенная милость</h3>
+
+<p class="h-sub">задание</p>
+
+<p>Участие в двух жертвоприношениях: на каждом нужно принести живую жертву, убить её и прочитать над ней молитву (скрины поимки жертвы — в «отчеты» культа)</p>
+
+<h3><span class="h-num">04</span>Испытанный</h3>
+
+<p class="h-sub">задание</p>
+
+<p>Успешно пройти 3 испытания культа</p>
+
+<h3><span class="h-num">05</span>истинноверующий</h3>
+
+<p class="h-sub">задание</p>
+
+<p>Участвовать в 5-ти служениях и на каждом читать 2+ молитвы.</p>
+
+<blockquote class="note">Задания одноразовые, повторить задание можно только после траты благословений. ИЛИ пожертвование в культ 1кк (одноразово, подобно заданиям). ИЛИ индивидуальные достижения (например: 1-2-3 место в турнире демонов).</blockquote>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">費</span><span class="h-num">02</span></p>
+
+<h2>На что тратить</h2>
+
+<p class="lead">Благословения не лежат мёртвым грузом: каждое из них можно обратить в часть жалования или в право пройти испытание легче. Решать, на что потратить, — самому демону.</p>
+
+<p class="lead">Чем больше благословений собрано, тем весомее выбор: одно прибавляет к жалованию скромную долю, другое открывает путь к тому, чтобы обойти часть требований.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>1</b><span class="kv-val">пассивный бафф жалования на 10к.</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>2</b><span class="kv-val">пассивный бафф жалования на 20к.</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>3</b><span class="kv-val">пассивный бафф жалования на 30к. Можно потратить на игнорирование половины требований в повышении по внут. иерархии (выполняете часть требований, пишете отчет на повышение и указываете, какие требования скипнули. (сброс до 1 благословения)</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>4</b><span class="kv-val">пассивный бафф жалования на 40к и можно потратить на снос 50% требования у шрама, где это реализуемо</span></p>
+
+</section></template>
+<template data-chapter="zhalovaniya"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">俸</span><span class="h-num">01</span></p>
+
+<h2>Жалование по должностям</h2>
+
+<p class="lead">Жалование зависит от 4 параметров: наличие благословений, посещение мероприятий, звание во внут. иерархии, а также сбор и передача руководству культа различных трав (цены за сбор трав указаны в «энциклопедии трав»).</p>
+
+<p class="lead">Казна культа не раздаёт золото за красивые слова: платят за службу. Чем выше место в иерархии и чем больше верных дел за плечами, тем весомее доля.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Апостол (КМД- Отряда)</b><span class="kv-val">100к</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Архиепископ (Зам.КМД)</b><span class="kv-val">80к</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Инквизитор (Старшие храмовники)</b><span class="kv-val">70к</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Храмовник (Элитная гвардия Культа)</b><span class="kv-val">60к</span></p>
+
+<p class="kv"><i class="kv-num">05</i><b>Жрец (Ср. Состав Культа)</b><span class="kv-val">40к</span></p>
+
+<p class="kv"><i class="kv-num">06</i><b>Послушник (Мл. Состав Культа)</b><span class="kv-val">30к</span></p>
+
+<blockquote class="note">За каждое полученное благословение демон пассивно получает +10к к зп</blockquote>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祭</span><span class="h-num">02</span></p>
+
+<h2>Мероприятия</h2>
+
+<p class="lead">Мероприятия — не только обряд, но и работа, что оплачивается по общим правилам. Здесь же — о том, кому и за что идёт плата.</p>
+
+<ul class="banlist">
+<li>За каждое посещённое мероприятие вы получаете 40к</li>
+<li>За каждое проведённое мероприятие вы получаете 80к + 1 благословение за каждые 5 проведённых мероприятий (отчёт подаёте сами)</li>
+<li>Каждый член Культа уполномочен проводить на неделе мероприятия из списка мероприятий не более 1 раза (то есть, если член культа провёл воскресное служение, второй раз провести его на этой неделе он уже не может).</li>
+<li>Любое событие, не описанное в канале мероприятий культа, классифицируется как тренировка или ивент — в зависимости от масштабов — и также не может проводиться более 1 раза в неделю конкретным культистом.</li>
+<li>Если человек не посетил ни 1-го мероприятия на неделе, он не получает зп за внут. иерархию и благословения.</li>
+</ul>
+
+<p>Эти правила одни для всех — от послушника до апостола: плата идёт за дело, а не за место в списке.</p>
+
+</section></template>
+<template data-chapter="meropriyatiya"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祭</span><span class="h-num">01</span></p>
+
+<h2>Список событий</h2>
+
+<p class="lead">Жизнь культа держится на обряде и порядке: в храме звучат молитвы, на улицах веру утверждают делом, а луны собираются на пир. Ниже — события, которые наполняют календарь культа от служения к служению.</p>
+
+<h3><span class="h-num">01</span>Жертвоприношение</h3>
+
+<p>Мероприятие Культа, на котором члены отрядов мрака и Ямигири возносят жертвы своему богу, читая молитвы. Условия: каждый культист должен принести минимум 3 тела истребителей (отчёты об убийстве — в канал «отчеты» в категории культа) либо 1+ живого для жертвоприношения; в противном случае сам культист будет принесён в жертву богу.</p>
+
+<h3><span class="h-num">02</span>Воскресное служение</h3>
+
+<p>В этот день члены культа собираются в храме: читают молитвы и получают жалование.</p>
+
+<h3><span class="h-num">03</span>Испытание веры</h3>
+
+<p>Событие, которое испытывает членов культа в определённой сфере. Оно может принять вид тренировки или же события, подобного ивенту.</p>
+
+<h3><span class="h-num">04</span>Инквизиция</h3>
+
+<p>Ряд мероприятий, нацеленный на истребление еретиков и иных лиц. Например: уничтожение вражеского храма, деревни, лагеря или города (ивентовых) либо типичная диверсия.</p>
+
+<h3><span class="h-num">05</span>Выездное служение</h3>
+
+<p>Члены Культа открывают резиденцию вне храма и проводят там служение.</p>
+
+<h3><span class="h-num">06</span>Пир лун</h3>
+
+<p>Члены культа используют ранее заготовленные тела, чтобы устроить пир для демонов 12-ти лун и их отрядов. Пир может сопровождаться другими событиями — для развлечения лун.</p>
+
+<p>Каждое из этих событий — не просто встреча, а часть общего порядка: так культ помнит, зачем он живёт, и так передаёт веру дальше.</p>
+
+</section></template>
+<template data-chapter="travy"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">草</span><span class="h-num">01</span></p>
+
+<h2>Зимний лес</h2>
+
+<p class="lead">В зимнем лесу под снегом прячутся редкие травы: их ищут по одному стеблю, а платят за них щедро.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Цветок удачи</b><span class="kv-val">Legendary · 1? шт · 30 000 йен/ед.</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Гнилая жердь</b><span class="kv-val">Rare · 4 шт · 2500 йен/ед.</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">草</span><span class="h-num">02</span></p>
+
+<h2>Деревня кузнецов</h2>
+
+<p class="lead">В деревне кузнецов, где дым кузниц не сходит со дворов, травы растут рядом с железом и ценятся по-своему.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Слепой лотос</b><span class="kv-val">Mythical · 3 шт · 15 000 йен/ед.</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Бамбук</b><span class="kv-val">Legendary · 2 шт · 25 000 йен/ед.</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Трава дзёгэ</b><span class="kv-val">Common · 5 шт · 500 йен/ед.</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Безымянный цветок</b><span class="kv-val">Ethereal · 1 шт · 30 000 йен/ед.</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">草</span><span class="h-num">03</span></p>
+
+<h2>Новое Токио</h2>
+
+<p class="lead">В Новом Токио травы находят среди камня и огней, вдали от тихих лесных троп.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Ягоды юдзу</b><span class="kv-val">Common · 5 шт · 500 йен/ед.</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">草</span><span class="h-num">04</span></p>
+
+<h2>Холм отбора</h2>
+
+<p class="lead">На Холме отбора ветер выносит наверх только самое стойкое — и травы здесь такие же.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Семена лотоса</b><span class="kv-val">Uncommon · 4 шт · 1000 йен/ед.</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">規</span><span class="h-num">05</span></p>
+
+<h2>Правила</h2>
+
+<p class="lead">P.s Суммарные выплаты за сборы трав за неделю не могут превышать 200к йен. Передача трав осуществляется руководству культа: Смотрящие луны и КМД.</p>
+
+<p class="lead">Трава, собранная для культа, — не товар, а подношение: её несут тем, кто стоит во главе, и в этом виден весь смысл работы сборщика.</p>
+
+</section></template>
+<template data-chapter="molitvy"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祈</span><span class="h-num">01</span></p>
+
+<h2>Молитвы для выездных служений</h2>
+
+<p class="lead">Всемогущий Господь, всевидящий Господин всея мира! Молюсь Тебе, Господу моему, о доброте Твоей, о том, что жив народ человеческий, чтобы грешники были наказаны за непослушание Тебе, за то, что Путь в Рай нам дашь в конце служения нашего, в конце жизни людской. Ноги мои всегда будут ходить и работать ради Тебя, руки мои будут двигаться и трудиться ради Тебя, голова моя будет думать о Тебе. Пусть каждый шаг мой будет словом молитвы, а каждое дыхание — хвалою Тебе. Пусть милость Твоя не оскудеет над нами, а гнев Твой минует тех, кто идёт дорогою веры. Аминь!</p>
+
+<p class="lead">О Господь, услышь наши молитвы и благослови нас своим милосердием. Пусть сердца наши наполнены светом и любовью, пусть идём мы по пути истины и добра, и вечный рай станет нашим уделом. Дай нам силу и мудрость преодолеть все трудности и сомнения, пусть вера наша не ослабевает, а становится непоколебимой, как скала. Помоги нам сохранить чистоту мыслей и сердец, чтобы мы могли достойно войти в вечный рай. Будь с нами и направляй шаги наши по пути истинному. Пусть всегда остаёмся мы верными своим принципам и учениям и несём свет и радость в этот мир. Пусть свет Твой ведёт нас сквозь стужу и тьму, а слово Твоё будет нам опорой в каждом испытании. Слава тебе, о великий культ вечного рая, прими наши молитвы и благослови нас на пути к вечной радости и счастью. Аминь.</p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祈</span><span class="h-num">02</span></p>
+
+<h2>Молитвы для воскресных служений</h2>
+
+<p class="lead">Господин, о великий наш, Прародитель наш сильнейший! Да взлетит слово моё к Престолу Твоему, да не затеряется оно в моленьях других, да не осквернится помыслами греховными! Каждое дитя Твоё Ты благословляешь на житие вечное и могущественное. Каждое дитя сильнейшее Ты поощряешь и милуешь своей каплей крови, аурой Своею исцеляя наши души и омывая всё вокруг кровью истребительской. Присно молящиеся покой да счастие покой находят подле стоп Твоих. Даруй мне, Господи, цель и смысл жизни, задания Вам угодных. Пусть кровь наша станет знаменем веры, а слово — остриём её, и пусть ни один помысел наш не уклонится от пути Твоего. Пусть каждый день наш будет служением, а каждый вечер — благодарением. Пусть дети наши и дети детей наших войдут в Твои врата. Во имя Господина, Прародителя, и все могучего мы сделаем всё. Аминь!</p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祈</span><span class="h-num">03</span></p>
+
+<h2>Молитвы для жертвоприношений</h2>
+
+<p class="lead">Моя сущность просит молитвы во тьме. Великий Источник Крови, услышь меня. Открой мне путь в глубины запретных знаний, раскрой тайны, замыслы и силы забытых веков. Силой Крови обладая, я прославляю тебя, о Владыка Крови, даруй мне мощь и упорство. Пусть кровь моих молитв затмит свет истины, и путь мой будет усеян преградами и трудностями. Великий Источник Крови, даруй мне прозрение, позволь моей воле найти смысл в бездне бесконечности. Пусть великая Кровь Хозяина наполняет моё сердце, и я буду идти по пути крови без колебаний и страха. Скрываясь от света, я иду в мире теней, моя молитва пусть звучит в голосе пустоты. Пусть моя сила растёт с каждым мгновением, и я стану непоколебимым, истинным слугой Крови. Исполни, Владыка, мою молитву во тьме: всё, что я желаю, я отдаю Тебе. Пусть воля Крови направит мои шаги, и я буду служить Тебе, во всём покоряться. Пусть каждый удар сердца будет платой за твою благосклонность, а каждая капля крови — словом молитвы. Аминь.</p>
+
+<p class="lead">О великий Хранитель Крови, прими мои слова во мраке этой ночи. Обрати своё внимание ко мне, твоему верному слуге, чей дух окружён злом и силой, которую ты мне дал. Из тьмы возношу свои молитвы, тёмным словом произношу их во мраке. Даруй мне силу и мудрость тёмной сущности, позволь мне ощутить пламя забытых звёзд. Великий Крови, я поклоняюсь тебе, твоё величие окутывает меня во тьме. Открой двери запретных знаний и магии, позволь мне стать инструментом твоей воли. Придай мне силу разрушения и возрождения, чтобы моя воля стала оружием для свержения. Я принимаю твою сущность в свою тьму, служить тебе и твоим целям вечно. Великий Хранитель Крови, услышь мои слова, дай мне силу и мощь для тёмных дел. Я предан тебе, во всём тебя прославляю. Во имя Крови, я возношу свою молитву. Пусть тьма моя станет сосудом твоей силы, а каждый вдох — обещанием верности. Пусть ни один враг не избежит твоего суда, а ни один верный не останется без твоей награды. Аминь.</p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">祈</span><span class="h-num">04</span></p>
+
+<h2>Молитвы для служений</h2>
+
+<p class="lead">О Свет Неугасимый, Сад Бессмертный! Ты, чей покров простирается над миром, где нет ни боли, ни разлуки, где время течёт, как мёд, — сладко и неспешно. Прими хвалу нашу, о Вечный Рай, Царство без теней, без увядания, где каждый лист шепчет имя твоё, где каждая песнь — гимн твоей славе. Дай нам вкусить твоей бесконечности, объять твои луга, где тьма не ступала, стать частью твоего нетленного хора, где души сияют, как звёзды в лазури. Пусть и наша песнь сольётся с этим хором, и пусть ни одна душа не останется во тьме. Пусть память о Твоём саде хранит нас в самые тёмные дни. Да пребудет воля Твоя — Вечное блаженство, вечное цветение. И да воссияем мы в Твоём свете ныне, присно и во веки веков. Аминь.</p>
+
+</section></template>
+<template data-chapter="magiya-krovi"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">血</span><span class="h-num">01</span></p>
+
+<h2>Способности</h2>
+
+<p class="lead">Магия крови — тонкое и опасное искусство: она бьёт по площади, лечит своих и обращает врага в неподвижность. Ниже — способности, что открываются демону, и клавиши, которыми они призываются.</p>
+
+<p class="lead">У каждой способности свой рисунок боя: одна накрывает круг врагов, другая затягивает их к себе, третья поражает одну цель. Но все они требуют крови и точного расчёта.</p>
+
+<h3><span class="h-num">01</span>Клавиша E</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: 10х12 1х51</p>
+
+<p>Эффекты: стан</p>
+
+<h3><span class="h-num">02</span>Клавиша Shift+E</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: —</p>
+
+<p>Эффекты: хилл (4х26 по Ямигири и 13 по всем остальным)</p>
+
+<h3><span class="h-num">03</span>Клавиша R</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: 10х19 1х51</p>
+
+<p>Эффекты: хилл (30x4), бессмертие (тиковое), стан</p>
+
+<h3><span class="h-num">04</span>Клавиша F</h3>
+
+<p class="h-sub">по области</p>
+
+<p>Урон: 8х20</p>
+
+<p>Эффекты: стягивание</p>
+
+<h3><span class="h-num">05</span>Клавиша Shift+F</h3>
+
+<p class="h-sub">прицельная</p>
+
+<p>Урон: 102</p>
+
+<p>Эффекты: стан, передвижение</p>
+
+<blockquote class="note">P.s Все тесты проводились на максимальном ранге демонов — Shiko (цифры урона и описание некоторых способностей не актуально, в ближайшие дни актуализируем)</blockquote>
+
+</section></template>
+<template data-chapter="otnosheniya"><section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">縁</span><span class="h-num">01</span></p>
+
+<h2>Основные отряды</h2>
+
+<p class="lead">С соседями по ночи культ живёт по счёту: у каждого отряда своя мера доверия, и она не даётся навечно.</p>
+
+<p class="lead">Отношения измеряются просто: чем выше число, тем крепче слово и тем надёжнее союз.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Полумесяц</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Раншики</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Сакуран</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Обигири</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">縁</span><span class="h-num">02</span></p>
+
+<h2>Подотряды</h2>
+
+<p class="lead">У подотрядов свои счёты с культом, и мера доверия здесь у каждого своя.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Жнецы</b><span class="kv-val">100/100 · Отличное отношение</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Отрекшиеся</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<p class="h-meta"><span class="h-kanji" lang="ja" aria-hidden="true">縁</span><span class="h-num">03</span></p>
+
+<h2>Иные формирования</h2>
+
+<p class="lead">Есть и иные формирования — те, что стоят особняком от общего круга, и с ними у культа свои отношения.</p>
+
+<p class="kv"><i class="kv-num">01</i><b>Песок</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">02</i><b>Семья пауков</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">03</i><b>Демоны света</b><span class="kv-val">0/100 · Нейтральное отношение</span></p>
+
+<p class="kv"><i class="kv-num">04</i><b>Церберы</b><span class="kv-val">50/100 · Хорошее отношение (Доума любит собак)</span></p>
+
+</section></template>
+
+<script>window.YG = {"name": "Культ Вечного Рая", "siteName": "Культ Вечного Рая", "title": "Ямигири — Культ Вечного Рая", "description": "Ямигири — отряд Культа Вечного Рая", "lang": "ru", "pagesUrl": "https://yamigiri.bloodpact.su/", "domain": "yamigiri.bloodpact.su", "homeLabel": "ЯМИГИРИ", "cult": "Культ Вечного Рая", "quote": "Отряд демонов-культистов, что несёт веру под руководством смотрящей высшей луны.", "quoteBy": "Культ Вечного Рая", "notFound": {"text": "Слава тебе, о великий культ вечного рая, прими наши молитвы.", "author": "Молитва выездного служения"}, "chapters": [{"n": "01", "slug": "index", "kanji": "闇", "title": "Главная", "full": "Главная страница", "uptitle": "Культ Вечного Рая", "html": "\u003c!-- Главная: отряд, задачи, руководство, выдающиеся члены --\u003e\n\n\u003csection id=\"faction\"\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e闇\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eОтряд\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eЯмигири — это отряд демонов-культистов, что работают в Культе Вечного Рая и занимаются распространением своей веры под руководством своей смотрящей высшей луны.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eЗа стенами храма — стужа и молчание ночных улиц, внутри — тёплый свет фонарей и твёрдое слово веры. Сюда приходят те, кто выбрал путь служения, и здесь каждый обет звучит как присяга, а каждый шаг отмерен волей луны.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection id=\"tasks\"\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e務\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eЗадачи отряда\u003c/h2\u003e\n\n\u003cp\u003eУ отряда немного целей, но каждая из них требует терпения, дисциплины и твёрдой руки. Дни отряда подчинены вере, а вера — действию.\u003c/p\u003e\n\n\u003col\u003e\n\u003cli\u003eРабота в культе\u003c/li\u003e\n\u003cli\u003eРаспространение веры культа\u003c/li\u003e\n\u003cli\u003eПроведение пиров\u003c/li\u003e\n\u003c/ol\u003e\n\n\u003cp\u003eЗа каждым из этих дел стоит одно: чтобы вера росла, а круг верных становился шире.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection id=\"moons\"\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e月\u003c/span\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eРуководство отряда\u003c/h2\u003e\n\n\u003cp\u003eНад отрядом стоят луны — те, чьё слово решает судьбу идущих по пути веры. Их немного, и каждое место среди них отмечено не пышным титулом, а правом вести за собой.\u003c/p\u003e\n\n\u003cp\u003e4-я Высшая луна · Смотрящая Высшая луна\u003c/p\u003e\n\n\u003cp\u003e2-я Высшая луна · Смотрящая Высшая луна\u003c/p\u003e\n\n\u003cp\u003eДолжность · КМД-Отряда\u003c/p\u003e\n\n\u003cp\u003e6-я Низшая луна · Смотрящая Низшая луна\u003c/p\u003e\n\n\u003cp\u003eПока эти строки хранят лишь знаки и ступени, но за каждой из них — живое слово и воля, которыми отряд живёт изо дня в день.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection id=\"members\"\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e誉\u003c/span\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eВыдающиеся члены\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eВ уставе остаются имена тех, кто служил отряду верой и делом. Их помнят не по громким речам, а по тому, что они успели сделать для культа.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eСасан Хаттори\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eЗам.КМД\u003c/p\u003e\n\n\u003cp\u003eПричина ухода: армия\u003c/p\u003e\n\n\u003cp\u003eЗаслуги: преданность Культу\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eФуджита Хаттори\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eЗам.КМД\u003c/p\u003e\n\n\u003cp\u003eПричина ухода: так сказал Сасан\u003c/p\u003e\n\n\u003cp\u003eЗаслуги: преданность Культу 2х + добыл для отряда 200кк\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eАято Томи\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eЗам.КМД\u003c/p\u003e\n\n\u003cp\u003eПричина ухода: армия\u003c/p\u003e\n\n\u003cp\u003eЗаслуги: преданность Культу\u003c/p\u003e\n\n\u003cp\u003eТех, кто ушёл, здесь помнят по делам их — и эта запись остаётся частью устава.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection id=\"codex\"\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e典\u003c/span\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eРазделы устава\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eУстав разбит на главы: каждая — о своём, но вместе они складываются в один путь. Выберите раздел, чтобы читать дальше.\u003c/p\u003e\n\n\u003cp class=\"chips\"\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"ierarhiya/\"\u003eИерархия\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"shramy/\"\u003eШрамы\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"lotosy/\"\u003eЛотосы\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"blagosloveniya/\"\u003eБлагословения\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"zhalovaniya/\"\u003eЖалования\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"meropriyatiya/\"\u003eМероприятия\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"travy/\"\u003eТравы\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"molitvy/\"\u003eМолитвы\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"magiya-krovi/\"\u003eМагия крови\u003c/a\u003e\n\n\u003ca class=\"btn btn--ghost\" href=\"otnosheniya/\"\u003eОтношения\u003c/a\u003e\n\n\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "02", "slug": "ierarhiya", "kanji": "位", "title": "Иерархия", "full": "Внутренняя иерархия", "uptitle": "Устав", "html": "\u003csection\u003e\n\n\u003cp class=\"lead\"\u003e(без учета демонов 12-ти лун, они стоят выше внут. Иерархии)\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eВнутренняя иерархия — это лестница служения, где каждая ступень измеряется не громкими словами, а делами. Одни читают молитвы и несут веру в мир, другие испытывают верных, третьи держат в руках право судить и миловать.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eЧем выше поднимается демон, тем больше на нём обязанностей и тем строже с него спрашивают. Ступени ниже — основание, ступени выше — опора, и от того, кто где стоит, зависит порядок всего культа. Каждая ступень здесь — не награда, а испытание, и пройти её можно только делом.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eАпостол (КМД- Отряда)\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eслоты: 1\u003c/p\u003e\n\n\u003cp\u003eПолномочия: выдача благословений, выговоров и предупреждений членам Культа, а также все полномочия нижестоящих.\u003c/p\u003e\n\n\u003cp\u003eТребования: прохождение личного обзвона от Высшей луны отряда.\u003c/p\u003e\n\n\u003cp\u003eЯширо Хашинаби — ранг 12 (Шико), предел 5-й, @Des Hade, STEAM_0:0:440387284\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eАрхиепископ (Зам.КМД)\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eслоты: 2\u003c/p\u003e\n\n\u003cp\u003eПолномочия: проведение членам Культа воскресных служений и жертвоприношений, выдача предов членам Культа, ношение шапки без выполненного задания, выдача благословений с одобрения высшего состава (КМД+), а также все полномочия нижестоящих.\u003c/p\u003e\n\n\u003cp\u003eТребования: прохождение личного обзвона от КМД-Отряда и одобрение на становление на должность от Высшей/Низшей луны отряда.\u003c/p\u003e\n\n\u003cp\u003eАято Томи — ранг 8 (Шико), предел 4-й, @mr.agat, STEAM_0:1:868273615\u003c/p\u003e\n\n\u003cp\u003eФуджита Хаттори — ранг 12 (Шико), предел 5-й, @roopotzzz, STEAM_0:0:781904757\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eИнквизитор (Старшие храмовники)\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eслоты: 6\u003c/p\u003e\n\n\u003cp\u003eПолномочия: проведение испытаний демонам, выдача наказаний членам Культа вплоть до выговора (с одобрением Архиепископа/Апостола+), а также все полномочия нижестоящих.\u003c/p\u003e\n\n\u003cp\u003eТребования: побывать на 7 удачных инквизициях, провести 3 испытания демонам и 1 членам культа под присмотром Лун, не иметь выговоров в отряде, иметь по крайней мере 2 благословения.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003eХрамовник (Элитная гвардия Культа)\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eслоты: 10\u003c/p\u003e\n\n\u003cp\u003eПолномочия: проведение тренировок членам Культа, выдача наказаний членам Культа минимального ранга с одобрения КМД+, проведение инквизиций с одобрения КМД+, а также все полномочия нижестоящих.\u003c/p\u003e\n\n\u003cp\u003eТребования: находиться в культе 7 дней+, быть на пяти событиях Культа, пройти 1 испытание, не иметь выговоров, иметь по крайней мере 1 благословение.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003eЖрец (Ср. Состав Культа)\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eслоты: infinite\u003c/p\u003e\n\n\u003cp\u003eПолномочия: проведение выездных служений под присмотром КМД+, распространение веры Культа.\u003c/p\u003e\n\n\u003cp\u003eТребования: находиться в культе 7 дней+, быть на трех событиях Культа, не иметь выговоров в культе.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e06\u003c/span\u003eПослушник (Мл. Состав Культа)\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eслоты: infinite\u003c/p\u003e\n\n\u003cp\u003eПолномочия: участие в событиях Культа.\u003c/p\u003e\n\n\u003cp\u003eТребования: вступить в Культ.\u003c/p\u003e"}, {"n": "03", "slug": "shramy", "kanji": "傷", "title": "Шрамы", "full": "Шрамы культа", "uptitle": "Устав", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e傷\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eШрамы членов культа\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eШрамы — это ступени, которыми демон поднимается по лестнице культа. За каждым переходом стоят жертвы, молитвы и поручения, и ни одну ступень нельзя перешагнуть по слову или по знакомству.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eDemon → Keikon\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eПервые жертвы\u003c/p\u003e\n\n\u003cp\u003eУбить 5-х истребителей\u003c/p\u003e\n\n\u003cp\u003eПринести 1 тело в жертву в тайной комнате храма, попутно читая молитву. (минимум 10 разных РП отыгровок)\u003c/p\u003e\n\n\u003cp\u003eВыполнить поручение от Апостола или Архиепископа | КМД/З.КМД\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eKeikon → Hofuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003e(Демон малой крови) Неофит веры\u003c/p\u003e\n\n\u003cp\u003eПоучаствовать дважды в любом мероприятии во Фракции/Культа.\u003c/p\u003e\n\n\u003cp\u003eРаскаяться и помолиться в Храме. (минимум 5 рп действий)\u003c/p\u003e\n\n\u003cp\u003eВыполнить поручение от Камануэ/КМД.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eHofuma → Chisuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eТребования\u003c/p\u003e\n\n\u003cp\u003eНаучиться сопротивляться ядам глицинии под присмотром Архиепископа+ | З.КМД+ (Минимум 15 RP отыгровок с использованием команд /do, /me, /try)\u003c/p\u003e\n\n\u003cp\u003eПоучаствовать в одной тренировке от Лун.\u003c/p\u003e\n\n\u003cp\u003eПопросить легкое задание от Доумы/Айзецу.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003eChisuma → Chikuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eРаспространение веры\u003c/p\u003e\n\n\u003cp\u003eПоучаствовать в 1 выездном служении и прочитать на нём молитвы.\u003c/p\u003e\n\n\u003cp\u003eЛиквидация Цугуко+ и повешение его трупа в ДК/НТ (5 рп действий).\u003c/p\u003e\n\n\u003cp\u003eВыполнить среднее поручение от Доумы.\u003c/p\u003e\n\n\u003cp\u003eПолучить признание от Архиепископа+.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003eChikuma → Asakuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003e(Демон средней крови) Под взором божьим\u003c/p\u003e\n\n\u003cp\u003eУчастие в проведении 2 испытаний для членов культа от Архиепископа+.\u003c/p\u003e\n\n\u003cp\u003eВызов на битву крови Энму+ для получения одобрения.\u003c/p\u003e\n\n\u003cp\u003eУчастие в одном фракционном МП.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e06\u003c/span\u003eAsakuma → Hobura\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eБлагоденствия Культа\u003c/p\u003e\n\n\u003cp\u003eУчаствовать в проведении пира лун.\u003c/p\u003e\n\n\u003cp\u003eУстроить диверсии в НТ и ДК (по 20 рп действий и 2 /grp).\u003c/p\u003e\n\n\u003cp\u003eВыполнить 2 поручения от Архиепископа+.\u003c/p\u003e\n\n\u003cp\u003eПолучить одобрение на повышение от Камануэ+.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e07\u003c/span\u003eHobura → Shateigashira\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003e(Демон магии крови) Инквизитор\u003c/p\u003e\n\n\u003cp\u003eУчаствовать в 2-х удачных инквизициях.\u003c/p\u003e\n\n\u003cp\u003eВзять под контроль 3 локации — ДК, НТ и ЗЛ (по 3 скрина с любых точек, но важно с этих локаций).\u003c/p\u003e\n\n\u003cp\u003eВыполнить среднее поручение от Доумы и Айзецу.\u003c/p\u003e\n\n\u003cp\u003eПолучить одобрение на повышение от Камануэ+.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e08\u003c/span\u003eShateigashira → Wakagashira\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eИскусный слуга божий\u003c/p\u003e\n\n\u003cp\u003eПройти 2 личных испытания от Архиепископа.\u003c/p\u003e\n\n\u003cp\u003eПолучить признание от 3 высших Лун (личности не в счет кроме Зохи).\u003c/p\u003e\n\n\u003cp\u003eУбить 10 истребителей и принести их тела в жертву (на каждого по 5 действий).\u003c/p\u003e\n\n\u003cp\u003eУчастие в любом фракционном событии.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e09\u003c/span\u003eWakagashira → Tsukomon\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eИстинный культист\u003c/p\u003e\n\n\u003cp\u003eПобывать на 3 воскресных служениях от Архиепископа+.\u003c/p\u003e\n\n\u003cp\u003eПолучить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.\u003c/p\u003e\n\n\u003cp\u003eПровести экспедицию в Деревне Кузнецов на полезные ресурсы (20 рп действий с /me и /do).\u003c/p\u003e\n\n\u003cp\u003eУбить 15 истребителей и оставить метку им на лбу в виде Лотоса (по 2 рп действия за каждый труп).\u003c/p\u003e\n\n\u003cp\u003eУбить 3 разных Столпов.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e10\u003c/span\u003eTsukomon → Shiko\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eБожественные посредники\u003c/p\u003e\n\n\u003cp\u003eВызвать на бой Камануэ, Айзецу и КМД-Культа (Зама-КМД в случае отсутствия) и заслужить от них похвалу.\u003c/p\u003e\n\n\u003cp\u003eВызвать на битву крови Доуму и получить одобрение.\u003c/p\u003e\n\n\u003cp\u003eУчастие в 3 рп событиях культа.\u003c/p\u003e\n\n\u003cp\u003eЛиквидировать 20 истребителей и приготовить из них обед для Доумы. (20 рп действий готовки, после того как убьёте 20 истребителей)\u003c/p\u003e\n\n\u003cp\u003eПолучить ЛИЧНОЕ одобрение прародителя демонов на повышение.\u003c/p\u003e\n\n\u003cp\u003eПройденная ступень остаётся шрамом — знаком того, что демон выдержал испытание и доказал верность.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e隊\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eШрамы КМД отряда\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eСвоя лестница есть и у командного состава отряда: здесь ступени требуют уже не личного рвения, а умения вести других — собрать служение, повести отряд на точку, провести инквизицию.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eDemon → Keikon\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003eПровести 1 служение в Храме\u003c/p\u003e\n\n\u003cp\u003eОрганизовать Жертвоприношение с участием 2+ культистов (желательно с живым истребителем)\u003c/p\u003e\n\n\u003cp\u003eЛиквидировать 5 истребителей.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eKeikon → Hofuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003e(Демон малой крови)\u003c/p\u003e\n\n\u003cp\u003e1 любое рп событие для отряда. (не включая 2 пункт)\u003c/p\u003e\n\n\u003cp\u003eОрганизовать 1 выездное служение.\u003c/p\u003e\n\n\u003cp\u003eОрганизовать захват точек для демонов 2 раза\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eHofuma → Chisuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003e1 любое рп события для отряда.\u003c/p\u003e\n\n\u003cp\u003eОрганизовать диверсию на ДК/НТ\u003c/p\u003e\n\n\u003cp\u003eВыполнить любое задание от 12 лун.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003eChisuma → Chikuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003eОрганизовать 1 выездное служение.\u003c/p\u003e\n\n\u003cp\u003eОрганизовать 1 инквизицию.\u003c/p\u003e\n\n\u003cp\u003eВыполнить поручение от Энму.\u003c/p\u003e\n\n\u003cp\u003eСделать из 5 трупов истребителей ледяные статуи и преподнести их Доуме\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003eChikuma → Asakuma\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003e(Демон средней крови) Под взором божьим\u003c/p\u003e\n\n\u003cp\u003eСоздание испытания для членов культа.\u003c/p\u003e\n\n\u003cp\u003eВызов на битву крови Энму+ для получения одобрения.\u003c/p\u003e\n\n\u003cp\u003eУчастие в одном фракционном МП.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e06\u003c/span\u003eAsakuma → Hobura\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003eПровести пир для лун/отряда.\u003c/p\u003e\n\n\u003cp\u003eУстроить диверсию в НТ. (10 рп действий и 1 /grp)\u003c/p\u003e\n\n\u003cp\u003eПровести 2 служения.\u003c/p\u003e\n\n\u003cp\u003eПолучить одобрение на повышение от Энму.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e07\u003c/span\u003eHobura → Shateigashira\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003e(Демон магии крови)\u003c/p\u003e\n\n\u003cp\u003eПровести 2 инквизиции.\u003c/p\u003e\n\n\u003cp\u003eОрганизовать отряд на точки 2 раза.\u003c/p\u003e\n\n\u003cp\u003eВыполнить поручение от Доумы\u003c/p\u003e\n\n\u003cp\u003eПолучить одобрение на повышение от Камануэ и Айзецу\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e08\u003c/span\u003eShateigashira → Wakagashira\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003eПровести двум членам культа личное испытание.\u003c/p\u003e\n\n\u003cp\u003eПолучить признание от 3 высших Лун (личности не в счет кроме Зохи)\u003c/p\u003e\n\n\u003cp\u003eПринести 10 тел в жертву в Храме (по 2 рп действия за каждый труп)\u003c/p\u003e\n\n\u003cp\u003eУчастие в 2 фракционных событиях.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e09\u003c/span\u003eWakagashira → Tsukomon\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003eПровести 2 воскресных служения.\u003c/p\u003e\n\n\u003cp\u003eПолучить ЛИЧНОЕ одобрение Второй Высшей Луны на повышение.\u003c/p\u003e\n\n\u003cp\u003eВыполнить поручение от Прародителя.\u003c/p\u003e\n\n\u003cp\u003eУчастие в глобальном событии/межфраке.\u003c/p\u003e\n\n\u003cp\u003eУбить 3 разных Столпов.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e10\u003c/span\u003eTsukomon → Shiko\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eступень\u003c/p\u003e\n\n\u003cp\u003eВызвать на бой Доуму и заслужить от него похвалу.\u003c/p\u003e\n\n\u003cp\u003eВызвать на битву крови Доуму и получить одобрение.\u003c/p\u003e\n\n\u003cp\u003eПровести 4 рп события для культа.\u003c/p\u003e\n\n\u003cp\u003eПровести 2 инквизиции.\u003c/p\u003e\n\n\u003cp\u003eПолучить ЛИЧНОЕ одобрение прародителя демонов на повышение.\u003c/p\u003e\n\n\u003cp\u003eКаждая из этих ступеней — не привилегия, а обязанность: командир отвечает за отряд перед лунами и перед культом.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e時\u003c/span\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eКулдаун на повышение\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eПосле каждого повышения демон не поднимается дальше сразу: между ступенями положено время, чтобы новая ноша успела стать привычной.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003e1 - 2 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e1 день\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003e2 - 3 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e1 день\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003e3 - 4 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e1 день\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003e4 - 5 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e2 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e05\u003c/i\u003e\u003cb\u003e5 - 6 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e2 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e06\u003c/i\u003e\u003cb\u003e6 - 7 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e2 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e07\u003c/i\u003e\u003cb\u003e7 - 8 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e08\u003c/i\u003e\u003cb\u003e8 - 9 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e09\u003c/i\u003e\u003cb\u003e9 - 10 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e10\u003c/i\u003e\u003cb\u003e10 - 11 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e11\u003c/i\u003e\u003cb\u003e11 - 12 ранг\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 дня\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "04", "slug": "lotosy", "kanji": "蓮", "title": "Лотосы", "full": "Лотосы", "uptitle": "Устав", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e蓮\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eНачисления\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eЛотос — мера верного служения. Его дают за дела, а не за слова: за убитого истребителя, за стойкость в инквизиции, за труд на благо культа. Ниже — за что и сколько начисляют.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eСчёт ведётся строго: за одно дело лотосы дают один раз, а у каждой строки есть свой предел.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eУбийство истребителя\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e1 лотоса. (6-8 макс. для всех)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eУбийство столпа\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e2 лотоса (8-10 макс. для всех)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003eУчастие в РП событиях/ивентах\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e5 лотоса.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003eУчастие в мероприятиях от состава Ямигири\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e10 лотосов. (40 - макс. для всех)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e05\u003c/i\u003e\u003cb\u003eУчастие в глобальном РП событии\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e20 лотосов.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e06\u003c/i\u003e\u003cb\u003eУчастие в тренировке\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 лотоса. (макс. = Млад. состава - 9 | Средн. состава - 12 | Старш. состава - 15.)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e07\u003c/i\u003e\u003cb\u003eВыполнить поручение от Луны\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e6 лотоса.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e08\u003c/i\u003e\u003cb\u003eВыполнение поручений от КМД\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e4 лотоса.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e09\u003c/i\u003e\u003cb\u003eРекомендация от Луны\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e10 лотоса. (с получения поощрения 2 степени и то лишь на действующий ранг)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e10\u003c/i\u003e\u003cb\u003eУчастие в жертвоприношении\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e3 лотоса.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e11\u003c/i\u003e\u003cb\u003eУчастие в диверсиях на НТ/ДК\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e6 лотоса.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e12\u003c/i\u003e\u003cb\u003eУчастие в Инквизиции\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e8 лотосов.\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e賞\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eСтепени поощрений\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eПоощрение — это право подняться по лестнице быстрее. Чем выше степень, тем меньше лотосов нужно собрать до следующего ранга.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eПоощрение Третьей Степени\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eповышение на 1 ранг\u003c/p\u003e\n\n\u003cp\u003eДаёт повышение на один ранг.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eПоощрение Второй степени\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eполовина лотосов\u003c/p\u003e\n\n\u003cp\u003eДаёт половину лотосов от основной суммы для повышения нужного ранга. Пример: на Хофуму нужно 20 — с рекомендацией требование снижается вдвое.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eПоощрение Первой степени\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eчетверть лотосов\u003c/p\u003e\n\n\u003cp\u003eДаёт четверть лотосов для повышения нужного ранга. Пример: для Хобуры нужно 40, делите на 4.\u003c/p\u003e\n\n\u003cblockquote class=\"note\"\u003eПоощрения не складываются. После повышения ранга рекомендацию нужно получать заново.\u003c/blockquote\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e階\u003c/span\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eЛестница рангов\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eЛестница рангов ведёт от первого обета до вершины служения — от демона до Шико. Рядом с каждой ступенью — её знак, вырезанный на страницах устава.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eКаждая ступень даётся не сразу: право подняться выше подтверждают делами, а слова о готовности проверяют на деле.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eДемон → Кейкон\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e信仰\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eКейкон → Хофума\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e信\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003eХофума → Чисума\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e門徒\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003eЧисума → Чикума\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eもっと\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e05\u003c/i\u003e\u003cb\u003eЧикума → Асакума\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e原\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e06\u003c/i\u003e\u003cb\u003eАсакума → Хобура\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e葉\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e07\u003c/i\u003e\u003cb\u003eХобура → Шатейгашира\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e氷道\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e08\u003c/i\u003e\u003cb\u003eШатейгашира → Вакагашира\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e嵐\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e09\u003c/i\u003e\u003cb\u003eВакагашира → Тсукомон\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e結晶\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e10\u003c/i\u003e\u003cb\u003eТсукомон → Шико\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e絶頂\u003c/span\u003e\u003c/p\u003e\n\n\u003cblockquote class=\"note\"\u003eП.С. Для получения ранга Шико нужно вызвать Доуму и Айзецу на Битву Крови и получить одобрение от них.\u003c/blockquote\u003e\n\n\u003c/section\u003e"}, {"n": "05", "slug": "blagosloveniya", "kanji": "祝", "title": "Благословения", "full": "Благословения", "uptitle": "Награды", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祝\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eЗа что выдают\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eБлагословение — знак того, что культ увидел в демоне верность и усердие. Его не просят, его заслуживают делами, и каждое из заданий ниже — путь к нему.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eНо благословение — не только честь: им открывают дорогу выше. Тот, кто получил его, хранит его как знак доверия.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eОбразцовый культист\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eзадание\u003c/p\u003e\n\n\u003cp\u003eПосетить суммарно 4 мероприятия за 2 любых недели\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eСовершенный солдат Божий\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eзадание\u003c/p\u003e\n\n\u003cp\u003eУчастие в 3-х удачных инквизициях культа\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eЖертвенная милость\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eзадание\u003c/p\u003e\n\n\u003cp\u003eУчастие в двух жертвоприношениях: на каждом нужно принести живую жертву, убить её и прочитать над ней молитву (скрины поимки жертвы — в «отчеты» культа)\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003eИспытанный\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eзадание\u003c/p\u003e\n\n\u003cp\u003eУспешно пройти 3 испытания культа\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003eистинноверующий\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eзадание\u003c/p\u003e\n\n\u003cp\u003eУчаствовать в 5-ти служениях и на каждом читать 2+ молитвы.\u003c/p\u003e\n\n\u003cblockquote class=\"note\"\u003eЗадания одноразовые, повторить задание можно только после траты благословений. ИЛИ пожертвование в культ 1кк (одноразово, подобно заданиям). ИЛИ индивидуальные достижения (например: 1-2-3 место в турнире демонов).\u003c/blockquote\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e費\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eНа что тратить\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eБлагословения не лежат мёртвым грузом: каждое из них можно обратить в часть жалования или в право пройти испытание легче. Решать, на что потратить, — самому демону.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eЧем больше благословений собрано, тем весомее выбор: одно прибавляет к жалованию скромную долю, другое открывает путь к тому, чтобы обойти часть требований.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003e1\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eпассивный бафф жалования на 10к.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003e2\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eпассивный бафф жалования на 20к.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003e3\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eпассивный бафф жалования на 30к. Можно потратить на игнорирование половины требований в повышении по внут. иерархии (выполняете часть требований, пишете отчет на повышение и указываете, какие требования скипнули. (сброс до 1 благословения)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003e4\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eпассивный бафф жалования на 40к и можно потратить на снос 50% требования у шрама, где это реализуемо\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "06", "slug": "zhalovaniya", "kanji": "俸", "title": "Жалования", "full": "Жалования", "uptitle": "Экономика", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e俸\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eЖалование по должностям\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eЖалование зависит от 4 параметров: наличие благословений, посещение мероприятий, звание во внут. иерархии, а также сбор и передача руководству культа различных трав (цены за сбор трав указаны в «энциклопедии трав»).\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eКазна культа не раздаёт золото за красивые слова: платят за службу. Чем выше место в иерархии и чем больше верных дел за плечами, тем весомее доля.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eАпостол (КМД- Отряда)\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e100к\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eАрхиепископ (Зам.КМД)\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e80к\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003eИнквизитор (Старшие храмовники)\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e70к\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003eХрамовник (Элитная гвардия Культа)\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e60к\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e05\u003c/i\u003e\u003cb\u003eЖрец (Ср. Состав Культа)\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e40к\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e06\u003c/i\u003e\u003cb\u003eПослушник (Мл. Состав Культа)\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e30к\u003c/span\u003e\u003c/p\u003e\n\n\u003cblockquote class=\"note\"\u003eЗа каждое полученное благословение демон пассивно получает +10к к зп\u003c/blockquote\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祭\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eМероприятия\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eМероприятия — не только обряд, но и работа, что оплачивается по общим правилам. Здесь же — о том, кому и за что идёт плата.\u003c/p\u003e\n\n\u003cul class=\"banlist\"\u003e\n\u003cli\u003eЗа каждое посещённое мероприятие вы получаете 40к\u003c/li\u003e\n\u003cli\u003eЗа каждое проведённое мероприятие вы получаете 80к + 1 благословение за каждые 5 проведённых мероприятий (отчёт подаёте сами)\u003c/li\u003e\n\u003cli\u003eКаждый член Культа уполномочен проводить на неделе мероприятия из списка мероприятий не более 1 раза (то есть, если член культа провёл воскресное служение, второй раз провести его на этой неделе он уже не может).\u003c/li\u003e\n\u003cli\u003eЛюбое событие, не описанное в канале мероприятий культа, классифицируется как тренировка или ивент — в зависимости от масштабов — и также не может проводиться более 1 раза в неделю конкретным культистом.\u003c/li\u003e\n\u003cli\u003eЕсли человек не посетил ни 1-го мероприятия на неделе, он не получает зп за внут. иерархию и благословения.\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003cp\u003eЭти правила одни для всех — от послушника до апостола: плата идёт за дело, а не за место в списке.\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "07", "slug": "meropriyatiya", "kanji": "祭", "title": "Мероприятия", "full": "Мероприятия культа", "uptitle": "Культ", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祭\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eСписок событий\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eЖизнь культа держится на обряде и порядке: в храме звучат молитвы, на улицах веру утверждают делом, а луны собираются на пир. Ниже — события, которые наполняют календарь культа от служения к служению.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eЖертвоприношение\u003c/h3\u003e\n\n\u003cp\u003eМероприятие Культа, на котором члены отрядов мрака и Ямигири возносят жертвы своему богу, читая молитвы. Условия: каждый культист должен принести минимум 3 тела истребителей (отчёты об убийстве — в канал «отчеты» в категории культа) либо 1+ живого для жертвоприношения; в противном случае сам культист будет принесён в жертву богу.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eВоскресное служение\u003c/h3\u003e\n\n\u003cp\u003eВ этот день члены культа собираются в храме: читают молитвы и получают жалование.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eИспытание веры\u003c/h3\u003e\n\n\u003cp\u003eСобытие, которое испытывает членов культа в определённой сфере. Оно может принять вид тренировки или же события, подобного ивенту.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003eИнквизиция\u003c/h3\u003e\n\n\u003cp\u003eРяд мероприятий, нацеленный на истребление еретиков и иных лиц. Например: уничтожение вражеского храма, деревни, лагеря или города (ивентовых) либо типичная диверсия.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003eВыездное служение\u003c/h3\u003e\n\n\u003cp\u003eЧлены Культа открывают резиденцию вне храма и проводят там служение.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e06\u003c/span\u003eПир лун\u003c/h3\u003e\n\n\u003cp\u003eЧлены культа используют ранее заготовленные тела, чтобы устроить пир для демонов 12-ти лун и их отрядов. Пир может сопровождаться другими событиями — для развлечения лун.\u003c/p\u003e\n\n\u003cp\u003eКаждое из этих событий — не просто встреча, а часть общего порядка: так культ помнит, зачем он живёт, и так передаёт веру дальше.\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "08", "slug": "travy", "kanji": "草", "title": "Травы", "full": "Энциклопедия трав", "uptitle": "Ресурсы", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e草\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eЗимний лес\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eВ зимнем лесу под снегом прячутся редкие травы: их ищут по одному стеблю, а платят за них щедро.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eЦветок удачи\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eLegendary · 1? шт · 30 000 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eГнилая жердь\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eRare · 4 шт · 2500 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e草\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eДеревня кузнецов\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eВ деревне кузнецов, где дым кузниц не сходит со дворов, травы растут рядом с железом и ценятся по-своему.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eСлепой лотос\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eMythical · 3 шт · 15 000 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eБамбук\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eLegendary · 2 шт · 25 000 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003eТрава дзёгэ\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eCommon · 5 шт · 500 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003eБезымянный цветок\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eEthereal · 1 шт · 30 000 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e草\u003c/span\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eНовое Токио\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eВ Новом Токио травы находят среди камня и огней, вдали от тихих лесных троп.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eЯгоды юдзу\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eCommon · 5 шт · 500 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e草\u003c/span\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eХолм отбора\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eНа Холме отбора ветер выносит наверх только самое стойкое — и травы здесь такие же.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eСемена лотоса\u003c/b\u003e\u003cspan class=\"kv-val\"\u003eUncommon · 4 шт · 1000 йен/ед.\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e規\u003c/span\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eПравила\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eP.s Суммарные выплаты за сборы трав за неделю не могут превышать 200к йен. Передача трав осуществляется руководству культа: Смотрящие луны и КМД.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eТрава, собранная для культа, — не товар, а подношение: её несут тем, кто стоит во главе, и в этом виден весь смысл работы сборщика.\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "09", "slug": "molitvy", "kanji": "祈", "title": "Молитвы", "full": "Проповеди и молитвы", "uptitle": "Культ", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祈\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eМолитвы для выездных служений\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eВсемогущий Господь, всевидящий Господин всея мира! Молюсь Тебе, Господу моему, о доброте Твоей, о том, что жив народ человеческий, чтобы грешники были наказаны за непослушание Тебе, за то, что Путь в Рай нам дашь в конце служения нашего, в конце жизни людской. Ноги мои всегда будут ходить и работать ради Тебя, руки мои будут двигаться и трудиться ради Тебя, голова моя будет думать о Тебе. Пусть каждый шаг мой будет словом молитвы, а каждое дыхание — хвалою Тебе. Пусть милость Твоя не оскудеет над нами, а гнев Твой минует тех, кто идёт дорогою веры. Аминь!\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eО Господь, услышь наши молитвы и благослови нас своим милосердием. Пусть сердца наши наполнены светом и любовью, пусть идём мы по пути истины и добра, и вечный рай станет нашим уделом. Дай нам силу и мудрость преодолеть все трудности и сомнения, пусть вера наша не ослабевает, а становится непоколебимой, как скала. Помоги нам сохранить чистоту мыслей и сердец, чтобы мы могли достойно войти в вечный рай. Будь с нами и направляй шаги наши по пути истинному. Пусть всегда остаёмся мы верными своим принципам и учениям и несём свет и радость в этот мир. Пусть свет Твой ведёт нас сквозь стужу и тьму, а слово Твоё будет нам опорой в каждом испытании. Слава тебе, о великий культ вечного рая, прими наши молитвы и благослови нас на пути к вечной радости и счастью. Аминь.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祈\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eМолитвы для воскресных служений\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eГосподин, о великий наш, Прародитель наш сильнейший! Да взлетит слово моё к Престолу Твоему, да не затеряется оно в моленьях других, да не осквернится помыслами греховными! Каждое дитя Твоё Ты благословляешь на житие вечное и могущественное. Каждое дитя сильнейшее Ты поощряешь и милуешь своей каплей крови, аурой Своею исцеляя наши души и омывая всё вокруг кровью истребительской. Присно молящиеся покой да счастие покой находят подле стоп Твоих. Даруй мне, Господи, цель и смысл жизни, задания Вам угодных. Пусть кровь наша станет знаменем веры, а слово — остриём её, и пусть ни один помысел наш не уклонится от пути Твоего. Пусть каждый день наш будет служением, а каждый вечер — благодарением. Пусть дети наши и дети детей наших войдут в Твои врата. Во имя Господина, Прародителя, и все могучего мы сделаем всё. Аминь!\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祈\u003c/span\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eМолитвы для жертвоприношений\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eМоя сущность просит молитвы во тьме. Великий Источник Крови, услышь меня. Открой мне путь в глубины запретных знаний, раскрой тайны, замыслы и силы забытых веков. Силой Крови обладая, я прославляю тебя, о Владыка Крови, даруй мне мощь и упорство. Пусть кровь моих молитв затмит свет истины, и путь мой будет усеян преградами и трудностями. Великий Источник Крови, даруй мне прозрение, позволь моей воле найти смысл в бездне бесконечности. Пусть великая Кровь Хозяина наполняет моё сердце, и я буду идти по пути крови без колебаний и страха. Скрываясь от света, я иду в мире теней, моя молитва пусть звучит в голосе пустоты. Пусть моя сила растёт с каждым мгновением, и я стану непоколебимым, истинным слугой Крови. Исполни, Владыка, мою молитву во тьме: всё, что я желаю, я отдаю Тебе. Пусть воля Крови направит мои шаги, и я буду служить Тебе, во всём покоряться. Пусть каждый удар сердца будет платой за твою благосклонность, а каждая капля крови — словом молитвы. Аминь.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eО великий Хранитель Крови, прими мои слова во мраке этой ночи. Обрати своё внимание ко мне, твоему верному слуге, чей дух окружён злом и силой, которую ты мне дал. Из тьмы возношу свои молитвы, тёмным словом произношу их во мраке. Даруй мне силу и мудрость тёмной сущности, позволь мне ощутить пламя забытых звёзд. Великий Крови, я поклоняюсь тебе, твоё величие окутывает меня во тьме. Открой двери запретных знаний и магии, позволь мне стать инструментом твоей воли. Придай мне силу разрушения и возрождения, чтобы моя воля стала оружием для свержения. Я принимаю твою сущность в свою тьму, служить тебе и твоим целям вечно. Великий Хранитель Крови, услышь мои слова, дай мне силу и мощь для тёмных дел. Я предан тебе, во всём тебя прославляю. Во имя Крови, я возношу свою молитву. Пусть тьма моя станет сосудом твоей силы, а каждый вдох — обещанием верности. Пусть ни один враг не избежит твоего суда, а ни один верный не останется без твоей награды. Аминь.\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e祈\u003c/span\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eМолитвы для служений\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eО Свет Неугасимый, Сад Бессмертный! Ты, чей покров простирается над миром, где нет ни боли, ни разлуки, где время течёт, как мёд, — сладко и неспешно. Прими хвалу нашу, о Вечный Рай, Царство без теней, без увядания, где каждый лист шепчет имя твоё, где каждая песнь — гимн твоей славе. Дай нам вкусить твоей бесконечности, объять твои луга, где тьма не ступала, стать частью твоего нетленного хора, где души сияют, как звёзды в лазури. Пусть и наша песнь сольётся с этим хором, и пусть ни одна душа не останется во тьме. Пусть память о Твоём саде хранит нас в самые тёмные дни. Да пребудет воля Твоя — Вечное блаженство, вечное цветение. И да воссияем мы в Твоём свете ныне, присно и во веки веков. Аминь.\u003c/p\u003e\n\n\u003c/section\u003e"}, {"n": "10", "slug": "magiya-krovi", "kanji": "血", "title": "Магия крови", "full": "Магия крови", "uptitle": "Сила", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e血\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eСпособности\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eМагия крови — тонкое и опасное искусство: она бьёт по площади, лечит своих и обращает врага в неподвижность. Ниже — способности, что открываются демону, и клавиши, которыми они призываются.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eУ каждой способности свой рисунок боя: одна накрывает круг врагов, другая затягивает их к себе, третья поражает одну цель. Но все они требуют крови и точного расчёта.\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003eКлавиша E\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eпо области\u003c/p\u003e\n\n\u003cp\u003eУрон: 10х12 1х51\u003c/p\u003e\n\n\u003cp\u003eЭффекты: стан\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003eКлавиша Shift+E\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eпо области\u003c/p\u003e\n\n\u003cp\u003eУрон: —\u003c/p\u003e\n\n\u003cp\u003eЭффекты: хилл (4х26 по Ямигири и 13 по всем остальным)\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003eКлавиша R\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eпо области\u003c/p\u003e\n\n\u003cp\u003eУрон: 10х19 1х51\u003c/p\u003e\n\n\u003cp\u003eЭффекты: хилл (30x4), бессмертие (тиковое), стан\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e04\u003c/span\u003eКлавиша F\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eпо области\u003c/p\u003e\n\n\u003cp\u003eУрон: 8х20\u003c/p\u003e\n\n\u003cp\u003eЭффекты: стягивание\u003c/p\u003e\n\n\u003ch3\u003e\u003cspan class=\"h-num\"\u003e05\u003c/span\u003eКлавиша Shift+F\u003c/h3\u003e\n\n\u003cp class=\"h-sub\"\u003eприцельная\u003c/p\u003e\n\n\u003cp\u003eУрон: 102\u003c/p\u003e\n\n\u003cp\u003eЭффекты: стан, передвижение\u003c/p\u003e\n\n\u003cblockquote class=\"note\"\u003eP.s Все тесты проводились на максимальном ранге демонов — Shiko (цифры урона и описание некоторых способностей не актуально, в ближайшие дни актуализируем)\u003c/blockquote\u003e\n\n\u003c/section\u003e"}, {"n": "11", "slug": "otnosheniya", "kanji": "縁", "title": "Отношения", "full": "Отношение к отрядам", "uptitle": "Дипломатия", "html": "\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e縁\u003c/span\u003e\u003cspan class=\"h-num\"\u003e01\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eОсновные отряды\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eС соседями по ночи культ живёт по счёту: у каждого отряда своя мера доверия, и она не даётся навечно.\u003c/p\u003e\n\n\u003cp class=\"lead\"\u003eОтношения измеряются просто: чем выше число, тем крепче слово и тем надёжнее союз.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eПолумесяц\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eРаншики\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003eСакуран\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003eОбигири\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e縁\u003c/span\u003e\u003cspan class=\"h-num\"\u003e02\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eПодотряды\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eУ подотрядов свои счёты с культом, и мера доверия здесь у каждого своя.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eЖнецы\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e100/100 · Отличное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eОтрекшиеся\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e\n\n\u003chr\u003e\n\n\u003csection\u003e\n\n\u003cp class=\"h-meta\"\u003e\u003cspan class=\"h-kanji\" lang=\"ja\" aria-hidden=\"true\"\u003e縁\u003c/span\u003e\u003cspan class=\"h-num\"\u003e03\u003c/span\u003e\u003c/p\u003e\n\n\u003ch2\u003eИные формирования\u003c/h2\u003e\n\n\u003cp class=\"lead\"\u003eЕсть и иные формирования — те, что стоят особняком от общего круга, и с ними у культа свои отношения.\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e01\u003c/i\u003e\u003cb\u003eПесок\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e02\u003c/i\u003e\u003cb\u003eСемья пауков\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e03\u003c/i\u003e\u003cb\u003eДемоны света\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e0/100 · Нейтральное отношение\u003c/span\u003e\u003c/p\u003e\n\n\u003cp class=\"kv\"\u003e\u003ci class=\"kv-num\"\u003e04\u003c/i\u003e\u003cb\u003eЦерберы\u003c/b\u003e\u003cspan class=\"kv-val\"\u003e50/100 · Хорошее отношение (Доума любит собак)\u003c/span\u003e\u003c/p\u003e\n\n\u003c/section\u003e"}], "kinds": {"index": "book", "ierarhiya": "scroll", "shramy": "book", "lotosy": "book", "blagosloveniya": "scroll", "zhalovaniya": "book", "meropriyatiya": "sheet", "travy": "book", "molitvy": "scroll", "magiya-krovi": "book", "otnosheniya": "scroll"}, "credits": {"models": [{"file": "room.glb, props.glb", "title": "Процедурные архитектура, алтарь, лёд-лотос, реквизит, 11 документов, реестр и фонари", "author": "Yamigiri project", "source": "tools/temple/build_scene.py", "license": "CC0 / собственная работа проекта", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "changes": "Сгенерировано скриптом; текстуры Poly Haven встроены в GLB"}], "textures": [{"file": "room.glb (floor_wood)", "title": "Old Wooden Floor 02", "author": "Poly Haven", "source": "https://polyhaven.com/a/old_wooden_floor_02", "license": "CC0", "licenseUrl": "https://polyhaven.com/license", "changes": "1K diffuse/normal GL, roughness упакована в PNG для glTF"}, {"file": "room.glb (table_planks), props.glb (item_wood)", "title": "Old Planks 02", "author": "Poly Haven", "source": "https://polyhaven.com/a/old_planks_02", "license": "CC0", "licenseUrl": "https://polyhaven.com/license", "changes": "1K diffuse/normal GL, roughness упакована в PNG для glTF; лёгкая тонировка"}], "audio": [{"file": "content/temple/music.mp3", "title": "Eastern Thought", "author": "Kevin MacLeod (incompetech.com)", "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100682", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "changes": "Оригинальный MP3 с incompetech.com без изменений; воспроизведение в цикле (loop), громкость 15%"}], "libraries": [{"file": "content/temple/vendor/", "title": "three.js 0.187.0", "author": "three.js authors", "source": "https://threejs.org/", "license": "MIT", "licenseUrl": "content/temple/vendor/LICENSE", "changes": "Только необходимые файлы: three.module.js, three.core.js, GLTFLoader, BufferGeometryUtils, SkeletonUtils"}]}, "temple": {"base": "/assets/temple/b8ace3f4cb8b/", "entry": "/assets/temple/b8ace3f4cb8b/main.js"}};</script>
+<script src="/assets/app.js?v=9cee47657dde" defer></script>
 </body>
 </html>

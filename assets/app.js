@@ -1,957 +1,1863 @@
 /* ============================================================================
-   Ямигири — мир «Лед Доумы» (3D храм)
-   Минимальный WebGL-движок без зависимостей: заледённый храм с куполом,
-   алтарём и лунным светом; главы — парящие тома на пьедесталах.
-   Управление: перетаскивание — обойти храм, WASD — поворот, колесо — зум,
-   клик по тому — открыть главу в читателе (с ледяной коркой).
+   Ямигири — база: каталог, поиск, читалка, URL и режимы.
+   Старый WebGL-храм живёт отдельно в content/temple/main.js и грузится
+   динамическим import() только по кнопке «Войти в храм».
    ========================================================================== */
 (function () {
   "use strict";
 
   var CFG = window.YG;
-  if (!CFG || !CFG.chapters) return;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!CFG) return;
 
-  var canvas = document.getElementById("world");
-  var gl = canvas.getContext("webgl", { antialias: true, alpha: false })
-        || canvas.getContext("experimental-webgl", { antialias: true, alpha: false });
-  if (!gl) {
-    var fb = document.createElement("div");
-    fb.className = "nowebgl";
-    fb.textContent = "В браузер не удалось запустить 3D-мир Ямигири.";
-    document.body.appendChild(fb);
-    return;
-  }
+  var chapters = Array.isArray(CFG.chapters) ? CFG.chapters : [];
+  var siteName = CFG.homeLabel || CFG.name || "Ямигири";
+  var bySlug = new Map();
+  chapters.forEach(function (c, i) { bySlug.set(c.slug, i); });
 
-  /* ---------------- матрицы (column-major) ---------------- */
-  function mat4() { return new Float32Array(16); }
-  function perspective(out, fovy, aspect, near, far) {
-    var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
-    out[0] = f / aspect; out[1] = 0; out[2] = 0; out[3] = 0;
-    out[4] = 0; out[5] = f; out[6] = 0; out[7] = 0;
-    out[8] = 0; out[9] = 0; out[10] = (far + near) * nf; out[11] = -1;
-    out[12] = 0; out[13] = 0; out[14] = 2 * far * near * nf; out[15] = 0;
-    return out;
-  }
-  function lookAt(out, eye, center, up) {
-    var zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
-    var zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
-    var xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
-    var xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
-    var yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
-    out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
-    out[4] = xy; out[5] = yy; out[6] = zy; out[7] = 0;
-    out[8] = xz; out[9] = yz; out[10] = zz; out[11] = 0;
-    out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
-    out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
-    out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
-    out[15] = 1;
-    return out;
-  }
-  function translate(out, x, y, z) {
-    out.fill(0); out[15] = 1; out[12] = x; out[13] = y; out[14] = z; return out;
-  }
-  function scale(out, sx, sy, sz) {
-    out.fill(0); out[0] = sx; out[5] = sy; out[10] = sz; out[15] = 1; return out;
-  }
-  function rotY(out, a) {
-    var c = Math.cos(a), s = Math.sin(a);
-    out.fill(0); out[0] = c; out[2] = s; out[8] = -s; out[10] = c; out[15] = 1; return out;
-  }
-  function rotX(out, a) {
-    var c = Math.cos(a), s = Math.sin(a);
-    out.fill(0); out[5] = c; out[6] = -s; out[9] = s; out[10] = c; out[15] = 1; return out;
-  }
-  // mul(out, a, b) -> out = a * b; mul(out, b) -> out = out * b
-  function mul(out, a, b) {
-    if (b === undefined) { b = a; a = out; }
-    var o = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
-      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1]
-        + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
-    }
-    for (var i = 0; i < 16; i++) out[i] = o[i];
-    return out;
-  }
-  function transformPoint(m, p) {
-    var x = p[0], y = p[1], z = p[2];
-    return [
-      m[0] * x + m[4] * y + m[8] * z + m[12],
-      m[1] * x + m[5] * y + m[9] * z + m[13],
-      m[2] * x + m[6] * y + m[10] * z + m[14],
-    ];
-  }
-
-  /* ---------------- геометрия ---------------- */
-  function geo(pos, norm, idx, col) {
-    return {
-      pos: Float32Array.from(pos),
-      norm: Float32Array.from(norm),
-      idx: Uint16Array.from(idx),
-      col: Float32Array.from(col),
-      n: idx.length,
-    };
-  }
-  function box(w, h, d, faceColors) {
-    var hw = w / 2, hh = h / 2, hd = d / 2;
-    var faces = [
-      { n: [0, 0, 1], v: [[-hw, -hh, hd], [hw, -hh, hd], [hw, hh, hd], [-hw, hh, hd]] },
-      { n: [0, 0, -1], v: [[hw, -hh, -hd], [-hw, -hh, -hd], [-hw, hh, -hd], [hw, hh, -hd]] },
-      { n: [0, 1, 0], v: [[-hw, hh, hd], [hw, hh, hd], [hw, hh, -hd], [-hw, hh, -hd]] },
-      { n: [0, -1, 0], v: [[-hw, -hh, -hd], [hw, -hh, -hd], [hw, -hh, hd], [-hw, -hh, hd]] },
-      { n: [1, 0, 0], v: [[hw, -hh, hd], [hw, -hh, -hd], [hw, hh, -hd], [hw, hh, hd]] },
-      { n: [-1, 0, 0], v: [[-hw, -hh, -hd], [-hw, -hh, hd], [-hw, hh, hd], [-hw, hh, -hd]] },
-    ];
-    var pos = [], norm = [], idx = [], col = [];
-    faces.forEach(function (f, fi) {
-      var c = faceColors[fi] || faceColors[0];
-      f.v.forEach(function (v) {
-        pos.push(v[0], v[1], v[2]);
-        norm.push(f.n[0], f.n[1], f.n[2]);
-        col.push(c[0], c[1], c[2]);
-      });
-      var b = fi * 4;
-      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
-    });
-    return geo(pos, norm, idx, col);
-  }
-  function cyl(r, h, seg, topR, botR) {
-    if (topR === undefined) topR = r;
-    if (botR === undefined) botR = r;
-    var pos = [], norm = [], idx = [], col = [];
-    var dark = [0.30, 0.52, 0.68], light = [0.42, 0.66, 0.84];
-    var i, a0, a1, x0, z0, x1, z1;
-    for (i = 0; i <= seg; i++) {
-      a0 = i / seg * Math.PI * 2;
-      a1 = (i + 1) / seg * Math.PI * 2;
-      x0 = Math.cos(a0); z0 = Math.sin(a0);
-      x1 = Math.cos(a1); z1 = Math.sin(a1);
-      var b = pos.length / 3;
-      pos.push(x0 * botR, 0, z0 * botR, x1 * botR, 0, z1 * botR,
-               x0 * topR, h, z0 * topR, x1 * topR, h, z1 * topR);
-      norm.push(x0, 0, z0, x1, 0, z1, x0, 0, z0, x1, 0, z1);
-      col.push(dark[0], dark[1], dark[2], dark[0], dark[1], dark[2],
-               light[0], light[1], light[2], light[0], light[1], light[2]);
-      idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
-    }
-    return geo(pos, norm, idx, col);
-  }
-  function cone(r, h, seg) {
-    var pos = [], norm = [], idx = [], col = [];
-    var i, a0, a1, x0, z0, x1, z1;
-    for (i = 0; i <= seg; i++) {
-      a0 = i / seg * Math.PI * 2;
-      a1 = (i + 1) / seg * Math.PI * 2;
-      x0 = Math.cos(a0); z0 = Math.sin(a0);
-      x1 = Math.cos(a1); z1 = Math.sin(a1);
-      var b = pos.length / 3;
-      pos.push(x0 * r, 0, z0 * r, x1 * r, 0, z1 * r, 0, h, 0);
-      var nx0 = x0 * 0.86, nz0 = z0 * 0.86, nx1 = x1 * 0.86, nz1 = z1 * 0.86;
-      norm.push(nx0, 0.5, nz0, nx1, 0.5, nz1, 0, 1, 0);
-      col.push(0.45, 0.70, 0.88, 0.45, 0.70, 0.88, 0.62, 0.84, 0.96);
-      idx.push(b, b + 1, b + 2);
-    }
-    return geo(pos, norm, idx, col);
-  }
-  function plane(w, d, grid) {
-    var hw = w / 2, hd = d / 2, seg = grid;
-    var pos = [], norm = [], idx = [], col = [];
-    var cA = [0.16, 0.34, 0.52], cB = [0.10, 0.24, 0.40];
-    for (var j = 0; j <= seg; j++) for (var i = 0; i <= seg; i++) {
-      var x = -hw + i / seg * w, z = -hd + j / seg * d;
-      var c = ((i + j) % 2 === 0) ? cA : cB;
-      pos.push(x, 0, z);
-      norm.push(0, 1, 0);
-      col.push(c[0], c[1], c[2]);
-    }
-    for (j = 0; j < seg; j++) for (i = 0; i < seg; i++) {
-      var a = j * (seg + 1) + i, b2 = a + 1, c3 = a + seg + 1, d4 = c3 + 1;
-      idx.push(a, b2, c3, b2, d4, c3);
-    }
-    return geo(pos, norm, idx, col);
-  }
-  function sphere(r, seg, rings) {
-    var pos = [], norm = [], idx = [], col = [];
-    for (var j = 0; j <= rings; j++) for (var i = 0; i <= seg; i++) {
-      var th = j / rings * Math.PI, ph = i / seg * Math.PI * 2;
-      var x = Math.sin(th) * Math.cos(ph) * r, y = Math.cos(th) * r, z = Math.sin(th) * Math.sin(ph) * r;
-      pos.push(x, y, z);
-      norm.push(x / r, y / r, z / r);
-      col.push(0.55, 0.78, 0.92);
-    }
-    for (j = 0; j < rings; j++) for (i = 0; i < seg; i++) {
-      var a = j * (seg + 1) + i, b5 = a + 1, c5 = a + seg + 2, d5 = c5 + 1;
-      idx.push(a, b5, c5, b5, d5, c5);
-    }
-    return geo(pos, norm, idx, col);
-  }
-  function octa(r) {
-    var v = [[0, r, 0], [r, 0, 0], [0, 0, r], [-r, 0, 0], [0, 0, -r], [0, -r, 0]];
-    var f = [[0, 1, 2], [1, 3, 2], [2, 3, 4], [2, 4, 5], [0, 2, 5], [1, 2, 3]];
-    var pos = [], norm = [], idx = [], col = [];
-    f.forEach(function (tri) {
-      var n = [0, 0, 0];
-      for (var k = 0; k < 3; k++) {
-        n[0] += v[tri[k]][0]; n[1] += v[tri[k]][1]; n[2] += v[tri[k]][2];
-      }
-      var l = Math.hypot(n[0], n[1], n[2]) || 1;
-      n = [n[0] / l, n[1] / l, n[2] / l];
-      tri.forEach(function (vi) {
-        pos.push(v[vi][0], v[vi][1], v[vi][2]);
-        norm.push(n[0], n[1], n[2]);
-        col.push(0.5, 0.78, 0.92);
-      });
-      var b = pos.length / 3 - 3;
-      idx.push(b, b + 1, b + 2);
-    });
-    return geo(pos, norm, idx, col);
-  }
-
-  /* ---------------- шейдеры ---------------- */
-  var VERT = [
-    "attribute vec3 aPos; attribute vec3 aNorm; attribute vec3 aCol;",
-    "uniform mat4 uProj, uView, uModel;",
-    "varying vec3 vN; varying vec3 vC; varying float vDist;",
-    "void main() {",
-    "  vec4 mv = uView * uModel * vec4(aPos, 1.0);",
-    "  vDist = length(mv.xyz);",
-    "  vN = normalize(mat3(uView) * aNorm);",
-    "  vC = aCol;",
-    "  gl_Position = uProj * mv;",
-    "}",
-  ].join("\n");
-  var FRAG = [
-    "precision mediump float;",
-    "varying vec3 vN; varying vec3 vC; varying float vDist;",
-    "uniform vec3 uLightDir; uniform vec3 uAmbient; uniform vec3 uFogColor;",
-    "uniform vec3 uEmissive; uniform float uFogDensity;",
-    "void main() {",
-    "  float diff = max(dot(normalize(vN), normalize(uLightDir)), 0.0);",
-    "  vec3 col = vC * (uAmbient + diff * 0.85) + uEmissive;",
-    "  float fog = 1.0 - exp(-uFogDensity * uFogDensity * vDist * vDist);",
-    "  col = mix(col, uFogColor, clamp(fog, 0.0, 1.0));",
-    "  gl_FragColor = vec4(min(col, 1.0), 1.0);",
-    "}",
-  ].join("\n");
-  var SKY_VERT = [
-    "attribute vec3 aPos;",
-    "uniform mat4 uProj, uView;",
-    "varying vec3 vDir;",
-    "void main() {",
-    "  vec4 vp = uView * vec4(aPos, 1.0);",
-    "  vDir = vp.xyz;",
-    "  gl_Position = uProj * vp;",
-    "}",
-  ].join("\n");
-  var SKY_FRAG = [
-    "precision mediump float;",
-    "varying vec3 vDir;",
-    "uniform float uTime;",
-    "void main() {",
-    "  vec3 d = normalize(vDir);",
-    "  float y = d.y * 0.5 + 0.5;",
-    "  vec3 col = mix(vec3(0.02, 0.05, 0.10), vec3(0.06, 0.14, 0.24), smoothstep(0.0, 1.0, y));",
-    "  col = mix(col, vec3(0.10, 0.20, 0.34), smoothstep(0.55, 1.0, y) * 0.8);",
-    "  float band = smoothstep(0.55, 0.95, sin(d.x * 2.2 + uTime * 0.25) * 0.5 + 0.5)",
-    "             * smoothstep(0.1, 0.7, d.y);",
-    "  col += vec3(0.10, 0.42, 0.40) * band * 0.35;",
-    "  float band2 = smoothstep(0.5, 0.9, sin(d.x * 1.7 - uTime * 0.18 + 2.0) * 0.5 + 0.5)",
-    "              * smoothstep(0.15, 0.75, d.y);",
-    "  col += vec3(0.30, 0.34, 0.66) * band2 * 0.22;",
-    "  gl_FragColor = vec4(col, 1.0);",
-    "}",
-  ].join("\n");
-  var GLOW_VERT = [
-    "attribute vec2 aCorner;",
-    "uniform mat4 uProj, uView; uniform vec3 uPos; uniform float uSize;",
-    "varying vec2 vCorner;",
-    "void main() {",
-    "  vCorner = aCorner;",
-    "  vec3 viewPos = (uView * vec4(uPos, 1.0)).xyz;",
-    "  vec3 right = vec3(uView[0][0], uView[1][0], uView[2][0]);",
-    "  vec3 up = vec3(uView[0][1], uView[1][1], uView[2][1]);",
-    "  vec3 p = uPos + right * aCorner.x * uSize + up * aCorner.y * uSize;",
-    "  gl_Position = uProj * uView * vec4(p, 1.0);",
-    "}",
-  ].join("\n");
-  var GLOW_FRAG = [
-    "precision mediump float;",
-    "varying vec2 vCorner;",
-    "uniform vec3 uGlow;",
-    "void main() {",
-    "  float d = length(vCorner);",
-    "  float a = smoothstep(1.0, 0.0, d) * 0.55;",
-    "  gl_FragColor = vec4(uGlow * a, a);",
-    "}",
-  ].join("\n");
-  var POINT_VERT = [
-    "attribute vec3 aPos; attribute float aPhase; attribute float aSize;",
-    "uniform mat4 uProj, uView; uniform float uTime;",
-    "varying float vA;",
-    "void main() {",
-    "  vec4 mv = uView * vec4(aPos, 1.0);",
-    "  gl_Position = uProj * mv;",
-    "  gl_PointSize = aSize * (300.0 / max(-mv.z, 1.0));",
-    "  vA = 0.35 + 0.45 * sin(uTime * 0.8 + aPhase);",
-    "}",
-  ].join("\n");
-  var POINT_FRAG = [
-    "precision mediump float;",
-    "varying float vA;",
-    "void main() {",
-    "  float d = length(gl_PointCoord - vec2(0.5));",
-    "  float a = smoothstep(0.5, 0.05, d) * vA;",
-    "  gl_FragColor = vec4(0.75, 0.92, 1.0, a);",
-    "}",
-  ].join("\n");
-
-  function compile(type, src) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      throw new Error(gl.getShaderInfoLog(s));
-    }
-    return s;
-  }
-  function program(vs, fs) {
-    var p = gl.createProgram();
-    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
-    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-      throw new Error(gl.getProgramInfoLog(p));
-    }
-    return p;
-  }
-  var progMesh = program(VERT, FRAG);
-  var progSky = program(SKY_VERT, SKY_FRAG);
-  var progGlow = program(GLOW_VERT, GLOW_FRAG);
-  var progPoint = program(POINT_VERT, POINT_FRAG);
-
-  function makeBuffers(g) {
-    var buf = { n: g.n };
-    ["pos", "norm", "col"].forEach(function (key) {
-      if (!g[key]) return;              // у служебных квадов нет нормалей/цвета
-      buf[key] = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf[key]);
-      gl.bufferData(gl.ARRAY_BUFFER, g[key], gl.STATIC_DRAW);
-    });
-    buf.idx = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.idx);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.idx, gl.STATIC_DRAW);
-    return buf;
-  }
-  function locs(prog, names) {
-    var out = {};
-    names.forEach(function (n) {
-      var a = gl.getAttribLocation(prog, n);
-      out[n] = (a >= 0) ? a : gl.getUniformLocation(prog, n);
-    });
-    return out;
-  }
-  // Включает только нужные атрибуты и выключает оставшиеся от прошлой программы,
-  // иначе указатели указывают на чужие VBO и WebGL ругается на размер буфера.
-  var attribOn = {};
-  function bindAttribs(list) {
-    var used = {};
-    for (var i = 0; i < list.length; i++) {
-      var it = list[i];
-      if (it[0] === null || it[0] === undefined || it[0] < 0) continue;
-      gl.bindBuffer(gl.ARRAY_BUFFER, it[1]);
-      gl.enableVertexAttribArray(it[0]);
-      gl.vertexAttribPointer(it[0], it[2], gl.FLOAT, false, 0, 0);
-      used[it[0]] = true;
-    }
-    for (var k in attribOn) {
-      if (attribOn[k] && !used[k]) gl.disableVertexAttribArray(+k);
-    }
-    attribOn = used;
-  }
-  var LMesh = locs(progMesh, ["aPos", "aNorm", "aCol", "uProj", "uView", "uModel",
-    "uLightDir", "uAmbient", "uFogColor", "uEmissive", "uFogDensity"]);
-  var LSky = locs(progSky, ["aPos", "uProj", "uView", "uTime"]);
-  var LGlow = locs(progGlow, ["aCorner", "uProj", "uView", "uPos", "uSize", "uGlow"]);
-  var LPoint = locs(progPoint, ["aPos", "aPhase", "aSize", "uProj", "uView", "uTime"]);
-
-  /* ---------------- сцена: храм ---------------- */
-  var TAU = Math.PI * 2;
-  var temple = [];   // {buf, model(), emissive}
-  var glows = [];    // {pos:fn, size, color}
-  var tomes = [];    // {cfg, angle, base:[x,y,z], model}
-  var motes = { pos: [], phase: [], size: [] };
-
-  var COL_ICE = [0.42, 0.66, 0.84];
-  var COL_DEEP = [0.16, 0.34, 0.52];
-  var COL_DARK = [0.10, 0.22, 0.36];
-
-  function add(g, model, emissive) {
-    temple.push({ buf: makeBuffers(g), model: model, emissive: emissive || [0, 0, 0] });
-  }
-
-  // пол-храма с мозаикой
-  add(plane(90, 90, 18), function (m) { return m; }, [0, 0, 0]);
-  // платформа
-  add(box(24, 0.4, 24, [COL_ICE, COL_ICE, COL_DEEP, COL_DARK, COL_DEEP, COL_DEEP]), function (m) { return m; });
-  // кольцо столпов
-  var COL_N = 10, COL_R = 10.5;
-  for (var ci = 0; ci < COL_N; ci++) {
-    var a = ci / COL_N * TAU + 0.12;
-    var cx = Math.cos(a) * COL_R, cz = Math.sin(a) * COL_R;
-    (function (cx, cz, a) {
-      var baseM = mat4(); translate(baseM, cx, 0.2, cz);
-      add(cyl(0.38, 5.2, 12), function (m) { return mul(m, baseM); }, [0, 0, 0]);
-      add(box(1.5, 0.4, 1.5, [COL_ICE, COL_ICE, COL_DEEP, COL_DARK, COL_DEEP, COL_DEEP]),
-          function (m) { var t = mat4(); translate(t, cx, 0.2, cz); return mul(m, t); });
-      add(box(1.7, 0.4, 1.7, [COL_ICE, COL_ICE, COL_DEEP, COL_DARK, COL_DEEP, COL_DEEP]),
-          function (m) { var t = mat4(); translate(t, cx, 5.4, cz); return mul(m, t); });
-      // ледяные шапки столпов
-      var capM = mat4(); translate(capM, cx, 5.7, cz);
-      add(cone(0.75, 0.9, 8), function (m) { return mul(m, capM); }, [0.10, 0.24, 0.36]);
-    })(cx, cz, a);
-  }
-  // купол над храмом
-  var domeBase = mat4(); translate(domeBase, 0, 5.6, 0);
-  add(cone(11, 5.5, 14), function (m) { return mul(m, domeBase); }, [0.05, 0.12, 0.20]);
-  // алтарь в центре
-  (function () {
-    var steps = [[3.2, 0.5, 3.2, 0.3], [2.2, 0.5, 2.2, 0.8], [1.3, 0.5, 1.3, 1.3]];
-    steps.forEach(function (s, i) {
-      var t = mat4(); translate(t, 0, s[3], 0);
-      add(box(s[0], s[1], s[0], [COL_ICE, COL_ICE, COL_DEEP, COL_DARK, COL_DEEP, COL_DEEP]),
-          function (m) { return mul(m, t); });
-    });
-    // кристалл вечного света
-    add(octa(0.9), function (m) {
-      var t = mat4(); translate(t, 0, 2.5, 0);
-      return mul(m, t);
-    }, [0.30, 0.55, 0.80]);
-    glows.push({ pos: function () { return [0, 2.5, 0]; }, size: 2.4, color: [0.35, 0.65, 0.95] });
-  })();
-  // портал за алтарём
-  (function () {
-    [[-2.6, -9.5], [2.6, -9.5]].forEach(function (p) {
-      add(cyl(0.4, 6.5, 10), function (m) {
-        var t = mat4(); translate(t, p[0], 0.2, p[1]); return mul(m, t);
-      }, [0, 0, 0]);
-    });
-    var lintel = mat4(); translate(lintel, 0, 6.6, -9.5);
-    add(box(8, 0.6, 1.4, [COL_ICE, COL_ICE, COL_DEEP, COL_DARK, COL_DEEP, COL_DEEP]),
-        function (m) { return mul(m, lintel); });
-  })();
-  // луна в небе и её свет
-  var moonPos = [0, 30, -70];
-  add(sphere(4.5, 24, 14), function (m) {
-    var t = mat4(); translate(t, moonPos[0], moonPos[1], moonPos[2]);
-    return mul(m, t);
-  }, [0.55, 0.75, 0.95]);
-  glows.push({ pos: function () { return moonPos; }, size: 9, color: [0.35, 0.6, 0.9] });
-  // кристаллы вокруг
-  for (var k = 0; k < 14; k++) {
-    var ka = k / 14 * TAU + 0.3;
-    var kr = 16 + (k % 4) * 4;
-    var kx = Math.cos(ka) * kr, kz = Math.sin(ka) * kr;
-    (function (kx, kz, k) {
-      var r = 0.8 + (k % 3) * 0.5;
-      add(octa(r), function (m) {
-        var t = mat4(); translate(t, kx, r + 0.1, kz); return mul(m, t);
-      }, [0.06, 0.16, 0.28]);
-    })(kx, kz, k);
-  }
-
-  /* ---------------- тома-главы ---------------- */
-  var TOME_R = 6.8;
-  CFG.chapters.forEach(function (c, i) {
-    var ang = i / CFG.chapters.length * TAU - Math.PI / 2;
-    var x = Math.cos(ang) * TOME_R, z = Math.sin(ang) * TOME_R;
-    (function (x, z, i) {
-      var baseM = mat4(); translate(baseM, x, 0, z);
-      // пьедестал
-      add(cyl(0.75, 1.3, 10), function (m) { return mul(m, baseM); }, [0, 0, 0]);
-      add(box(1.8, 0.35, 1.8, [COL_ICE, COL_ICE, COL_DEEP, COL_DARK, COL_DEEP, COL_DEEP]),
-          function (m) {
-            var t = mat4(); translate(t, x, 1.35, z); return mul(m, t);
-          });
-    })(x, z, i);
-    tomes.push({
-      cfg: c,
-      base: [x, 0, z],
-      bob: i * 0.9,
-    });
+  var templates = new Map();
+  Array.prototype.forEach.call(document.querySelectorAll("template[data-chapter]"), function (tpl) {
+    templates.set(tpl.getAttribute("data-chapter"), tpl);
   });
 
-  /* ---------------- моты: снег-лёд ---------------- */
-  (function () {
-    var rnd = (function () { var s = 77; return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; })();
-    var n = reduceMotion ? 60 : 260;
-    for (var i = 0; i < n; i++) {
-      motes.pos.push(
-        (rnd() - 0.5) * 44,
-        rnd() * 18,
-        (rnd() - 0.5) * 44
-      );
-      motes.phase.push(rnd() * TAU);
-      motes.size.push(1.5 + rnd() * 3.5);
-    }
-  })();
+  /* ---------------- элементы оболочки ---------------- */
+  var homeEl = document.getElementById("home");
+  var libEl = document.getElementById("library");
+  var templeEl = document.getElementById("temple");
+  var stageEl = document.getElementById("temple-stage");
+  var templeStatus = document.getElementById("temple-status");
+  var readerEl = document.getElementById("reader");
+  var readerBody = document.getElementById("reader-body");
+  var readerFlow = document.getElementById("reader-flow");
+  var readerPager = document.getElementById("reader-pager");
+  var readerPageCountEl = document.getElementById("reader-page-count");
+  var readerPagePrev = document.getElementById("reader-page-prev");
+  var readerPageNext = document.getElementById("reader-page-next");
+  var registryEl = document.getElementById("registry");
+  var registryList = document.getElementById("registry-list");
+  var creditsEl = document.getElementById("credits");
+  var creditsBody = document.getElementById("credits-body");
+  var helpEl = document.getElementById("help");
+  var helpTabsEl = document.getElementById("help-tabs");
+  var helpBodyEl = document.getElementById("help-body");
+  var helpBtn = document.getElementById("btn-temple-help");
+  var readerCount = document.getElementById("reader-count");
+  var readerPrev = document.getElementById("reader-prev");
+  var readerNext = document.getElementById("reader-next");
+  var fastArticle = document.getElementById("fast-article");
+  var fastBody = document.getElementById("fast-body");
+  var fastCount = document.getElementById("fast-count");
+  var fastPrev = document.getElementById("fast-prev");
+  var fastNext = document.getElementById("fast-next");
+  var placeholder = document.getElementById("lib-placeholder");
+  var tocList = document.getElementById("toc-list");
+  var libEmpty = document.getElementById("lib-empty");
+  var libNotice = document.getElementById("lib-notice");
+  var searchInput = document.getElementById("search-input");
+  var fastTitle = document.getElementById("fast-title");
+  var libCatalogTitle = document.getElementById("lib-catalog-title");
+  var libTopEl = document.querySelector(".lib__top");
 
-  /* ---------------- камера ---------------- */
-  var cam = { az: 0.6, el: 0.28, radius: 14, target: [0, 2.6, 0], dampAz: 0.6, dampEl: 0.6, dampR: 14 };
-  var eye = [0, 0, 0], fwd = [0, 0, -1], right = [1, 0, 0], upv = [0, 1, 0];
-
-  function cameraUpdate() {
-    var ce = Math.cos(cam.el), se = Math.sin(cam.el);
-    eye[0] = cam.target[0] + cam.radius * ce * Math.sin(cam.az);
-    eye[1] = cam.target[1] + cam.radius * se;
-    eye[2] = cam.target[2] + cam.radius * ce * Math.cos(cam.az);
-    var fl = Math.hypot(cam.target[0] - eye[0], cam.target[1] - eye[1], cam.target[2] - eye[2]);
-    fwd = [(cam.target[0] - eye[0]) / fl, (cam.target[1] - eye[1]) / fl, (cam.target[2] - eye[2]) / fl];
-    var rr = Math.hypot(fwd[2], fwd[0]);
-    right = [fwd[2] / rr, 0, -fwd[0] / rr];
-    upv = [
-      right[1] * fwd[2] - right[2] * fwd[1],
-      right[2] * fwd[0] - right[0] * fwd[2],
-      right[0] * fwd[1] - right[1] * fwd[0],
-    ];
-  }
-
-  /* ---------------- ввод ---------------- */
-  var drag = { active: false, x: 0, y: 0, moved: 0 };
-  var interacted = false;
-  canvas.addEventListener("pointerdown", function (e) {
-    drag.active = true; drag.x = e.clientX; drag.y = e.clientY; drag.moved = 0;
-    interacted = true;
-    canvas.classList.add("dragging");
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener("pointermove", function (e) {
-    if (drag.active) {
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      drag.x = e.clientX; drag.y = e.clientY;
-      drag.moved += Math.abs(dx) + Math.abs(dy);
-      cam.az -= dx * 0.005;
-      cam.el = Math.max(-0.18, Math.min(1.05, cam.el + dy * 0.005));
-    } else {
-      var hit = pickTome(e.clientX, e.clientY);
-      canvas.style.cursor = hit ? "pointer" : "grab";
-      hover = hit;
-    }
-  });
-  canvas.addEventListener("pointerup", function (e) {
-    if (!drag.active) return;
-    drag.active = false;
-    canvas.classList.remove("dragging");
-    if (drag.moved < 8) {
-      var hit = pickTome(e.clientX, e.clientY);
-      if (hit) openChapter(tomes.indexOf(hit));
-    }
-  });
-  canvas.addEventListener("wheel", function (e) {
-    e.preventDefault();
-    cam.radius = Math.max(5, Math.min(24, cam.radius + e.deltaY * 0.012));
-    interacted = true;
-  }, { passive: false });
-
-  var keys = {};
-  window.addEventListener("keydown", function (e) {
-    keys[e.key] = true;
-    if (e.key === "Escape" && readerOpen) closeReader();
-  });
-  window.addEventListener("keyup", function (e) { keys[e.key] = false; });
-
-  /* ---------------- лучи и подсветка ---------------- */
-  var hover = null;
-  var tip = null;
-  function makeTip() {
-    tip = document.createElement("div");
-    tip.className = "world-tip";
-    document.body.appendChild(tip);
-  }
-
-  var tanHalf = Math.tan(0.62);
-  function pickTome(px, py) {
-    var ndcX = (px / W - 0.5) * 2;
-    var ndcY = (1 - py / H) * 2 - 1;
-    var d = [
-      fwd[0] + right[0] * ndcX * tanHalf * (W / H) + upv[0] * ndcY * tanHalf,
-      fwd[1] + right[1] * ndcX * tanHalf * (W / H) + upv[1] * ndcY * tanHalf,
-      fwd[2] + right[2] * ndcX * tanHalf * (W / H) + upv[2] * ndcY * tanHalf,
-    ];
-    var dl = Math.hypot(d[0], d[1], d[2]);
-    d = [d[0] / dl, d[1] / dl, d[2] / dl];
-    var best = null, bestT = Infinity;
-    for (var i = 0; i < tomes.length; i++) {
-      var t = tomeBase(i);
-      var t2 = rayAabb(eye, d, [t[0] - 0.7, t[1] - 0.7, t[2] - 0.7], [t[0] + 0.7, t[1] + 0.7, t[2] + 0.7]);
-      if (t2 !== null && t2 < bestT) { bestT = t2; best = tomes[i]; }
-    }
-    return best;
-  }
-  function tomeBase(i) {
-    var t = tomes[i];
-    var bob = reduceMotion ? 0 : Math.sin(performance.now() * 0.0015 + t.bob) * 0.25;
-    return [t.base[0], 2.4 + bob, t.base[2]];
-  }
-  function rayAabb(o, d, mn, mx) {
-    var tmin = -Infinity, tmax = Infinity;
-    for (var i = 0; i < 3; i++) {
-      if (Math.abs(d[i]) < 1e-8) {
-        if (o[i] < mn[i] || o[i] > mx[i]) return null;
-      } else {
-        var t1 = (mn[i] - o[i]) / d[i], t2 = (mx[i] - o[i]) / d[i];
-        if (t1 > t2) { var tmp = t1; t1 = t2; t2 = tmp; }
-        tmin = Math.max(tmin, t1);
-        tmax = Math.min(tmax, t2);
-        if (tmin > tmax) return null;
-      }
-    }
-    return tmin > 0 ? tmin : (tmax > 0 ? 0 : null);
-  }
-  function project(p) {
-    var m = mat4();
-    mul(m, PROJ, VIEW);
-    var clip = transformPoint(m, [p[0], p[1], p[2], 1]);
-    var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
-    if (w <= 0 || clip[2] / w <= 0) return null;
-    var ndcX = clip[0] / w;
-    var ndcY = clip[1] / w;
-    return { x: (ndcX * 0.5 + 0.5) * W, y: (1 - (ndcY * 0.5 + 0.5)) * H };
-  }
-
-  /* ---------------- читатель-книга (без изменений) ---------------- */
-  var reader = document.getElementById("reader");
-  var rBody = document.getElementById("reader-body");
-  var rKanji = reader.querySelector(".reader__kanji");
-  var rUp = reader.querySelector(".reader__uptitle");
-  var rTitle = reader.querySelector(".reader__title");
-  var rCount = document.getElementById("reader-count");
-  var rPrev = document.getElementById("reader-prev");
-  var rNext = document.getElementById("reader-next");
-  var readerOpen = false;
-  var current = -1;
-
-  function chapterBySlug(slug) {
-    for (var i = 0; i < CFG.chapters.length; i++) {
-      if (CFG.chapters[i].slug === slug) return i;
-    }
-    return -1;
-  }
-  function showReader(i) {
-    current = i;
-    var c = CFG.chapters[i];
-    rKanji.textContent = c.kanji;
-    rUp.textContent = c.uptitle || "";
-    rTitle.textContent = c.full;
-    rBody.innerHTML = c.html || "";
-    rCount.textContent = c.n + " / " + String(CFG.chapters.length).padStart(2, "0");
-    rPrev.disabled = i <= 0;
-    rNext.disabled = i >= CFG.chapters.length - 1;
-    reader.hidden = false;
-    rBody.scrollTop = 0;
-    try { history.replaceState(null, "", "/?b=" + c.slug); } catch (e) {}
-  }
-  function openChapter(i) {
-    if (i < 0 || i >= tomes.length) return;
-    if (readerOpen) { showReader(i); return; }
-    crustOver(function () {
-      showReader(i);
-      crustAway();
-    });
-    readerOpen = true;
-  }
-  function closeReader() {
-    if (!readerOpen) return;
-    readerOpen = false;
-    reader.hidden = true;
-    try { history.replaceState(null, "", "/"); } catch (e) {}
-    crustInThenOver(function () {});
-  }
-  rPrev.addEventListener("click", function () { openChapter(current - 1); });
-  rNext.addEventListener("click", function () { openChapter(current + 1); });
-  reader.querySelectorAll("[data-close]").forEach(function (el) {
-    el.addEventListener("click", closeReader);
-  });
-  rBody.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[href]");
-    if (!a) return;
-    var href = a.getAttribute("href") || "";
-    var slug = href.replace(/^\.\//, "").replace(/\/+$/, "").split("?")[0];
-    var idx = chapterBySlug(slug === "" ? "index" : slug);
-    if (idx >= 0) {
-      e.preventDefault();
-      openChapter(idx);
-    }
-  });
-
-  /* ---------------- ледяная корка ---------------- */
-  var crustEl = document.querySelector(".crust");
-  var htmlEl = document.documentElement;
-  function crustOver(done) {
-    if (reduceMotion || !crustEl) { done(); return; }
-    htmlEl.classList.add("crust-over");
-    window.setTimeout(done, 520);
-  }
-  function crustAway() {
-    if (reduceMotion || !crustEl) return;
-    htmlEl.classList.remove("crust-over");
-    htmlEl.classList.add("crust-away");
-    window.setTimeout(function () { htmlEl.classList.remove("crust-away"); }, 650);
-  }
-  function crustInThenOver(done) {
-    if (reduceMotion || !crustEl) { done(); return; }
-    htmlEl.classList.add("crust-in");
-    window.setTimeout(function () {
-      htmlEl.classList.remove("crust-in");
-      htmlEl.classList.add("crust-over");
-      window.setTimeout(done, 520);
-    }, 50);
-  }
-
-  /* ---------------- UI: панель, заставка ---------------- */
-  var panel = document.getElementById("chapters");
-  document.getElementById("btn-chapters").addEventListener("click", function () {
-    panel.hidden = !panel.hidden;
-  });
-  panel.querySelectorAll(".chap").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      panel.hidden = true;
-      openChapter(chapterBySlug(btn.dataset.slug));
-    });
-  });
-
-  var intro = document.getElementById("intro");
-  var introDone = false;
-  function dismissIntro() {
-    if (introDone) return;
-    introDone = true;
-    intro.classList.add("is-out");
-    var q = new URLSearchParams(location.search).get("b");
-    if (q) {
-      var idx = chapterBySlug(q);
-      if (idx >= 0) window.setTimeout(function () { openChapter(idx); }, 500);
-    }
-  }
-  document.getElementById("btn-enter").addEventListener("click", dismissIntro);
-  if (new URLSearchParams(location.search).get("b")) dismissIntro();
-
-  /* ---------------- рендер ---------------- */
-  var W = 0, H = 0, DPR = 1;
-  var PROJ = mat4(), VIEW = mat4(), MODEL = mat4();
-  var eyeMat = mat4();
-  function identity(m) {
-    m.fill(0); m[0] = 1; m[5] = 1; m[10] = 1; m[15] = 1; return m;
-  }
-
-  function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(W * DPR);
-    canvas.height = Math.floor(H * DPR);
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    perspective(PROJ, 0.62, W / H, 0.1, 220);
-  }
-
-  function drawMesh(buf, model, emissive) {
-    gl.useProgram(progMesh);
-    bindAttribs([
-      [LMesh.aPos, buf.pos, 3],
-      [LMesh.aNorm, buf.norm, 3],
-      [LMesh.aCol, buf.col, 3],
-    ]);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.idx);
-    gl.uniformMatrix4fv(LMesh.uProj, false, PROJ);
-    gl.uniformMatrix4fv(LMesh.uView, false, VIEW);
-    gl.uniformMatrix4fv(LMesh.uModel, false, model);
-    gl.uniform3fv(LMesh.uLightDir, lightDirView);
-    gl.uniform3fv(LMesh.uAmbient, [0.30, 0.36, 0.44]);
-    gl.uniform3fv(LMesh.uFogColor, [0.055, 0.115, 0.195]);
-    gl.uniform3fv(LMesh.uEmissive, emissive);
-    gl.uniform1f(LMesh.uFogDensity, 0.016);
-    gl.drawElements(gl.TRIANGLES, buf.n, gl.UNSIGNED_SHORT, 0);
-  }
-
-  var skyBuf = makeBuffers(sphere(120, 20, 12));
-  function drawSky() {
-    gl.useProgram(progSky);
-    gl.disable(gl.DEPTH_TEST);
-    gl.depthMask(false);
-    gl.cullFace(gl.FRONT);
-    gl.enable(gl.CULL_FACE);
-    bindAttribs([[LSky.aPos, skyBuf.pos, 3]]);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, skyBuf.idx);
-    gl.uniformMatrix4fv(LSky.uProj, false, PROJ);
-    gl.uniformMatrix4fv(LSky.uView, false, VIEW);
-    gl.uniform1f(LSky.uTime, TIME);
-    gl.drawElements(gl.TRIANGLES, skyBuf.n, gl.UNSIGNED_SHORT, 0);
-    gl.disable(gl.CULL_FACE);
-    gl.depthMask(true);
-    gl.enable(gl.DEPTH_TEST);
-  }
-
-  var glowBuf = null;
-  function drawGlows() {
-    if (!glowBuf) {
-      var c = [-1, -1, 1, -1, -1, 1, 1, 1];
-      var g = { pos: Float32Array.from(c), idx: Uint16Array.from([0, 1, 2, 1, 3, 2]), n: 6 };
-      glowBuf = makeBuffers(g);
-    }
-    gl.useProgram(progGlow);
-    gl.disable(gl.DEPTH_TEST);
-    gl.depthMask(false);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    bindAttribs([[LGlow.aCorner, glowBuf.pos, 2]]);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glowBuf.idx);
-    gl.uniformMatrix4fv(LGlow.uProj, false, PROJ);
-    gl.uniformMatrix4fv(LGlow.uView, false, VIEW);
-    for (var i = 0; i < glows.length; i++) {
-      var g = glows[i];
-      gl.uniform3fv(LGlow.uPos, g.pos());
-      gl.uniform1f(LGlow.uSize, g.size);
-      gl.uniform3fv(LGlow.uGlow, g.color);
-      gl.drawElements(gl.TRIANGLES, glowBuf.n, gl.UNSIGNED_SHORT, 0);
-    }
-    // подсветка томе
-    for (var t = 0; t < tomes.length; t++) {
-      var p = tomeBase(t);
-      gl.uniform3fv(LGlow.uPos, p);
-      gl.uniform1f(LGlow.uSize, 1.7);
-      gl.uniform3fv(LGlow.uGlow, [0.25, 0.55, 0.9]);
-      gl.drawElements(gl.TRIANGLES, glowBuf.n, gl.UNSIGNED_SHORT, 0);
-    }
-    gl.disable(gl.BLEND);
-    gl.depthMask(true);
-    gl.enable(gl.DEPTH_TEST);
-  }
-
-  var moteBuf = null;
-  function drawMotes() {
-    if (!moteBuf) {
-      moteBuf = {
-        pos: Float32Array.from(motes.pos),
-        phase: Float32Array.from(motes.phase),
-        size: Float32Array.from(motes.size),
-        n: motes.pos.length / 3,
-      };
-      moteBuf.p = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf.p);
-      gl.bufferData(gl.ARRAY_BUFFER, moteBuf.pos, gl.STATIC_DRAW);
-      moteBuf.ph = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf.ph);
-      gl.bufferData(gl.ARRAY_BUFFER, moteBuf.phase, gl.STATIC_DRAW);
-      moteBuf.sz = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf.sz);
-      gl.bufferData(gl.ARRAY_BUFFER, moteBuf.size, gl.STATIC_DRAW);
-    }
-    gl.useProgram(progPoint);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    gl.depthMask(false);
-    bindAttribs([
-      [LPoint.aPos, moteBuf.p, 3],
-      [LPoint.aPhase, moteBuf.ph, 1],
-      [LPoint.aSize, moteBuf.sz, 1],
-    ]);
-    gl.uniformMatrix4fv(LPoint.uProj, false, PROJ);
-    gl.uniformMatrix4fv(LPoint.uView, false, VIEW);
-    gl.uniform1f(LPoint.uTime, TIME);
-    gl.drawArrays(gl.POINTS, 0, moteBuf.n);
-    gl.disable(gl.BLEND);
-    gl.depthMask(true);
-  }
-
-  var TIME = 0;
-  var lightDirView = new Float32Array([0, 1, 0]);
-  var moonDir = normalize3([moonPos[0], moonPos[1], moonPos[2]]);
-
-  function normalize3(v) {
-    var l = Math.hypot(v[0], v[1], v[2]) || 1;
-    return [v[0] / l, v[1] / l, v[2] / l];
-  }
-
-  function frame(now) {
-    var dt = Math.min((now - (frame._t || now)) / 16.7, 3);
-    frame._t = now;
-    TIME = now / 1000;
-
-    if (keys["a"] || keys["ArrowLeft"]) { cam.az -= 0.014 * dt; interacted = true; }
-    if (keys["d"] || keys["ArrowRight"]) { cam.az += 0.014 * dt; interacted = true; }
-    if (keys["w"] || keys["ArrowUp"]) { cam.el = Math.min(1.05, cam.el + 0.012 * dt); interacted = true; }
-    if (keys["s"] || keys["ArrowDown"]) { cam.el = Math.max(-0.18, cam.el - 0.012 * dt); interacted = true; }
-    if (!drag.active && !reduceMotion && !readerOpen) cam.az += 0.004 * dt;
-
-    cameraUpdate();
-    lookAt(VIEW, eye, cam.target, [0, 1, 0]);
-
-    // свет луны в пространстве зрения
-    var lm = transformPoint(VIEW, moonDir);
-    lightDirView = new Float32Array(normalize3(lm));
-
-    gl.clearColor(0.02, 0.045, 0.09, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST);
-
-    drawSky();
-    drawGlows();
-
-    for (var i = 0; i < temple.length; i++) {
-      var obj = temple[i];
-      identity(MODEL);
-      var m = obj.model(MODEL);
-      drawMesh(obj.buf, m, obj.emissive);
-    }
-    // тома-главы (обложкой смотрят на камеру)
-    for (var t = 0; t < tomes.length; t++) {
-      var tb = tomes[t];
-      var bob = reduceMotion ? 0 : Math.sin(now * 0.0015 + tb.bob) * 0.25;
-      var tp = [tb.base[0], 2.4 + bob, tb.base[2]];
-      var mm = mat4();
-      translate(mm, tp[0], tp[1], tp[2]);
-      var toCam = normalize3([eye[0] - tp[0], 0, eye[2] - tp[2]]);
-      var rm = mat4();
-      rotY(rm, Math.atan2(-toCam[0], toCam[2]));
-      var bookM = mat4();
-      mul(bookM, mm, rm);
-      drawMesh(bookMesh.cover, bookM, [0.16, 0.40, 0.62]);
-      drawMesh(bookMesh.pages, bookM, [0.05, 0.14, 0.24]);
-    }
-
-    drawMotes();
-
-    // подсказка у тома
-    if (tip) {
-      if (hover) {
-        var p = tomeBase(tomes.indexOf(hover));
-        var s = project([p[0], p[1] + 1.2, p[2]]);
-        if (s) {
-          tip.style.display = "block";
-          tip.style.left = s.x + "px";
-          tip.style.top = s.y + "px";
-          tip.textContent = hover.cfg.n + " · " + hover.cfg.title;
-        }
-      } else {
-        tip.style.display = "none";
-      }
-    }
-
-    requestAnimationFrame(frame);
-  }
-
-  // геометрия тома (обложка + страницы)
-  var bookMesh = {
-    cover: makeBuffers(box(0.85, 1.0, 0.16,
-      [[0.10, 0.26, 0.44], [0.10, 0.26, 0.44], [0.13, 0.32, 0.52],
-       [0.06, 0.16, 0.30], [0.13, 0.32, 0.52], [0.13, 0.32, 0.52]])),
-    pages: makeBuffers(box(0.78, 0.94, 0.18,
-      [[0.52, 0.68, 0.82], [0.52, 0.68, 0.82], [0.58, 0.74, 0.88],
-       [0.46, 0.62, 0.78], [0.58, 0.74, 0.88], [0.58, 0.74, 0.88]])),
+  var state = {
+    mode: "home",        // home | library | temple
+    slug: null,          // открытая глава в быстром режиме
+    overlaySlug: null,   // открытая глава поверх храма
+    query: "",
+    notice: "",
+    pendingBlock: null,
+    direct: false,
+    lastFocus: null,
+    registryOpen: false,
+    registryFocus: null,
+    creditsOpen: false,
+    creditsFocus: null,
+    helpOpen: false,
+    helpFocus: null,
+    initializing: false
   };
 
-  window.addEventListener("resize", resize);
-  makeTip();
-  resize();
-  requestAnimationFrame(frame);
+  /* ---------------- поиск по шаблонам глав ---------------- */
+  var BLOCK_SELECTOR = "h2,h3,h4,p,li,blockquote";
+
+  function norm(value) {
+    return String(value || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase()
+      .replace(/ё/g, "е");
+  }
+
+  var searchIndex = chapters.map(function (c, i) {
+    var tpl = templates.get(c.slug);
+    var root = tpl ? tpl.content : null;
+    var fullText = root ? (root.textContent || "") : "";
+    var titleText = [c.title, c.full, c.uptitle].filter(Boolean).join(" ");
+    var blocks = [];
+    if (root) {
+      var els = root.querySelectorAll(BLOCK_SELECTOR);
+      for (var j = 0; j < els.length; j++) {
+        var raw = String(els[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (raw) blocks.push({ raw: raw, norm: norm(raw) });
+      }
+    }
+    return {
+      idx: i,
+      chapter: c,
+      fullNorm: norm(titleText + " " + fullText),
+      blocks: blocks
+    };
+  });
+
+  function makeSnippet(raw, tokens, queryNorm) {
+    var display = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!display) return "";
+    var lower = display.toLowerCase().replace(/ё/g, "е");
+    var pos = lower.indexOf(queryNorm);
+    var token = queryNorm;
+    if (pos < 0) {
+      for (var i = 0; i < tokens.length; i++) {
+        var p = lower.indexOf(tokens[i]);
+        if (p >= 0) { pos = p; token = tokens[i]; break; }
+      }
+    }
+    if (pos < 0) return display.length > 150 ? display.slice(0, 150) + "…" : display;
+    var start = Math.max(0, pos - 48);
+    var end = Math.min(display.length, pos + token.length + 96);
+    return (start > 0 ? "…" : "") + display.slice(start, end) + (end < display.length ? "…" : "");
+  }
+
+  function searchChapters(rawQuery) {
+    var q = norm(rawQuery);
+    var tokens = q ? q.split(" ").filter(Boolean) : [];
+    if (!tokens.length) {
+      return {
+        query: q,
+        tokens: tokens,
+        results: searchIndex.map(function (entry) {
+          return { entry: entry, block: null, snippet: "" };
+        })
+      };
+    }
+    var results = [];
+    searchIndex.forEach(function (entry) {
+      var matchAll = tokens.every(function (tok) {
+        return entry.fullNorm.indexOf(tok) >= 0;
+      });
+      if (!matchAll) return;
+      var blockIdx = null;
+      var snippet = "";
+      var b;
+      for (b = 0; b < entry.blocks.length; b++) {
+        if (entry.blocks[b].norm.indexOf(q) >= 0) {
+          blockIdx = b;
+          snippet = makeSnippet(entry.blocks[b].raw, tokens, q);
+          break;
+        }
+      }
+      if (blockIdx === null) {
+        for (b = 0; b < entry.blocks.length; b++) {
+          var bn = entry.blocks[b].norm;
+          var hasAll = tokens.every(function (tok) { return bn.indexOf(tok) >= 0; });
+          if (hasAll) {
+            blockIdx = b;
+            snippet = makeSnippet(entry.blocks[b].raw, tokens, q);
+            break;
+          }
+        }
+      }
+      if (blockIdx === null) {
+        snippet = entry.chapter.title || entry.chapter.full || "";
+      }
+      results.push({ entry: entry, block: blockIdx, snippet: snippet });
+    });
+    return { query: q, tokens: tokens, results: results };
+  }
+
+  /* Оглавление пересоздаётся только при смене запроса. При обычных
+     открытиях/закрытиях главы и resize узлы кнопок остаются прежними,
+     чтобы не терять фокус; меняются только is-active/aria-current. */
+  var tocBuilt = false;
+  var tocQuery = null;
+
+  function updateTocActive() {
+    var btns = tocList.children;
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var active = !!state.slug && btn.dataset.slug === state.slug;
+      btn.classList.toggle("is-active", active);
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    }
+  }
+
+  function clearSearch() {
+    searchInput.value = "";
+    state.query = "";
+    if (state.notice) {
+      state.notice = "";
+      libNotice.hidden = true;
+      libNotice.textContent = "";
+    }
+    renderToc();
+    try { searchInput.focus(); } catch (err) { /* ignore */ }
+  }
+
+  function renderToc() {
+    if (searchInput.value !== state.query) searchInput.value = state.query;
+    searchInput.disabled = !chapters.length;
+
+    libNotice.hidden = !state.notice;
+    libNotice.textContent = state.notice || "";
+
+    if (tocBuilt && tocQuery === state.query) {
+      updateTocActive();
+      return;
+    }
+    tocBuilt = true;
+    tocQuery = state.query;
+
+    var res = searchChapters(state.query);
+    while (tocList.firstChild) tocList.removeChild(tocList.firstChild);
+
+    if (!res.results.length) {
+      libEmpty.hidden = false;
+      libEmpty.textContent = "";
+      var emptyMsg = document.createElement("span");
+      emptyMsg.textContent = !chapters.length
+        ? "Глав пока нет."
+        : "По запросу ничего не найдено. Попробуйте другое слово.";
+      libEmpty.appendChild(emptyMsg);
+      if (chapters.length) {
+        var clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "lib__empty-btn";
+        clearBtn.textContent = "Очистить поиск";
+        clearBtn.addEventListener("click", clearSearch);
+        libEmpty.appendChild(clearBtn);
+      }
+      return;
+    }
+    libEmpty.hidden = true;
+    libEmpty.textContent = "";
+
+    var frag = document.createDocumentFragment();
+    res.results.forEach(function (r) {
+      var c = r.entry.chapter;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chap";
+      var active = state.slug === c.slug;
+      if (active) {
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-current", "page");
+      }
+      btn.dataset.slug = c.slug;
+      if (r.block !== null) btn.dataset.block = String(r.block);
+
+      var kanji = document.createElement("i");
+      kanji.className = "chap__kanji";
+      kanji.setAttribute("lang", "ja");
+      kanji.setAttribute("aria-hidden", "true");
+      kanji.textContent = c.kanji || "";
+
+      var num = document.createElement("b");
+      num.textContent = c.n;
+
+      var textWrap = document.createElement("span");
+      textWrap.className = "chap__text";
+      var title = document.createElement("span");
+      title.className = "chap__title";
+      title.textContent = c.title;
+      textWrap.appendChild(title);
+      if (r.snippet) {
+        var snippet = document.createElement("span");
+        snippet.className = "chap__snippet";
+        snippet.textContent = r.snippet;
+        textWrap.appendChild(snippet);
+      }
+
+      btn.appendChild(kanji);
+      btn.appendChild(num);
+      btn.appendChild(textWrap);
+      frag.appendChild(btn);
+    });
+    tocList.appendChild(frag);
+  }
+
+  /* ---------------- отрисовка главы ---------------- */
+  function populateHeader(root, c) {
+    var kanji = root.querySelector(".reader__kanji");
+    var up = root.querySelector(".reader__uptitle");
+    var title = root.querySelector(".reader__title");
+    if (kanji) kanji.textContent = c.kanji || "";
+    if (up) up.textContent = c.uptitle || "";
+    if (title) title.textContent = c.full || c.title || "";
+  }
+
+  function renderChapterBody(container, c) {
+    var tpl = templates.get(c.slug);
+    while (container.firstChild) container.removeChild(container.firstChild);
+    if (!tpl) {
+      var p = document.createElement("p");
+      p.textContent = "Текст главы недоступен.";
+      container.appendChild(p);
+      return;
+    }
+    container.appendChild(tpl.content.cloneNode(true));
+  }
+
+  function renderedBlocks(container) {
+    var all = container.querySelectorAll(BLOCK_SELECTOR);
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      if (String(all[i].textContent || "").trim()) out.push(all[i]);
+    }
+    return out;
+  }
+
+  function scrollToBlock(container, blockIndex) {
+    if (blockIndex === null || blockIndex === undefined || blockIndex < 0) return;
+    var blocks = renderedBlocks(container);
+    var target = blocks[blockIndex];
+    if (!target) return;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        try {
+          target.scrollIntoView({ block: "center", behavior: "auto" });
+        } catch (err) {
+          target.scrollIntoView();
+        }
+        target.classList.add("is-hit");
+        window.setTimeout(function () { target.classList.remove("is-hit"); }, 1600);
+      });
+    });
+  }
+
+  function setTitle(chapterTitle) {
+    // Главная — тот же заголовок, что статический <title> сборки («Ямигири — Культ Вечного Рая»),
+    // каталог и главы — с тем же коротким именем («Каталог — ЯМИГИРИ», «Шрамы — ЯМИГИРИ»).
+    document.title = chapterTitle
+      ? chapterTitle + " — " + siteName
+      : (CFG.title || CFG.name || siteName);
+  }
+
+  var fastRenderedSlug = null;
+  var overlayRenderedSlug = null;
+
+  function renderFastArticle(c, slug) {
+    var idx = bySlug.get(slug);
+    populateHeader(fastArticle, c);
+    if (fastRenderedSlug !== slug) {
+      renderChapterBody(fastBody, c);
+      fastRenderedSlug = slug;
+    }
+    fastCount.textContent = c.n + " / " + String(chapters.length).padStart(2, "0");
+    fastPrev.disabled = idx === undefined || idx <= 0;
+    fastNext.disabled = idx === undefined || idx >= chapters.length - 1;
+  }
+
+  /* ---------------- писания в храме: книга с разворотом / свиток / лист ---------------- */
+  var KINDS = CFG.kinds || {};
+  var readerKind = "scroll";
+  var readerPaged = false;
+  var readerPage = 0;
+  var readerPages = 1;
+  var readerStep = 0;
+
+  function kindOf(slug) {
+    var k = KINDS[slug];
+    return (k === "book" || k === "scroll" || k === "sheet") ? k : "scroll";
+  }
+
+  /* Разворот книги (CSS columns) только для kind=book и достаточной ширины.
+     На узком экране, при увеличенном тексте и проблемах вёрстки — прокрутка.
+     Порог ширины колонки 270px; поля/зазор/ширина книги берутся из CSS
+     (getComputedStyle), а не дублируются числами. */
+  var MIN_COLUMN_WIDTH = 270;
+
+  function applyReaderPage() {
+    if (!readerPaged) return;
+    readerFlow.style.transform = "translateX(" + (-readerPage * readerStep) + "px)";
+    readerPageCountEl.textContent = "Страница " + (readerPage + 1) + " из " + readerPages;
+    readerPagePrev.disabled = readerPage <= 0;
+    readerPageNext.disabled = readerPage >= readerPages - 1;
+  }
+
+  function layoutOverlayReader(resetPage) {
+    if (readerEl.hidden || state.mode !== "temple" || !state.overlaySlug) return;
+    readerEl.dataset.kind = readerKind;
+    var wantPaged = false;
+    var pages = 1;
+    var step = 0;
+    if (readerKind === "book" && window.innerWidth >= 760) {
+      var fs = parseFloat(window.getComputedStyle(readerFlow).fontSize) || 16;
+      if (fs <= 21.5) {
+        // Сначала показать пейджер и включить разворот: пейджер меняет высоту
+        // колонок, поэтому мерить scrollWidth/clientWidth нужно уже с ним.
+        readerEl.classList.add("is-paged");
+        readerPager.hidden = false;
+        readerFlow.style.transform = "translateX(0px)";
+        var cs = window.getComputedStyle(readerFlow);
+        var padL = parseFloat(cs.paddingLeft) || 0;
+        var padR = parseFloat(cs.paddingRight) || 0;
+        var gap = parseFloat(cs.columnGap) || 0;
+        var width = readerBody.clientWidth;
+        var colW = (width - padL - padR - gap) / 2;
+        step = 2 * (colW + gap);
+        // «проблемы вёрстки»: блок шире колонки → переключаемся на прокрутку
+        var blocks = readerFlow.children;
+        var tooWide = false;
+        for (var bi = 0; bi < blocks.length && !tooWide; bi++) {
+          if (blocks[bi].scrollWidth > colW + 3) tooWide = true;
+        }
+        if (colW >= MIN_COLUMN_WIDTH && step > 0 && !tooWide) {
+          wantPaged = true;
+          var cols = Math.max(2, Math.round((readerFlow.scrollWidth - padL - padR + gap) / (colW + gap)));
+          pages = Math.max(1, Math.ceil(cols / 2));
+        }
+      }
+    }
+    if (!wantPaged) {
+      readerEl.classList.remove("is-paged");
+      readerFlow.style.transform = "";
+      readerPaged = false;
+      readerPages = 1;
+      readerPage = 0;
+      readerStep = 0;
+      readerPager.hidden = true;
+      readerPageCountEl.textContent = "";
+      readerPagePrev.disabled = true;
+      readerPageNext.disabled = true;
+      return;
+    }
+    readerPaged = true;
+    readerPages = pages;
+    readerStep = step;
+    if (resetPage) readerPage = 0;
+    if (readerPage > readerPages - 1) readerPage = readerPages - 1;
+    if (readerPage < 0) readerPage = 0;
+    readerPager.hidden = false;
+    applyReaderPage();
+  }
+
+  function flipReaderPage(delta) {
+    if (!readerPaged || readerEl.hidden) return false;
+    var next = readerPage + delta;
+    if (next < 0 || next >= readerPages) return false;
+    readerPage = next;
+    applyReaderPage();
+    return true;
+  }
+
+  /* Пересчёт разворота после загрузки шрифтов / resize. */
+  function refreshOverlayLayout() {
+    if (readerEl.hidden || state.mode !== "temple" || !state.overlaySlug) return;
+    layoutOverlayReader(false);
+  }
+
+  function showReaderOverlay(c, slug) {
+    var idx = bySlug.get(slug);
+    var slugChanged = overlayRenderedSlug !== slug;
+    populateHeader(readerEl, c);
+    if (slugChanged) {
+      renderChapterBody(readerFlow, c);
+      overlayRenderedSlug = slug;
+      readerKind = kindOf(slug);
+      readerPage = 0;
+      readerFlow.style.transform = "";
+    }
+    readerCount.textContent = c.n + " / " + String(chapters.length).padStart(2, "0");
+    readerPrev.disabled = idx === undefined || idx <= 0;
+    readerNext.disabled = idx === undefined || idx >= chapters.length - 1;
+    readerEl.dataset.kind = readerKind;
+    if (readerEl.hidden) {
+      readerEl.hidden = false;
+      readerEl.classList.add("is-open");
+      layoutOverlayReader(false);
+      // сброс прокрутки — уже после показа и раскладки (у скрытого элемента
+      // присваивание scrollTop не сохраняется)
+      if (slugChanged) readerBody.scrollTop = 0;
+      window.setTimeout(function () {
+        try { readerEl.focus({ preventScroll: true }); } catch (err) { readerEl.focus(); }
+      }, 0);
+    } else {
+      layoutOverlayReader(false);
+      if (slugChanged) readerBody.scrollTop = 0;
+    }
+  }
+
+  function hideReaderOverlay() {
+    if (!readerEl.hidden) readerEl.hidden = true;
+    readerEl.classList.remove("is-open");
+    overlayRenderedSlug = null;
+    readerPaged = false;
+    readerEl.classList.remove("is-paged");
+    readerFlow.style.transform = "";
+    readerPager.hidden = true;
+    readerPageCountEl.textContent = "";
+    delete readerEl.dataset.kind;
+  }
+
+  function renderRegistry() {
+    while (registryList.firstChild) registryList.removeChild(registryList.firstChild);
+    if (!chapters.length) {
+      var empty = document.createElement("p");
+      empty.className = "lib__empty";
+      empty.textContent = "Глав пока нет.";
+      registryList.appendChild(empty);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    chapters.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chap";
+      btn.dataset.slug = c.slug;
+      var kanji = document.createElement("i");
+      kanji.className = "chap__kanji";
+      kanji.setAttribute("lang", "ja");
+      kanji.setAttribute("aria-hidden", "true");
+      kanji.textContent = c.kanji || "";
+      var num = document.createElement("b");
+      num.textContent = c.n;
+      var text = document.createElement("span");
+      text.className = "chap__text";
+      var title = document.createElement("span");
+      title.className = "chap__title";
+      title.textContent = c.title;
+      text.appendChild(title);
+      btn.appendChild(kanji);
+      btn.appendChild(num);
+      btn.appendChild(text);
+      frag.appendChild(btn);
+    });
+    registryList.appendChild(frag);
+  }
+
+  function hideRegistryOverlay() {
+    if (!registryEl.hidden) registryEl.hidden = true;
+    registryEl.classList.remove("is-open");
+  }
+
+  function showRegistryOverlayEl() {
+    if (registryEl.hidden) {
+      registryEl.hidden = false;
+      registryEl.classList.add("is-open");
+    }
+  }
+
+  function openRegistryOverlay() {
+    if (state.mode !== "temple" || state.overlaySlug) return;
+    if (!state.registryOpen) {
+      state.registryFocus = stageEl.querySelector("canvas") || focusCandidate(document.activeElement);
+      state.registryOpen = true;
+    }
+    renderRegistry();
+    updateLayout();
+    window.setTimeout(function () {
+      try { registryEl.focus({ preventScroll: true }); } catch (err) { registryEl.focus(); }
+    }, 0);
+  }
+
+  function closeRegistryOverlay() {
+    if (!state.registryOpen) return;
+    var focusTarget = state.registryFocus;
+    state.registryOpen = false;
+    state.registryFocus = null;
+    updateLayout();
+    focusReturn(focusTarget);
+  }
+
+  /* body/html не считаем целью фокуса: .focus() на них формально «успешен»,
+     но activeElement остаётся body — такой кандидат не принимается. */
+  function focusCandidate(el) {
+    if (!el || el === document.body || el === document.documentElement) return null;
+    return el;
+  }
+
+  function isFocusableVisible(el) {
+    if (!el || !el.isConnected) return false;
+    if (el === document.body || el === document.documentElement) return false;
+    if (el.closest && el.closest("[hidden]")) return false;
+    if (el.getClientRects && el.getClientRects().length) return true;
+    return el.offsetWidth > 0 || el.offsetHeight > 0;
+  }
+
+  function focusSilently(el) {
+    if (!isFocusableVisible(el) || typeof el.focus !== "function") return false;
+    try {
+      el.focus({ preventScroll: true });
+      if (document.activeElement === el) return true;
+    } catch (err) { /* fallback */ }
+    try {
+      el.focus();
+      if (document.activeElement === el) return true;
+    } catch (err2) { /* ignore */ }
+    return false;
+  }
+
+  /* Кнопка главы в оглавлении (если есть) или поле поиска. */
+  function tocButtonFor(slug) {
+    if (!slug) return null;
+    var btns = tocList.querySelectorAll(".chap");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].dataset.slug === slug) return btns[i];
+    }
+    return null;
+  }
+
+  function focusCatalogReturn(slug) {
+    if (focusSilently(tocButtonFor(slug))) return;
+    focusSilently(searchInput);
+  }
+
+  /* Фокус в открытую статью быстрого режима (заголовок h1 с tabindex=-1). */
+  function focusFastTitle() {
+    if (!fastTitle) return;
+    if (focusSilently(fastTitle)) return;
+    window.setTimeout(function () { focusSilently(fastTitle); }, 0);
+  }
+
+  /* Возврат фокуса к инициатору диалога; если инициатор недоступен —
+     разумный запасной элемент текущего экрана (каталог/главная/храм). */
+  function focusReturn(el) {
+    if (focusSilently(el)) return;
+    var view = effectiveView();
+    var fallback = null;
+    if (view === "library") {
+      fallback = (state.slug && tocButtonFor(state.slug)) || searchInput;
+    } else if (view === "home") {
+      fallback = homeEl.querySelector("#btn-enter-temple") || homeEl.querySelector("[data-credits-open]");
+    } else {
+      fallback = document.getElementById("btn-temple-catalog");
+    }
+    focusSilently(fallback);
+  }
+
+  /* ---------------- титры «Авторы» (включая музыку CC BY) ---------------- */
+  var CREDIT_GROUPS = [
+    ["audio", "Музыка"],
+    ["models", "Модели и архитектура"],
+    ["textures", "Текстуры"],
+    ["libraries", "Библиотеки"]
+  ];
+
+  function externalLink(url, text) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = text;
+    return a;
+  }
+
+  function renderCredits() {
+    while (creditsBody.firstChild) creditsBody.removeChild(creditsBody.firstChild);
+    var credits = CFG.credits || {};
+    CREDIT_GROUPS.forEach(function (group) {
+      var items = Array.isArray(credits[group[0]]) ? credits[group[0]] : [];
+      if (!items.length) return;
+      var sec = document.createElement("section");
+      sec.className = "credits__group";
+      var head = document.createElement("h3");
+      head.textContent = group[1];
+      sec.appendChild(head);
+      items.forEach(function (it) {
+        if (!it || typeof it !== "object") return;
+        var row = document.createElement("div");
+        row.className = "credits__item";
+        var line = document.createElement("p");
+        line.className = "credits__title";
+        var strong = document.createElement("strong");
+        strong.textContent = it.title || "";
+        line.appendChild(strong);
+        if (it.author) line.appendChild(document.createTextNode(" — " + it.author));
+        if (it.license) {
+          line.appendChild(document.createTextNode(" · "));
+          if (/^https?:\/\//.test(it.licenseUrl || "")) line.appendChild(externalLink(it.licenseUrl, it.license));
+          else line.appendChild(document.createTextNode(it.license));
+        }
+        row.appendChild(line);
+        if (it.source) {
+          var meta = document.createElement("p");
+          meta.className = "credits__meta";
+          meta.appendChild(document.createTextNode("Источник: "));
+          if (/^https?:\/\//.test(it.source)) meta.appendChild(externalLink(it.source, it.source));
+          else meta.appendChild(document.createTextNode(it.source));
+          row.appendChild(meta);
+        }
+        if (it.file) {
+          var fp = document.createElement("p");
+          fp.className = "credits__meta";
+          fp.textContent = "Файл: " + it.file;
+          row.appendChild(fp);
+        }
+        if (it.changes) {
+          var cp = document.createElement("p");
+          cp.className = "credits__meta";
+          cp.textContent = "Изменения: " + it.changes;
+          row.appendChild(cp);
+        }
+        sec.appendChild(row);
+      });
+      creditsBody.appendChild(sec);
+    });
+    if (!creditsBody.firstChild) {
+      var empty = document.createElement("p");
+      empty.textContent = "Сведения об авторах отсутствуют.";
+      creditsBody.appendChild(empty);
+    }
+  }
+
+  function openCredits() {
+    if (state.creditsOpen) return;
+    state.creditsOpen = true;
+    state.creditsFocus = focusCandidate(document.activeElement);
+    renderCredits();
+    updateLayout();
+    window.setTimeout(function () {
+      try { creditsEl.focus({ preventScroll: true }); } catch (err) { creditsEl.focus(); }
+    }, 0);
+  }
+
+  function closeCredits() {
+    if (!state.creditsOpen) return;
+    var target = state.creditsFocus;
+    state.creditsOpen = false;
+    state.creditsFocus = null;
+    updateLayout();
+    focusReturn(target);
+  }
+
+  /* ---------------- меню «Клавиши»: вкладки «Управление» и «Авторы музыки» (этап 12A) ---------------- */
+  var HELP_ROWS = [
+    { keys: ["W", "A", "S", "D"], text: "идти (или стрелки)" },
+    { keys: ["Мышь"], text: "обзор (в захвате курсора)" },
+    { keys: ["Перетаскивание"], text: "повернуть взгляд (без захвата)" },
+    { keys: ["ЛКМ"], text: "выбрать предмет / читать" },
+    { keys: ["E"], text: "читать или открыть вблизи" },
+    { keys: ["Колесо"], text: "зум" },
+    { keys: ["Esc"], text: "освободить курсор / выйти из полноэкранного режима" },
+    { keys: ["H"], text: "открыть справку «Клавиши»" },
+    { keys: ["К главам"], text: "каталог глав" },
+    { keys: ["Авторы"], text: "титры" }
+  ];
+
+  function renderHelpControls(panel) {
+    var dl = document.createElement("dl");
+    dl.className = "help__keys";
+    HELP_ROWS.forEach(function (row) {
+      var item = document.createElement("div");
+      item.className = "help__row";
+      var dt = document.createElement("dt");
+      dt.className = "help__k";
+      row.keys.forEach(function (label) {
+        var kbd = document.createElement("kbd");
+        kbd.textContent = label;
+        dt.appendChild(kbd);
+      });
+      var dd = document.createElement("dd");
+      dd.className = "help__d";
+      dd.textContent = row.text;
+      item.appendChild(dt);
+      item.appendChild(dd);
+      dl.appendChild(item);
+    });
+    panel.appendChild(dl);
+  }
+
+  function renderHelpMusic(panel) {
+    var credits = CFG.credits || {};
+    var items = Array.isArray(credits.audio) ? credits.audio : [];
+    var it = items.length && items[0] && typeof items[0] === "object" ? items[0] : null;
+    if (!it) {
+      var empty = document.createElement("p");
+      empty.textContent = "Сведения о музыке отсутствуют.";
+      panel.appendChild(empty);
+      return;
+    }
+    var line = document.createElement("p");
+    line.className = "credits__title";
+    var strong = document.createElement("strong");
+    strong.textContent = it.title || "";
+    line.appendChild(strong);
+    if (it.author) line.appendChild(document.createTextNode(" — " + it.author));
+    panel.appendChild(line);
+
+    if (it.license) {
+      var lic = document.createElement("p");
+      lic.className = "credits__meta";
+      lic.appendChild(document.createTextNode("Лицензия: "));
+      if (/^https?:\/\//.test(it.licenseUrl || "")) lic.appendChild(externalLink(it.licenseUrl, it.license));
+      else lic.appendChild(document.createTextNode(it.license));
+      panel.appendChild(lic);
+    }
+    if (it.source) {
+      var src = document.createElement("p");
+      src.className = "credits__meta";
+      src.appendChild(document.createTextNode("Источник (карточка трека): "));
+      if (/^https?:\/\//.test(it.source)) src.appendChild(externalLink(it.source, it.source));
+      else src.appendChild(document.createTextNode(it.source));
+      panel.appendChild(src);
+    }
+    if (it.file) {
+      var fp = document.createElement("p");
+      fp.className = "credits__meta";
+      fp.textContent = "Файл: " + it.file;
+      panel.appendChild(fp);
+    }
+    if (it.changes) {
+      var cp = document.createElement("p");
+      cp.className = "credits__meta";
+      cp.textContent = "Изменения: " + it.changes;
+      panel.appendChild(cp);
+    }
+    var play = document.createElement("p");
+    play.className = "credits__meta";
+    play.textContent = "Воспроизведение: цикл (loop), громкость 15 %; музыка включена по умолчанию при входе в храм, пауза — кнопкой «Выключить музыку» и при скрытии вкладки.";
+    panel.appendChild(play);
+  }
+
+  var HELP_TABS = [
+    { id: "controls", label: "Управление", render: renderHelpControls },
+    { id: "music", label: "Авторы музыки", render: renderHelpMusic }
+  ];
+  var helpBuilt = false;
+  var helpTab = 0;
+  var helpTabButtons = [];
+  var helpPanels = [];
+
+  function setHelpTab(index, focusTab) {
+    if (index < 0 || index >= HELP_TABS.length) return;
+    helpTab = index;
+    helpTabButtons.forEach(function (btn, i) {
+      var on = i === index;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      btn.classList.toggle("is-active", on);
+    });
+    helpPanels.forEach(function (panel, i) { panel.hidden = i !== index; });
+    if (focusTab && helpTabButtons[index]) {
+      try { helpTabButtons[index].focus(); } catch (err) { /* ignore */ }
+    }
+  }
+
+  function renderHelp() {
+    if (helpBuilt || !helpTabsEl || !helpBodyEl) return;
+    helpBuilt = true;
+    helpTabButtons = [];
+    helpPanels = [];
+    while (helpTabsEl.firstChild) helpTabsEl.removeChild(helpTabsEl.firstChild);
+    while (helpBodyEl.firstChild) helpBodyEl.removeChild(helpBodyEl.firstChild);
+    HELP_TABS.forEach(function (tab, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "help-tab-" + tab.id;
+      btn.className = "help__tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-controls", "help-panel-" + tab.id);
+      btn.textContent = tab.label;
+      btn.addEventListener("click", function () { setHelpTab(i, false); });
+      helpTabsEl.appendChild(btn);
+      helpTabButtons.push(btn);
+
+      var panel = document.createElement("div");
+      panel.id = "help-panel-" + tab.id;
+      panel.className = "help__panel";
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", "help-tab-" + tab.id);
+      panel.tabIndex = 0;
+      tab.render(panel);
+      helpBodyEl.appendChild(panel);
+      helpPanels.push(panel);
+    });
+    setHelpTab(0, false);
+  }
+
+  /* Стрелки ←/→/Home/End по вкладкам (roving tabindex, активация по фокусу). */
+  function helpTabKey(e) {
+    var cur = helpTab;
+    var next = cur;
+    if (e.key === "ArrowRight") next = (cur + 1) % HELP_TABS.length;
+    else if (e.key === "ArrowLeft") next = (cur - 1 + HELP_TABS.length) % HELP_TABS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = HELP_TABS.length - 1;
+    else return false;
+    setHelpTab(next, true);
+    return true;
+  }
+
+  function showHelpEl() {
+    if (helpEl.hidden) {
+      helpEl.hidden = false;
+      helpEl.classList.add("is-open");
+    }
+  }
+
+  function hideHelpOverlay() {
+    if (!helpEl) return;
+    if (!helpEl.hidden) helpEl.hidden = true;
+    helpEl.classList.remove("is-open");
+  }
+
+  function openHelp() {
+    if (!helpEl || state.mode !== "temple") return;
+    if (state.overlaySlug || state.registryOpen || state.creditsOpen || state.helpOpen) return;
+    state.helpFocus = (helpBtn && isFocusableVisible(helpBtn)) ? helpBtn : focusCandidate(document.activeElement);
+    state.helpOpen = true;
+    renderHelp();
+    setHelpTab(0, false);
+    updateLayout();
+    window.setTimeout(function () {
+      try { helpEl.focus({ preventScroll: true }); } catch (err) { helpEl.focus(); }
+    }, 0);
+  }
+
+  function closeHelp() {
+    if (!state.helpOpen) return;
+    var target = state.helpFocus;
+    state.helpOpen = false;
+    state.helpFocus = null;
+    updateLayout();
+    // при закрытии фокус возвращается на кнопку «Клавиши» (или разумный fallback)
+    focusReturn(target || helpBtn);
+  }
+
+  /* ---------------- храм: ленивая загрузка и освобождение ---------------- */
+  var scene = null;
+  var sceneToken = 0;
+  var templePending = null;
+
+  function destroyTemple() {
+    sceneToken++;
+    templePending = null;
+    if (scene) {
+      try { scene.destroy(); } catch (err) { /* ignore */ }
+      scene = null;
+    }
+    // Захват/полный экран/музыка могли быть запрошены из обработчика входа в app.js
+    // ещё до готовности сцены (или сцена не успела их отпустить) — снимаем здесь.
+    releaseTempleEntry();
+    try { delete window.__YG_TEMPLE__; } catch (err) { window.__YG_TEMPLE__ = null; }
+    while (stageEl.firstChild) stageEl.removeChild(stageEl.firstChild);
+    templeEl.hidden = true;
+    templeStatus.hidden = true;
+    templeStatus.textContent = "";
+  }
+
+  /* ---------------- вход в храм: захват+полный экран и музыка по умолчанию (этап 12A) ---------------- */
+  var templeAudio = null;      // Audio, созданный синхронно в обработчике клика входа
+  var TEMPLE_LOADING_TEXT = "Загрузка храма…";
+
+  function fullscreenTarget() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function requestFullscreenQuiet() {
+    if (fullscreenTarget()) return;
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!fn) return;
+    try {
+      var res = fn.call(el);
+      if (res && typeof res.then === "function") res.catch(function () { /* fullscreen не обязателен */ });
+    } catch (err) { /* ignore */ }
+  }
+
+  function exitFullscreenQuiet() {
+    if (!fullscreenTarget()) return;
+    try {
+      var fn = document.exitFullscreen || document.webkitExitFullscreen;
+      if (!fn) return;
+      var res = fn.call(document);
+      if (res && typeof res.then === "function") res.catch(function () { /* ignore */ });
+    } catch (err) { /* ignore */ }
+  }
+
+  function releaseTempleAudio() {
+    if (!templeAudio) return;
+    var a = templeAudio;
+    templeAudio = null;
+    try { a.pause(); } catch (err) { /* ignore */ }
+    try { a.removeAttribute("src"); a.load(); } catch (err) { /* ignore */ }
+  }
+
+  /* Снять захват/полный экран/музыку, запрошенные при входе (уход, ошибка, отмена). */
+  function releaseTempleEntry() {
+    var pe = document.pointerLockElement;
+    if (pe && (pe.id === "world" || (stageEl && stageEl.contains && stageEl.contains(pe)))) {
+      try { document.exitPointerLock(); } catch (err) { /* ignore */ }
+    }
+    exitFullscreenQuiet();
+    releaseTempleAudio();
+  }
+
+  function startTempleAudio() {
+    releaseTempleAudio();
+    var temple = CFG.temple || {};
+    if (!temple.base) return;
+    var a;
+    try {
+      a = new Audio(temple.base + "music.mp3");
+    } catch (err) {
+      return;
+    }
+    a.loop = true;
+    a.volume = 0.15;
+    templeAudio = a;
+    try {
+      var p = a.play();
+      if (p && typeof p.catch === "function") p.catch(function () { /* автоплей отклонён — main.js покажет «Включить музыку» */ });
+    } catch (err) { /* ignore */ }
+  }
+
+  /* Синхронно в обработчике клика «Войти в храм»: canvas#world уже вставлен в
+     ensureTemple() до import(entry). Порядок: Pointer Lock, затем fullscreen
+     (fullscreen расходует user activation), затем музыка. */
+  function startTempleEntry() {
+    if (state.mode !== "temple") return;
+    var canvas = stageEl.querySelector("canvas#world");
+    if (canvas && document.pointerLockElement !== canvas && typeof canvas.requestPointerLock === "function") {
+      try {
+        var res = canvas.requestPointerLock();
+        if (res && typeof res.catch === "function") res.catch(function () { /* тихо: main.js перейдёт в «вооружённый» захват */ });
+      } catch (err) { /* ignore */ }
+    }
+    requestFullscreenQuiet();
+    startTempleAudio();
+  }
+
+  function showTempleError(err) {
+    templeStatus.hidden = false;
+    var reason = err && err.message ? err.message : "не удалось загрузить сцену";
+    templeStatus.textContent = "3D-храм недоступен: " + reason + ". Текст глав доступен в разделе «К главам».";
+  }
+
+  /* Потеря WebGL-контекста: вернуть каталог (если читалась глава — открыть её
+     в быстром режиме, чтение не прерывается) и предложить повторный вход. */
+  function handleTempleContextLost() {
+    if (state.mode !== "temple") return;
+    var slug = state.overlaySlug;
+    destroyTemple();
+    if (slug && bySlug.has(slug)) {
+      state.mode = "library";
+      state.overlaySlug = null;
+      state.registryOpen = false;
+      state.registryFocus = null;
+      state.helpOpen = false;
+      state.helpFocus = null;
+      state.direct = true;
+      showCatalogView({});
+      openBySlug(slug, "direct");
+      state.notice = "3D-храм недоступен: потерян WebGL-контекст. Чтение продолжено в каталоге; «Войти в храм» — повторный вход.";
+      updateLayout();
+      return;
+    }
+    showCatalogView({ notice: "3D-храм недоступен: потерян WebGL-контекст. Нажмите «Войти в храм» для повторного входа." });
+    replaceUrl({ view: "catalog", query: state.query }, "/?mode=read");
+  }
+
+  function ensureTemple() {
+    if (scene) return Promise.resolve(scene);
+    // Пока идёт загрузка — не пересоздавать canvas и не запускать import заново
+    // (resize/updateLayout дёргают ensureTemple многократно).
+    if (templePending) return templePending;
+    var temple = CFG.temple || {};
+    var entry = temple.entry;
+    if (!entry) return Promise.reject(new Error("сцена храма не собрана"));
+    var token = ++sceneToken;
+    templeStatus.hidden = false;
+    templeStatus.textContent = TEMPLE_LOADING_TEXT;
+
+    var canvas = document.createElement("canvas");
+    canvas.id = "world";
+    canvas.tabIndex = -1;
+    canvas.setAttribute("aria-label", "Заледённый храм Ямигири. Перетащите, чтобы осмотреться.");
+    while (stageEl.firstChild) stageEl.removeChild(stageEl.firstChild);
+    stageEl.appendChild(canvas);
+
+    var pending = import(entry).then(function (mod) {
+      if (token !== sceneToken || state.mode !== "temple") {
+        throw new Error("__cancelled__");
+      }
+      if (!mod || typeof mod.mountTemple !== "function") {
+        throw new Error("модуль храма не найден");
+      }
+      // Audio, созданный в обработчике клика входа, передаётся сцене (main.js
+      // настраивает loop/volume, вешает обработчики и отпускает при destroy/ошибке).
+      // Ссылку templeAudio держим до успешного mount: пока сцена не создана,
+      // releaseTempleAudio()/releaseTempleEntry()/destroyTemple() должны уметь
+      // остановить и отпустить звук (уход/отмена/ошибка загрузки или WebGL).
+      var inst = mod.mountTemple({
+        canvas: canvas,
+        container: stageEl,
+        cfg: CFG,
+        audio: templeAudio || undefined,
+        isCancelled: function () { return token !== sceneToken || state.mode !== "temple"; },
+        isReading: function () {
+          return state.mode === "temple" && (!!state.overlaySlug || state.registryOpen || state.creditsOpen || state.helpOpen);
+        },
+        onOpenChapter: function (slug) {
+          if (slug === "registry") {
+            openRegistryOverlay();
+            return;
+          }
+          openBySlug(slug, "temple");
+        },
+        onContextLost: handleTempleContextLost,
+      });
+      return Promise.resolve(inst).then(function (realInst) {
+        if (token !== sceneToken || state.mode !== "temple") {
+          try { if (realInst && realInst.destroy) realInst.destroy(); } catch (err) { /* ignore */ }
+          throw new Error("__cancelled__");
+        }
+        scene = realInst;
+        // Владение Audio перешло к сцене (main.js отпустит его в destroy/cleanupAll).
+        templeAudio = null;
+        if (templePending === pending) templePending = null;
+        // Не затираем статус, если сцена уже показала подсказку «вооружённого» захвата.
+        if (templeStatus.textContent === TEMPLE_LOADING_TEXT) {
+          templeStatus.hidden = true;
+          templeStatus.textContent = "";
+        }
+        try { window.__YG_TEMPLE__ = realInst; } catch (err) { /* ignore */ }
+        return scene;
+      });
+    }).catch(function (err) {
+      if (templePending === pending) templePending = null;
+      throw err;
+    });
+    templePending = pending;
+    return pending;
+  }
+
+  /* ---------------- история и маршруты ---------------- */
+  function pushUrl(stateObj, url) {
+    try { history.pushState(stateObj, "", url); } catch (err) { /* ignore */ }
+  }
+  function replaceUrl(stateObj, url) {
+    try { history.replaceState(stateObj, "", url); } catch (err) { /* ignore */ }
+  }
+  function isMobile() {
+    return window.matchMedia("(max-width: 900px)").matches;
+  }
+  function effectiveView() {
+    if (state.mode === "temple") return "temple";
+    if (state.mode === "home" && !isMobile()) return "home";
+    return "library";
+  }
+
+  function updateLayout() {
+    var view = effectiveView();
+    homeEl.hidden = view !== "home";
+    libEl.hidden = view !== "library";
+    templeEl.hidden = view !== "temple";
+    if (state.creditsOpen) {
+      if (creditsEl.hidden) {
+        creditsEl.hidden = false;
+        creditsEl.classList.add("is-open");
+      }
+    } else {
+      if (!creditsEl.hidden) creditsEl.hidden = true;
+      creditsEl.classList.remove("is-open");
+    }
+    document.body.dataset.view = view;
+    document.body.classList.toggle("mode-temple", view === "temple");
+
+    if (view === "library") {
+      var chapterOpen = !!state.slug && bySlug.has(state.slug);
+      libEl.classList.toggle("is-catalog", !chapterOpen);
+      libEl.classList.toggle("is-chapter", chapterOpen);
+      fastArticle.hidden = !chapterOpen;
+      placeholder.hidden = chapterOpen;
+      if (libCatalogTitle) libCatalogTitle.hidden = chapterOpen;
+      if (chapterOpen) {
+        renderFastArticle(chapters[bySlug.get(state.slug)], state.slug);
+      } else {
+        fastRenderedSlug = null;
+      }
+      renderToc();
+      syncLibTopHeight();
+    }
+
+    if (state.mode !== "temple") {
+      state.registryOpen = false;
+      state.registryFocus = null;
+      state.helpOpen = false;
+      state.helpFocus = null;
+    }
+    if (state.mode === "temple" && state.overlaySlug && bySlug.has(state.overlaySlug)) {
+      hideRegistryOverlay();
+      hideHelpOverlay();
+      showReaderOverlay(chapters[bySlug.get(state.overlaySlug)], state.overlaySlug);
+    } else if (state.mode === "temple" && state.registryOpen) {
+      hideReaderOverlay();
+      hideHelpOverlay();
+      showRegistryOverlayEl();
+    } else if (state.mode === "temple" && state.helpOpen) {
+      hideReaderOverlay();
+      hideRegistryOverlay();
+      showHelpEl();
+    } else {
+      hideReaderOverlay();
+      hideRegistryOverlay();
+      hideHelpOverlay();
+    }
+
+    syncDialogBackground();
+
+    if (view === "temple") {
+      templeEl.hidden = false;
+      if (!scene && !templePending) {
+        ensureTemple().catch(function (err) {
+          if (err && err.message === "__cancelled__") return;
+          if (state.mode === "temple") {
+            releaseTempleEntry();
+            showTempleError(err);
+          }
+        });
+      }
+      if (scene) {
+        try {
+          scene.setPaused(!!state.overlaySlug || !!state.registryOpen || !!state.creditsOpen || !!state.helpOpen);
+        } catch (err) { /* ignore */ }
+      }
+    } else {
+      destroyTemple();
+    }
+  }
+
+  /* Пока открыт любой диалог (#reader/#registry/#credits/#help), фон недоступен:
+     inert (+ aria-hidden для браузеров без inert) и запрет прокрутки body. */
+  function activeDialog() {
+    if (!creditsEl.hidden) return creditsEl;
+    if (!readerEl.hidden) return readerEl;
+    if (!registryEl.hidden) return registryEl;
+    if (helpEl && !helpEl.hidden) return helpEl;
+    return null;
+  }
+
+  function syncDialogBackground() {
+    var dialog = activeDialog();
+    var sections = [homeEl, libEl, templeEl];
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      if (!sec) continue;
+      if (dialog) {
+        sec.setAttribute("inert", "");
+        sec.setAttribute("aria-hidden", "true");
+      } else {
+        sec.removeAttribute("inert");
+        sec.removeAttribute("aria-hidden");
+      }
+    }
+    document.body.classList.toggle("has-dialog", !!dialog);
+  }
+
+  /* Высота шапки каталога для sticky-сайдбара (без магического 71px). */
+  var libTopHeight = 0;
+  function syncLibTopHeight() {
+    if (!libTopEl || libEl.hidden) return;
+    var h = Math.round(libTopEl.getBoundingClientRect().height);
+    if (h > 0 && h !== libTopHeight) {
+      libTopHeight = h;
+      document.documentElement.style.setProperty("--lib-top-h", h + "px");
+    }
+  }
+
+  function openBySlug(slug, origin) {
+    origin = origin || "catalog";
+    var block = state.pendingBlock;
+    state.pendingBlock = null;
+
+    if (!chapters.length) {
+      state.query = state.query || "";
+      showCatalogView({ notice: "Глав пока нет." });
+      if (origin === "direct" || origin === "pop") {
+        replaceUrl({ view: "catalog", query: state.query }, "/?mode=read");
+      } else {
+        pushUrl({ view: "catalog", query: state.query }, "/?mode=read");
+      }
+      if (!state.initializing) focusSilently(searchInput);
+      return false;
+    }
+    var idx = bySlug.get(slug);
+    if (idx === undefined) {
+      state.notice = "Глава «" + String(slug || "") + "» не найдена.";
+      state.mode = "library";
+      state.slug = null;
+      state.overlaySlug = null;
+      state.direct = false;
+      hideReaderOverlay();
+      destroyTemple();
+      updateLayout();
+      setTitle("Каталог");
+      if (origin === "direct" || origin === "pop") {
+        replaceUrl({ view: "catalog", query: state.query }, "/?mode=read");
+      } else {
+        pushUrl({ view: "catalog", query: state.query }, "/?mode=read");
+      }
+      if (!state.initializing) focusCatalogReturn(null);
+      return false;
+    }
+
+    var c = chapters[idx];
+    state.notice = "";
+
+    if (origin === "direct") {
+      state.mode = "library";
+      state.slug = slug;
+      state.overlaySlug = null;
+      state.lastFocus = null;
+      var keepDirect = !!state.direct;
+      replaceUrl({ view: "reader", direct: keepDirect, slug: slug, query: state.query }, "/?b=" + encodeURIComponent(slug));
+      updateLayout();
+      setTitle(c.full);
+      window.scrollTo(0, 0);
+      scrollToBlock(fastBody, block);
+      if (!state.initializing) focusFastTitle();
+      return true;
+    }
+
+    if (origin === "pop") {
+      if (state.mode === "temple") {
+        state.overlaySlug = slug;
+        state.slug = null;
+        updateLayout();
+        setTitle(c.full);
+        scrollToBlock(readerBody, block);
+        // Если фокус был на ссылке заменённой главы — вернуть его в диалог.
+        if (!readerEl.contains(document.activeElement)) focusSilently(readerEl);
+      } else {
+        state.mode = "library";
+        state.slug = slug;
+        state.overlaySlug = null;
+        updateLayout();
+        setTitle(c.full);
+        window.scrollTo(0, 0);
+        scrollToBlock(fastBody, block);
+        focusFastTitle();
+      }
+      return true;
+    }
+
+    var inTemple = state.mode === "temple" || origin === "temple" || origin === "temple-link";
+    if (inTemple) {
+      if (!state.lastFocus) {
+        state.lastFocus = stageEl.querySelector("canvas") || focusCandidate(document.activeElement);
+      }
+      state.mode = "temple";
+      state.slug = null;
+      state.overlaySlug = slug;
+      state.registryOpen = false;
+      state.registryFocus = null;
+      state.helpOpen = false;
+      state.helpFocus = null;
+      state.direct = false;
+      pushUrl({ view: "reader", from: "temple", slug: slug, query: state.query }, "/?b=" + encodeURIComponent(slug));
+      updateLayout();
+      setTitle(c.full);
+      scrollToBlock(readerBody, block);
+      return true;
+    }
+
+    state.mode = "library";
+    state.slug = slug;
+    state.overlaySlug = null;
+    state.direct = false;
+    pushUrl({ view: "reader", direct: false, from: origin, slug: slug, query: state.query }, "/?b=" + encodeURIComponent(slug));
+    updateLayout();
+    setTitle(c.full);
+    window.scrollTo(0, 0);
+    scrollToBlock(fastBody, block);
+    focusFastTitle();
+    return true;
+  }
+
+  function showCatalogView(opts) {
+    opts = opts || {};
+    state.mode = "library";
+    state.slug = null;
+    state.overlaySlug = null;
+    state.direct = false;
+    state.registryOpen = false;
+    state.registryFocus = null;
+    state.helpOpen = false;
+    state.helpFocus = null;
+    if (opts.query !== undefined) state.query = opts.query;
+    state.notice = opts.notice || "";
+    state.lastFocus = null;
+    hideReaderOverlay();
+    destroyTemple();
+    updateLayout();
+    setTitle("Каталог");
+    window.scrollTo(0, 0);
+  }
+
+  function goCatalog(opts) {
+    opts = opts || {};
+    showCatalogView({ query: opts.query, notice: opts.notice });
+    if (opts.replace) {
+      replaceUrl({ view: "catalog", query: state.query }, "/?mode=read");
+    } else if (!opts.noHistory) {
+      pushUrl({ view: "catalog", query: state.query }, "/?mode=read");
+    }
+    focusSilently(searchInput);
+  }
+
+  function closeFastReader() {
+    if (!state.slug) return;
+    var wasDirect = state.direct;
+    var query = state.query;
+    var closedSlug = state.slug;
+    showCatalogView({ query: query });
+    if (wasDirect) {
+      replaceUrl({ view: "catalog", query: query }, "/?mode=read");
+    } else {
+      pushUrl({ view: "catalog", query: query }, "/?mode=read");
+    }
+    focusCatalogReturn(closedSlug);
+  }
+
+  function showHomeView() {
+    hideReaderOverlay();
+    state.mode = "home";
+    state.slug = null;
+    state.overlaySlug = null;
+    state.direct = false;
+    state.registryOpen = false;
+    state.registryFocus = null;
+    state.helpOpen = false;
+    state.helpFocus = null;
+    state.notice = "";
+    state.lastFocus = null;
+    destroyTemple();
+    updateLayout();
+    setTitle(null);
+  }
+
+  function showTempleView() {
+    hideReaderOverlay();
+    state.mode = "temple";
+    state.slug = null;
+    state.overlaySlug = null;
+    state.direct = false;
+    state.registryOpen = false;
+    state.registryFocus = null;
+    state.helpOpen = false;
+    state.helpFocus = null;
+    state.notice = "";
+    state.lastFocus = null;
+    updateLayout();
+    setTitle(null);
+  }
+
+  function enterTemple() {
+    showTempleView();
+    pushUrl({ view: "temple" }, "/?mode=temple");
+    // Этап 12A: Pointer Lock + полный экран + музыка — синхронно в жесте клика
+    // (canvas#world уже вставлен в DOM в updateLayout → ensureTemple).
+    startTempleEntry();
+  }
+
+  function closeTempleReader() {
+    if (state.mode !== "temple" || !state.overlaySlug) return;
+    var focusTarget = state.lastFocus;
+    state.overlaySlug = null;
+    state.lastFocus = null;
+    updateLayout();
+    setTitle(null);
+    replaceUrl({ view: "temple" }, "/?mode=temple");
+    focusReturn(focusTarget);
+  }
+
+  function stepChapter(delta, mode) {
+    var slug = mode === "temple" ? state.overlaySlug : state.slug;
+    if (!slug) return;
+    var idx = bySlug.get(slug);
+    if (idx === undefined) return;
+    var next = idx + delta;
+    if (next < 0 || next >= chapters.length) return;
+    state.pendingBlock = null;
+    openBySlug(chapters[next].slug, mode === "temple" ? "temple" : "fast-link");
+  }
+
+  function slugFromPath(pathname) {
+    var clean = String(pathname || "").replace(/^\/+|\/+$/g, "");
+    if (!clean) return null;
+    var parts = clean.split("/");
+    if (parts.length === 1 && parts[0] !== "index.html") return parts[0];
+    if (parts.length === 2 && parts[1] === "index.html") return parts[0];
+    return null;
+  }
+
+  function routeFromLocation(opts) {
+    opts = opts || {};
+    var params = new URLSearchParams(location.search);
+    var b = params.get("b");
+    var modeParam = params.get("mode");
+    var hs = opts.historyState || history.state || null;
+    var previousMode = state.mode;
+
+    if (b !== null && b !== "") {
+      state.pendingBlock = null;
+      state.notice = "";
+      if (opts.isPop && hs && hs.from === "temple" && previousMode === "temple" && scene) {
+        state.mode = "temple";
+        state.direct = false;
+        openBySlug(b, "pop");
+      } else {
+        state.mode = "library";
+        state.direct = hs ? !!hs.direct : true;
+        state.slug = null;
+        state.overlaySlug = null;
+        openBySlug(b, "direct");
+      }
+      return;
+    }
+    if (modeParam === "temple") {
+      // «Назад» в храм (из читалки/реестра или просто по истории): диалоги
+      // закрываются, а фокус возвращается к инициатору (canvas#world) —
+      // как при Esc/крестике, а не остаётся на body.
+      var regFocus = state.registryFocus;
+      var helpFocus = state.helpFocus;
+      var focusTarget = state.lastFocus || regFocus || helpFocus || stageEl.querySelector("canvas") || null;
+      hideReaderOverlay();
+      state.mode = "temple";
+      state.slug = null;
+      state.overlaySlug = null;
+      state.direct = false;
+      state.notice = "";
+      state.lastFocus = null;
+      state.registryOpen = false;
+      state.registryFocus = null;
+      state.helpOpen = false;
+      state.helpFocus = null;
+      updateLayout();
+      setTitle(null);
+      if (opts.isPop) focusReturn(focusTarget);
+      return;
+    }
+    if (modeParam === "read") {
+      // «Назад» из главы/храма в каталог: фокус не остаётся в скрытом диалоге —
+      // к кнопке закрытой главы или на поиск.
+      var prevSlug = state.slug;
+      showCatalogView({ query: state.query });
+      if (opts.isPop && !activeDialog()) focusCatalogReturn(prevSlug);
+      return;
+    }
+    // «Назад» на главную (в т.ч. из храма с реестром/читалкой): фокус — на
+    // «Войти в храм» (ПК) или на поиск (≤900, там показывается каталог).
+    showHomeView();
+    if (opts.isPop && !activeDialog()) focusReturn(null);
+  }
+
+  function handleContentClick(e, mode) {
+    if (e.defaultPrevented) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    if (a.hasAttribute("download")) return;
+    var target = a.getAttribute("target");
+    if (target && target !== "_self") return;
+    var href = a.getAttribute("href");
+    if (!href) return;
+    if (href.charAt(0) === "#") return;
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(href) || href.indexOf("//") === 0) return;
+    var url;
+    try { url = new URL(href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin) return;
+
+    var slug = null;
+    var clean = url.pathname.replace(/^\/+|\/+$/g, "");
+    var firstSeg = clean.split("/")[0];
+    if (firstSeg === "admin" || firstSeg === "assets" || firstSeg === "docs") return;
+
+    if (url.searchParams.has("b")) {
+      slug = url.searchParams.get("b");
+    } else if (clean === "") {
+      slug = "index";
+    } else if (clean.indexOf("/") === -1) {
+      slug = clean;
+    } else {
+      var parts = clean.split("/");
+      if (parts.length === 2 && parts[1] === "index.html") slug = parts[0];
+    }
+    if (!slug) return;
+
+    e.preventDefault();
+    state.pendingBlock = null;
+    openBySlug(slug, mode === "temple" ? "temple-link" : "fast-link");
+  }
+
+  function trapFocus(e, root) {
+    var scope = root || readerEl;
+    var all = scope.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    var focusables = [];
+    for (var i = 0; i < all.length; i++) {
+      if (isFocusableVisible(all[i])) focusables.push(all[i]);
+    }
+    if (!focusables.length) {
+      e.preventDefault();
+      return;
+    }
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    var active = document.activeElement;
+    // Фокус снаружи диалога (body, инертная шапка и т.п.) — вернуть внутрь.
+    if (!active || !scope.contains(active)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+      return;
+    }
+    if (e.shiftKey) {
+      if (active === first || active === scope) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (active === scope) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  /* ---------------- события ---------------- */
+  function onSearchChange() {
+    if (searchInput.value === state.query) return;
+    state.query = searchInput.value;
+    if (state.notice) {
+      state.notice = "";
+      libNotice.hidden = true;
+      libNotice.textContent = "";
+    }
+    renderToc();
+  }
+  searchInput.addEventListener("input", onSearchChange);
+  // Chrome при Esc очищает type=search и шлёт событие search (без input).
+  searchInput.addEventListener("search", onSearchChange);
+
+  tocList.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var btn = e.target && e.target.closest ? e.target.closest(".chap") : null;
+    if (!btn) return;
+    var items = tocList.querySelectorAll(".chap");
+    var i = Array.prototype.indexOf.call(items, btn);
+    if (i < 0) return;
+    var next = items[i + (e.key === "ArrowDown" ? 1 : -1)];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+  });
+
+  tocList.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".chap") : null;
+    if (!btn) return;
+    var slug = btn.dataset.slug;
+    if (!slug) return;
+    state.pendingBlock = btn.dataset.block !== undefined ? Number(btn.dataset.block) : null;
+    openBySlug(slug, "catalog");
+  });
+
+  document.getElementById("btn-read-fast").addEventListener("click", function () {
+    goCatalog({ query: state.query });
+  });
+  document.getElementById("btn-enter-temple").addEventListener("click", enterTemple);
+  document.getElementById("btn-temple-from-catalog").addEventListener("click", enterTemple);
+  document.getElementById("btn-temple-catalog").addEventListener("click", function () {
+    goCatalog({ query: state.query });
+  });
+  document.getElementById("btn-fast-close").addEventListener("click", closeFastReader);
+  fastPrev.addEventListener("click", function () { stepChapter(-1, "fast"); });
+  fastNext.addEventListener("click", function () { stepChapter(1, "fast"); });
+  readerPrev.addEventListener("click", function () { stepChapter(-1, "temple"); });
+  readerNext.addEventListener("click", function () { stepChapter(1, "temple"); });
+  readerPagePrev.addEventListener("click", function () { flipReaderPage(-1); });
+  readerPageNext.addEventListener("click", function () { flipReaderPage(1); });
+
+  Array.prototype.forEach.call(readerEl.querySelectorAll("[data-close]"), function (el) {
+    el.addEventListener("click", closeTempleReader);
+  });
+
+  Array.prototype.forEach.call(registryEl.querySelectorAll("[data-registry-close]"), function (el) {
+    el.addEventListener("click", closeRegistryOverlay);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-credits-open]"), function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      openCredits();
+    });
+  });
+  Array.prototype.forEach.call(creditsEl.querySelectorAll("[data-credits-close]"), function (el) {
+    el.addEventListener("click", closeCredits);
+  });
+  if (helpBtn) helpBtn.addEventListener("click", openHelp);
+  if (helpEl) {
+    Array.prototype.forEach.call(helpEl.querySelectorAll("[data-help-close]"), function (el) {
+      el.addEventListener("click", closeHelp);
+    });
+  }
+  registryList.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".chap") : null;
+    if (!btn) return;
+    var slug = btn.dataset.slug;
+    if (!slug) return;
+    if (!state.lastFocus && state.registryFocus) state.lastFocus = state.registryFocus;
+    state.registryOpen = false;
+    state.registryFocus = null;
+    state.pendingBlock = null;
+    openBySlug(slug, "temple");
+  });
+
+  fastBody.addEventListener("click", function (e) { handleContentClick(e, "fast"); });
+  readerBody.addEventListener("click", function (e) { handleContentClick(e, "temple"); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-home-link]"), function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (state.mode === "home" && !state.slug && !state.overlaySlug) return;
+      pushUrl({ view: "home" }, "/");
+      showHomeView();
+      focusReturn(null);
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var target = e.target;
+    var tag = target && target.tagName ? target.tagName.toUpperCase() : "";
+    var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
+      (target && target.isContentEditable);
+    if (state.creditsOpen) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCredits();
+        return;
+      }
+      if (e.key === "Tab") trapFocus(e, creditsEl);
+      return;
+    }
+    if (state.mode === "temple" && state.overlaySlug) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeTempleReader();
+        return;
+      }
+      if (!typing && readerPaged && (e.key === "ArrowRight" || e.key === "PageDown")) {
+        if (flipReaderPage(1)) { e.preventDefault(); return; }
+      }
+      if (!typing && readerPaged && (e.key === "ArrowLeft" || e.key === "PageUp")) {
+        if (flipReaderPage(-1)) { e.preventDefault(); return; }
+      }
+      if (e.key === "Tab") trapFocus(e, readerEl);
+      return;
+    }
+    if (state.mode === "temple" && state.registryOpen) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeRegistryOverlay();
+        return;
+      }
+      if (e.key === "Tab") trapFocus(e, registryEl);
+      return;
+    }
+    if (state.helpOpen) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeHelp();
+        return;
+      }
+      if (e.key === "Tab") {
+        trapFocus(e, helpEl);
+        return;
+      }
+      if (target && target.getAttribute && target.getAttribute("role") === "tab" && helpTabKey(e)) {
+        e.preventDefault();
+        return;
+      }
+      return;
+    }
+    if (state.mode === "temple" && !typing && (e.code === "KeyH" || e.key === "?")) {
+      // Шорткат справки «Клавиши» в храме (не конфликтует с WASD/E/Digit1-3).
+      e.preventDefault();
+      openHelp();
+      return;
+    }
+    if (state.mode === "library" && state.slug && e.key === "Escape" && !typing) {
+      e.preventDefault();
+      closeFastReader();
+    }
+  });
+
+  window.addEventListener("popstate", function (ev) {
+    var hs = ev.state || null;
+    if (hs && typeof hs.query === "string") state.query = hs.query;
+    routeFromLocation({ isPop: true, historyState: hs });
+  });
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      resizeTimer = 0;
+      updateLayout();
+      refreshOverlayLayout();
+    }, 120);
+  });
+
+  if (typeof ResizeObserver === "function" && libTopEl) {
+    try {
+      new ResizeObserver(function () { syncLibTopHeight(); }).observe(libTopEl);
+    } catch (err) { /* ignore */ }
+  }
+
+  /* После загрузки шрифтов метрики колонок меняются — пересчитываем разворот. */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { refreshOverlayLayout(); });
+    if (typeof document.fonts.addEventListener === "function") {
+      document.fonts.addEventListener("loadingdone", function () { refreshOverlayLayout(); });
+    }
+  }
+
+  function init() {
+    var params = new URLSearchParams(location.search);
+    var b = params.get("b");
+    var modeParam = params.get("mode");
+    var pathSlug = slugFromPath(location.pathname);
+
+    state.initializing = true;
+    try {
+      if (b === null && modeParam === null && pathSlug && bySlug.has(pathSlug)) {
+        replaceUrl({ view: "reader", direct: true, slug: pathSlug, query: state.query }, "/?b=" + encodeURIComponent(pathSlug));
+        b = pathSlug;
+      }
+
+      if (b !== null && b !== "") {
+        state.direct = true;
+        state.mode = "library";
+        openBySlug(b, "direct");
+      } else if (modeParam === "temple") {
+        replaceUrl({ view: "temple" }, "/?mode=temple");
+        showTempleView();
+      } else if (modeParam === "read") {
+        replaceUrl({ view: "catalog", query: state.query }, "/?mode=read");
+        showCatalogView({});
+      } else {
+        replaceUrl({ view: "home", query: state.query }, "/");
+        showHomeView();
+      }
+    } finally {
+      state.initializing = false;
+      // Серверная разметка до JS показывает главную (ПК) / каркас каталога (≤900);
+      // после инициализации видимостью управляет только updateLayout.
+      document.body.classList.remove("is-booting");
+      syncLibTopHeight();
+    }
+  }
+
+  init();
 })();

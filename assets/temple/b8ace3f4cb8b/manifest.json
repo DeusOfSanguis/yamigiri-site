@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "room": {
+    "size": [
+      10.0,
+      4.6,
+      14.0
+    ],
+    "floorY": 0.0,
+    "northZ": -7.0
+  },
+  "start": [
+    0.0,
+    1.58,
+    5.6
+  ],
+  "fov": 60,
+  "frames": {
+    "door": {
+      "eye": [
+        0.0,
+        1.58,
+        6.2
+      ],
+      "look": [
+        0.0,
+        1.35,
+        -1.5
+      ],
+      "fov": 60
+    },
+    "altar": {
+      "eye": [
+        0.0,
+        1.58,
+        -4.35
+      ],
+      "look": [
+        0.0,
+        1.35,
+        2.6
+      ],
+      "fov": 60
+    },
+    "book": {
+      "eye": [
+        0.0,
+        1.27,
+        3.62
+      ],
+      "look": [
+        0.0,
+        0.88,
+        2.6
+      ],
+      "fov": 42
+    }
+  },
+  "documents": [
+    {
+      "slug": "index",
+      "title": "Главная страница",
+      "anchor": "DOC_index",
+      "itemNode": "Item_index",
+      "object": [
+        0.0,
+        0.88,
+        2.6
+      ],
+      "approach": [
+        0.0,
+        3.8
+      ],
+      "kind": "book"
+    },
+    {
+      "slug": "ierarhiya",
+      "title": "Иерархия",
+      "anchor": "DOC_ierarhiya",
+      "itemNode": "Item_ierarhiya",
+      "object": [
+        -4.5,
+        1.75,
+        4.0
+      ],
+      "approach": [
+        -3.2,
+        4.0
+      ],
+      "kind": "scroll"
+    },
+    {
+      "slug": "shramy",
+      "title": "Шрамы",
+      "anchor": "DOC_shramy",
+      "itemNode": "Item_shramy",
+      "object": [
+        -4.3,
+        1.01,
+        1.6
+      ],
+      "approach": [
+        -3.2,
+        1.6
+      ],
+      "kind": "book"
+    },
+    {
+      "slug": "lotosy",
+      "title": "Лотосы",
+      "anchor": "DOC_lotosy",
+      "itemNode": "Item_lotosy",
+      "object": [
+        -2.0,
+        0.995,
+        -5.6
+      ],
+      "approach": [
+        -2.0,
+        -4.3
+      ],
+      "kind": "book"
+    },
+    {
+      "slug": "blagosloveniya",
+      "title": "Благословения",
+      "anchor": "DOC_blagosloveniya",
+      "itemNode": "Item_blagosloveniya",
+      "object": [
+        2.0,
+        0.946,
+        -5.6
+      ],
+      "approach": [
+        2.0,
+        -4.3
+      ],
+      "kind": "scroll"
+    },
+    {
+      "slug": "zhalovaniya",
+      "title": "Жалования",
+      "anchor": "DOC_zhalovaniya",
+      "itemNode": "Item_zhalovaniya",
+      "object": [
+        4.3,
+        1.01,
+        3.8
+      ],
+      "approach": [
+        3.2,
+        3.8
+      ],
+      "kind": "book"
+    },
+    {
+      "slug": "meropriyatiya",
+      "title": "Мероприятия",
+      "anchor": "DOC_meropriyatiya",
+      "itemNode": "Item_meropriyatiya",
+      "object": [
+        4.5,
+        1.55,
+        1.4
+      ],
+      "approach": [
+        3.2,
+        1.4
+      ],
+      "kind": "sheet"
+    },
+    {
+      "slug": "travy",
+      "title": "Травы",
+      "anchor": "DOC_travy",
+      "itemNode": "Item_travy",
+      "object": [
+        4.2,
+        1.01,
+        -1.4
+      ],
+      "approach": [
+        3.0,
+        -1.4
+      ],
+      "kind": "book"
+    },
+    {
+      "slug": "molitvy",
+      "title": "Молитвы",
+      "anchor": "DOC_molitvy",
+      "itemNode": "Item_molitvy",
+      "object": [
+        0.0,
+        0.8925,
+        -5.6
+      ],
+      "approach": [
+        0.0,
+        -4.3
+      ],
+      "kind": "scroll"
+    },
+    {
+      "slug": "magiya-krovi",
+      "title": "Магия крови",
+      "anchor": "DOC_magiya-krovi",
+      "itemNode": "Item_magiya-krovi",
+      "object": [
+        -4.3,
+        1.015,
+        -2.0
+      ],
+      "approach": [
+        -3.2,
+        -2.0
+      ],
+      "kind": "book"
+    },
+    {
+      "slug": "otnosheniya",
+      "title": "Отношения",
+      "anchor": "DOC_otnosheniya",
+      "itemNode": "Item_otnosheniya",
+      "object": [
+        4.4,
+        1.3475,
+        -4.0
+      ],
+      "approach": [
+        3.2,
+        -4.0
+      ],
+      "kind": "scroll"
+    }
+  ],
+  "registry": {
+    "slug": "registry",
+    "anchor": "DOC_registry",
+    "itemNode": "Item_registry",
+    "object": [
+      1.9,
+      1.07,
+      5.05
+    ],
+    "approach": [
+      1.9,
+      5.9
+    ],
+    "title": "Реестр глав"
+  },
+  "lanterns": [
+    {
+      "name": "Lantern_1",
+      "pos": [
+        1.65,
+        0.0,
+        3.35
+      ],
+      "anchor": "LIGHT_lantern_1"
+    },
+    {
+      "name": "Lantern_2",
+      "pos": [
+        -2.25,
+        0.0,
+        5.0
+      ],
+      "anchor": "LIGHT_lantern_2"
+    },
+    {
+      "name": "Lantern_3",
+      "pos": [
+        2.55,
+        0.0,
+        -3.35
+      ],
+      "anchor": "LIGHT_lantern_3"
+    }
+  ],
+  "colliders": [
+    {
+      "name": "COL_wall_left",
+      "min": [
+        -5.25,
+        -7.25
+      ],
+      "max": [
+        -4.95,
+        7.25
+      ],
+      "height": 4.6
+    },
+    {
+      "name": "COL_wall_right",
+      "min": [
+        4.95,
+        -7.25
+      ],
+      "max": [
+        5.25,
+        7.25
+      ],
+      "height": 4.6
+    },
+    {
+      "name": "COL_wall_north",
+      "min": [
+        -5.25,
+        -7.25
+      ],
+      "max": [
+        5.25,
+        -6.95
+      ],
+      "height": 4.6
+    },
+    {
+      "name": "COL_wall_south",
+      "min": [
+        -5.25,
+        6.95
+      ],
+      "max": [
+        5.25,
+        7.25
+      ],
+      "height": 4.6
+    },
+    {
+      "name": "COL_table",
+      "min": [
+        -1.2,
+        2.0
+      ],
+      "max": [
+        1.2,
+        3.2
+      ],
+      "height": 0.73
+    },
+    {
+      "name": "COL_archive_left",
+      "min": [
+        -4.95,
+        -2.9
+      ],
+      "max": [
+        -4.05,
+        4.8
+      ],
+      "height": 2.6
+    },
+    {
+      "name": "COL_right_shelves",
+      "min": [
+        4.05,
+        -4.8
+      ],
+      "max": [
+        4.95,
+        4.6
+      ],
+      "height": 2.6
+    },
+    {
+      "name": "COL_altar",
+      "min": [
+        -2.4,
+        -6.95
+      ],
+      "max": [
+        2.4,
+        -5.2
+      ],
+      "height": 1.1
+    },
+    {
+      "name": "COL_registry",
+      "min": [
+        1.62,
+        4.82
+      ],
+      "max": [
+        2.18,
+        5.28
+      ],
+      "height": 1.1
+    },
+    {
+      "name": "COL_lantern_1",
+      "min": [
+        1.41,
+        3.11
+      ],
+      "max": [
+        1.89,
+        3.59
+      ],
+      "height": 1.08
+    },
+    {
+      "name": "COL_lantern_2",
+      "min": [
+        -2.49,
+        4.76
+      ],
+      "max": [
+        -2.01,
+        5.24
+      ],
+      "height": 1.08
+    },
+    {
+      "name": "COL_lantern_3",
+      "min": [
+        2.31,
+        -3.59
+      ],
+      "max": [
+        2.79,
+        -3.11
+      ],
+      "height": 1.08
+    }
+  ],
+  "window": {
+    "center": [
+      0.0,
+      2.9,
+      -6.98
+    ],
+    "radius": 1.05
+  },
+  "playerRadius": 0.28,
+  "music": {
+    "file": "music.mp3",
+    "title": "Eastern Thought",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100682",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Оригинальный MP3 без изменений; воспроизведение в цикле (loop), громкость 15%"
+  },
+  "limits": {
+    "calls": 150,
+    "triangles": 250000,
+    "entryBytes": 12582912
+  }
+}

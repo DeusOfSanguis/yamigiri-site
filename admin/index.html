@@ -582,7 +582,7 @@
 
   <!-- ===================== ВХОД ===================== -->
   <section id="login-view">
-    <h1><span class="kanji">血</span> Админка «Пакт крови»</h1>
+    <h1><span class="kanji">血</span> Админка сайта «Ямигири»</h1>
     <p class="brand-line">Управление всеми вкладками и текстами сайта · вход только для админов</p>
 
     <div class="card">
@@ -690,9 +690,10 @@
         </div>
         <div>
           <label>Подзаголовок на обложке</label>
-          <input type="text" id="new-uptitle" value="Пакт крови">
+          <input type="text" id="new-uptitle" value="Культ Вечного Рая">
         </div>
       </div>
+      <p id="new-tab-error" class="status err hidden" role="alert"></p>
       <div class="item-toolbar" style="margin-top:14px">
         <button id="create-tab-btn">Создать страницу</button>
         <button id="cancel-new-tab-btn" class="ghost">Отмена</button>
@@ -988,7 +989,7 @@ function noteMissing(path) {
 async function saveFile(path, text, message, sha) {
   if (LOCAL_PREVIEW) {
     if (!LOCAL_WRITE) {
-      throw new Error("Локальный сервер не умеет писать файлы. Запустите сайт через preview.cmd (serve.py) — тогда админка сможет сохранять правки на диск.");
+      throw new Error("Локальный сервер не умеет писать файлы. Запустите сайт через serve.py (python serve.py) — тогда админка сможет сохранять правки на диск.");
     }
     const res = await localFetch(`/file?path=${encodeURIComponent(path)}&build=1`, {
       method: "PUT",
@@ -1035,18 +1036,52 @@ const state = {
   moonQuery: "", // поиск по вкладке «Луны»
 };
 
-function markDirty(key) {
-  state.dirty = true;
-  if (key) state.dirtyFiles.add(key);
+/* Dirty хранится по ключам файлов (pages/quotes = content/pages.json,
+   page-<slug> = content/<slug>.html, files = текущий файл из «Все файлы»).
+   «Сохранить»/«Отменить» трогают только файл(ы) текущей вкладки. */
+function dirtyKeysForTab(tab) {
+  if (tab === "files") return ["files"];
+  if (tab === "quotes" || tab === "pages") return ["pages", "quotes"];
+  if (tab === "squads") return ["squads"];
+  if (tab === "ranking") return ["ranking"];
+  return [tab];
+}
+function tabHasDirty(tab) {
+  return dirtyKeysForTab(tab).some(k => state.dirtyFiles.has(k));
+}
+function dirtyKeyPath(key) {
+  if (key === "files") return state.filePath || "";
+  if (key === "pages" || key === "quotes") return CONFIG.files.pages;
+  if (key === "squads") return CONFIG.files.squads;
+  if (key === "ranking") return CONFIG.files.ranking;
+  if (key.indexOf("page-") === 0) return CONFIG.files[key] || `content/${key.slice(5)}.html`;
+  return CONFIG.files[key] || "";
+}
+function showDirtyState() {
+  state.dirty = state.dirtyFiles.size > 0;
   const save = $("#save-btn");
   const discard = $("#discard-btn");
+  const status = $("#save-status");
+  if (!status) return;
+  if (!state.dirty) {
+    if (save) save.disabled = true;
+    if (discard) discard.disabled = true;
+    status.className = "status";
+    status.textContent = "";
+    return;
+  }
   if (save) save.disabled = LOCAL_PREVIEW && !LOCAL_WRITE;
-  if (discard) discard.disabled = false;
+  if (discard) discard.disabled = !tabHasDirty(state.tab);
   const names = [...state.dirtyFiles].join(", ");
-  $("#save-status").className = "status";
-  $("#save-status").textContent = LOCAL_PREVIEW && !LOCAL_WRITE
+  status.className = "status";
+  status.textContent = LOCAL_PREVIEW && !LOCAL_WRITE
     ? `Предпросмотр · локальные изменения${names ? ` · ${names}` : ""} · запись выключена, скачайте копию`
     : `Есть несохранённые изменения${names ? ` · ${names}` : ""}`;
+}
+
+function markDirty(key) {
+  if (key) state.dirtyFiles.add(key);
+  showDirtyState();
 }
 
 
@@ -1103,14 +1138,23 @@ function discardCurrentDraft() {
   } else if (tab === "quotes" && state.raw.pages) {
     state.models._pages = JSON.parse(state.raw.pages); state.models.quotes = state.models._pages.quotes; renderQuotes();
   } else if (tab === "pages" && state.raw.pages) {
-    state.models._pages = JSON.parse(state.raw.pages); renderPagesList(); renderNavPageButtons();
+    state.models._pages = JSON.parse(state.raw.pages); state.models.quotes = state.models._pages.quotes; renderPagesList(); renderNavPageButtons();
   } else if (state.raw[tab] !== undefined) {
     state.models[tab] = { html: state.raw[tab] }; renderPageEditor(tab);
   }
-  state.dirty = false; state.dirtyFiles.clear();
-  $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
-  $("#save-status").className = "status"; $("#save-status").textContent = "Черновик отменён.";
+  // Чистим только ключи текущей вкладки; чужие несохранённые файлы остаются dirty.
+  dirtyKeysForTab(tab).forEach(k => state.dirtyFiles.delete(k));
+  state.dirty = state.dirtyFiles.size > 0;
+  if (state.dirty) {
+    showDirtyState();
+    const rest = [...state.dirtyFiles].join(", ");
+    $("#save-status").textContent = `Изменения на текущей вкладке отменены. Не сохранены: ${rest}`;
+  } else {
+    $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
+    $("#save-status").className = "status"; $("#save-status").textContent = "Черновик отменён.";
+  }
 }
+
 
 function getPath(obj, path) {
   return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -1163,12 +1207,39 @@ async function boot() {
   }
 }
 
+/* Видимые вкладки админки (squads/ranking — наследие «Пакта крови», скрыты и не используются). */
+const VISIBLE_TABS = ["quotes", "pages", "files"];
+const LEGACY_TABS = ["squads", "ranking"];
+
+function isValidTab(tab) {
+  if (!tab || LEGACY_TABS.indexOf(tab) >= 0) return false;
+  if (tab.indexOf("page-") === 0) {
+    const slug = tab.slice(5);
+    const pages = (state.models._pages && state.models._pages.pages) || [];
+    return pages.some(p => p.slug === slug);
+  }
+  return VISIBLE_TABS.indexOf(tab) >= 0;
+}
+
+function activateTab(name) {
+  const tab = isValidTab(name) ? name : "pages";
+  state.tab = tab;
+  ensureDynamicPageContainer(tab);
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $$(".tab-page").forEach(p => p.classList.add("hidden"));
+  const targetPage = $("#tab-" + tab);
+  if (targetPage) targetPage.classList.remove("hidden");
+  return tab;
+}
+
 async function enterApp() {
   showApp();
   renderLocalBanner();
   await ensurePagesJson();
   renderNavPageButtons();
-  await loadTab(state.tab || "squads");
+  activateTab(state.tab);
+  showDirtyState();
+  await loadTab(state.tab);
 }
 
 function renderLocalBanner() {
@@ -1178,8 +1249,8 @@ function renderLocalBanner() {
   if (rebuild) rebuild.classList.toggle("hidden", !(LOCAL_PREVIEW && LOCAL_WRITE));
   if (!LOCAL_PREVIEW || !banner) return;
   banner.innerHTML = LOCAL_WRITE
-    ? '<span class="preview-banner__sigil">墨</span><span><strong>Локальный режим</strong> · «Сохранить» пишет правки прямо в файлы на этом компьютере и пересобирает сайт. В GitHub ничего не уходит, yamigiri.yamigiri.bloodpact.su не меняется.</span>'
-    : '<span class="preview-banner__sigil">眼</span><span><strong>Локальный предпросмотр</strong> · данные читаются из файлов на ПК, но запись выключена. Запустите сайт через <b>preview.cmd</b> (он поднимает <code>serve.py</code>) — тогда админка сможет сохранять.</span>';
+    ? '<span class="preview-banner__sigil">墨</span><span><strong>Локальный режим</strong> · «Сохранить» пишет правки прямо в файлы на этом компьютере и пересобирает сайт. В GitHub ничего не уходит, yamigiri.bloodpact.su не меняется.</span>'
+    : '<span class="preview-banner__sigil">眼</span><span><strong>Локальный предпросмотр</strong> · данные читаются из файлов на ПК, но запись выключена. Запустите сайт через <b>serve.py</b> (<code>python serve.py</code>) — тогда админка сможет сохранять.</span>';
 }
 
 function renderNavPageButtons() {
@@ -1253,7 +1324,7 @@ $("#rebuild-btn").addEventListener("click", async () => {
   }
 });
 window.addEventListener("beforeunload", (e) => {
-  if (!state.dirty) return;
+  if (!state.dirtyFiles.size) return;
   e.preventDefault(); e.returnValue = "";
 });
 document.addEventListener("keydown", (e) => {
@@ -1277,16 +1348,13 @@ $("#logout-btn").addEventListener("click", () => {
 $("#tabs").addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-tab]");
   if (!btn) return;
-  if (state.dirty && !confirm("Есть несохранённые изменения. Отменить их и перейти?")) return;
-  if (state.dirty) discardCurrentDraft();
-  state.tab = btn.dataset.tab;
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b === btn));
-  $$(".tab-page").forEach(p => p.classList.add("hidden"));
-  
-  ensureDynamicPageContainer(state.tab);
-  const targetPage = $("#tab-" + state.tab);
-  if (targetPage) targetPage.classList.remove("hidden");
-  $("#save-status").textContent = "";
+  const nextTab = btn.dataset.tab;
+  if (nextTab === state.tab) return;
+  if (tabHasDirty(state.tab) && !confirm("Есть несохранённые изменения на текущей вкладке. Отменить их и перейти?")) return;
+  if (tabHasDirty(state.tab)) discardCurrentDraft();
+  activateTab(nextTab);
+  if (state.dirtyFiles.size > 0) showDirtyState();
+  else $("#save-status").textContent = "";
   await loadTab(state.tab);
 });
 
@@ -2811,7 +2879,7 @@ function renderPagesList() {
         </div>
         <div>
           <label>Картинка обложки (assets/img/... или URL)</label>
-          <input type="text" data-path="pages.${pi}.cover_image" value="${escapeAttr(p.cover_image || "blood-moon.jpg")}">
+          <input type="text" data-path="pages.${pi}.cover_image" value="${escapeAttr(p.cover_image || "img-01.png")}">
         </div>
       </div>
       ${isIndex ? `
@@ -2827,8 +2895,8 @@ function renderPagesList() {
         </div>
       </div>` : ""}
       <div class="item-toolbar" style="margin-top:12px">
-        <button class="ghost mini" data-act="page-up" data-pi="${pi}">↑ В меню выше</button>
-        <button class="ghost mini" data-act="page-down" data-pi="${pi}">↓ В меню ниже</button>
+        ${!isIndex ? `<button class="ghost mini" data-act="page-up" data-pi="${pi}">↑ В меню выше</button>
+        <button class="ghost mini" data-act="page-down" data-pi="${pi}">↓ В меню ниже</button>` : '<span class="hint" style="align-self:center">Главная страница всегда первая</span>'}
         <button class="ghost mini" data-act="open-page-editor" data-slug="${escapeAttr(p.slug)}">Редактировать текст страницы →</button>
         ${!isIndex ? `<button class="ghost mini" data-act="del-page" data-slug="${escapeAttr(p.slug)}" style="color:var(--err)">Удалить страницу</button>` : ""}
       </div>`;
@@ -2839,10 +2907,33 @@ function renderPagesList() {
 /* ================== СОЗДАНИЕ НОВОЙ СТРАНИЦЫ / ВКЛАДКИ ================== */
 function showNewTabModal() {
   $("#new-tab-modal").classList.remove("hidden");
+  showNewTabError("");
   $("#new-slug").focus();
 }
 function hideNewTabModal() {
   $("#new-tab-modal").classList.add("hidden");
+  showNewTabError("");
+}
+
+/* Правило slug — то же, что в build.py: ^[a-z][a-z0-9-]{1,40}$, без зарезервированных и дублей. */
+const SLUG_RE = /^[a-z][a-z0-9-]{1,40}$/;
+const RESERVED_SLUGS = ["index", "admin", "assets", "docs", "content", "tools", ".github", "404", ".git"];
+
+function slugError(raw, pages) {
+  const slug = String(raw || "").trim();
+  if (!slug) return "Укажите слаг страницы (латиницей, например events).";
+  if (!SLUG_RE.test(slug)) {
+    return "Слаг «" + slug + "» не подходит: нужно 2–41 символов, только строчные a–z, 0–9 и дефис, первая — буква (например: events, novaya-glava).";
+  }
+  if (RESERVED_SLUGS.indexOf(slug) >= 0) return "Слаг «" + slug + "» зарезервирован — выберите другой.";
+  if ((pages || []).some(p => p.slug === slug)) return "Страница со слагом «" + slug + "» уже существует!";
+  return "";
+}
+function showNewTabError(msg) {
+  const el = $("#new-tab-error");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("hidden", !msg);
 }
 
 $("#open-new-tab-modal").addEventListener("click", showNewTabModal);
@@ -2850,22 +2941,21 @@ $("#add-tab-from-manager").addEventListener("click", showNewTabModal);
 $("#cancel-new-tab-btn").addEventListener("click", hideNewTabModal);
 
 $("#create-tab-btn").addEventListener("click", async () => {
-  const slug = ($("#new-slug").value || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  const slug = ($("#new-slug").value || "").trim();
   const nav = ($("#new-nav").value || "").trim();
   const sigil = ($("#new-sigil").value || "").trim() || "鬼";
   const title = ($("#new-title").value || "").trim() || nav || slug;
   const covertitle = ($("#new-covertitle").value || "").trim() || title;
-  const uptitle = ($("#new-uptitle").value || "").trim() || "Пакт крови";
+  const uptitle = ($("#new-uptitle").value || "").trim() || "Культ Вечного Рая";
 
-  if (!slug) {
-    alert("Укажите слаг страницы (латиницей, например events)");
-    return;
-  }
   await ensurePagesJson();
-  if (state.models._pages.pages.some(p => p.slug === slug)) {
-    alert("Страница со слагом «" + slug + "» уже существует!");
+  const err = slugError(slug, state.models._pages.pages);
+  if (err) {
+    showNewTabError(err);
+    $("#new-slug").focus();
     return;
   }
+  showNewTabError("");
 
   const newPageObj = {
     slug: slug,
@@ -2874,7 +2964,7 @@ $("#create-tab-btn").addEventListener("click", async () => {
     sigil: sigil,
     cover_uptitle: uptitle,
     cover_title: covertitle,
-    cover_image: "blood-moon.jpg"
+    cover_image: "img-01.png"
   };
 
   state.models._pages.pages.push(newPageObj);
@@ -2896,12 +2986,8 @@ $("#create-tab-btn").addEventListener("click", async () => {
   markDirty(tab);
 
   // Переходим сразу на созданную страницу
-  state.tab = tab;
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  $$(".tab-page").forEach(p => p.classList.add("hidden"));
-  ensureDynamicPageContainer(tab);
-  const target = $("#tab-" + tab);
-  if (target) target.classList.remove("hidden");
+  activateTab(tab);
+  showDirtyState();
   await loadTab(tab);
 });
 
@@ -3445,24 +3531,23 @@ document.addEventListener("click", async (e) => {
   const act = actBtn.dataset.act;
 
   if (act === "open-page-editor") {
-    if (state.dirty && !confirm("Есть несохранённые изменения. Отменить их и перейти?")) return;
-    if (state.dirty) discardCurrentDraft();
     const slug = "page-" + actBtn.dataset.slug;
-    state.tab = slug;
-    $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === slug));
-    $$(".tab-page").forEach(p => p.classList.add("hidden"));
-    ensureDynamicPageContainer(slug);
-    const target = $("#tab-" + slug);
-    if (target) target.classList.remove("hidden");
+    if (slug === state.tab) return;
+    if (tabHasDirty(state.tab) && !confirm("Есть несохранённые изменения на текущей вкладке. Отменить их и перейти?")) return;
+    if (tabHasDirty(state.tab)) discardCurrentDraft();
+    activateTab(slug);
+    if (state.dirtyFiles.size > 0) showDirtyState();
+    else $("#save-status").textContent = "";
     await loadTab(slug);
     return;
   }
 
   if (act === "page-up" || act === "page-down") {
     const pi = +actBtn.dataset.pi;
-    const targetIdx = act === "page-up" ? pi - 1 : pi + 1;
     const arr = state.models._pages.pages;
-    if (targetIdx >= 0 && targetIdx < arr.length) {
+    if (!arr[pi] || arr[pi].slug === "index") return; // index не двигается
+    const targetIdx = act === "page-up" ? pi - 1 : pi + 1;
+    if (targetIdx >= 0 && targetIdx < arr.length && arr[targetIdx] && arr[targetIdx].slug !== "index") {
       const [p] = arr.splice(pi, 1);
       arr.splice(targetIdx, 0, p);
       renderPagesList();
@@ -3479,16 +3564,19 @@ document.addEventListener("click", async (e) => {
     const arr = state.models._pages.pages;
     const idx = arr.findIndex(p => p.slug === slug);
     if (idx !== -1) arr.splice(idx, 1);
-    delete state.models["page-" + slug];
-    const pageDom = $("#tab-page-" + slug);
+    const tabKey = "page-" + slug;
+    delete state.models[tabKey];
+    delete state.raw[tabKey];
+    delete state.shas[tabKey];
+    delete CONFIG.files[tabKey];
+    state.dirtyFiles.delete(tabKey);
+    const pageDom = $("#tab-" + tabKey);
     if (pageDom) pageDom.remove();
     renderPagesList();
     renderNavPageButtons();
+    activateTab("pages");
     markDirty("pages");
-    state.tab = "pages";
-    $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === "pages"));
-    $$(".tab-page").forEach(p => p.classList.add("hidden"));
-    $("#tab-pages").classList.remove("hidden");
+    showDirtyState();
     return;
   }
 
@@ -3860,9 +3948,9 @@ async function loadFiles() {
   const paths = [];
   if (LOCAL_PREVIEW) {
     const pages = state.models._pages && state.models._pages.pages || [];
-    paths.push("content/pages.json", "content/data/squads.json", "content/data/ranking.json", "content/theme.css", "content/app.js");
-    pages.forEach(page => { if (page.slug !== "index") paths.push(`content/${page.slug}.html`); });
-  } else for (const dir of ["content", "content/data"]) {
+    paths.push("content/pages.json", "content/theme.css", "content/app.js");
+    pages.forEach(page => { paths.push(`content/${page.slug}.html`); });
+  } else for (const dir of ["content"]) {
     try {
       const items = await gh(`/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${dir}?ref=${encodeURIComponent(state.branch || getBranch())}`);
       for (const it of items) if (it.type === "file") paths.push(it.path);
@@ -3886,8 +3974,12 @@ $("#file-select").addEventListener("change", async () => {
     state.fileSha = f.sha;
     $("#file-text").value = f.text;
     state.fileDirty = false;
-    $("#save-status").className = "status";
-    $("#save-status").textContent = "Загружен " + path;
+    if (state.dirtyFiles.size > 0) {
+      showDirtyState();
+    } else {
+      $("#save-status").className = "status";
+      $("#save-status").textContent = "Загружен " + path;
+    }
   } catch (e) {
     $("#save-status").className = "status err";
     $("#save-status").textContent = "Ошибка: " + e.message;
@@ -3902,7 +3994,8 @@ $("#file-text").addEventListener("input", () => {
 $("#file-reload").addEventListener("click", () => {
   const path = state.filePath;
   state.fileDirty = false;
-  state.dirty = false;
+  state.dirtyFiles.delete("files");
+  state.dirty = state.dirtyFiles.size > 0;
   $("#file-select").value = path;
   $("#file-select").dispatchEvent(new Event("change"));
 });
@@ -3970,58 +4063,52 @@ $("#save-btn").addEventListener("click", async () => {
       state.raw[key] = text;
       if (key === "squads") { state.models.squads = JSON.parse(text); renderSquads(); }
       if (key === "ranking") { state.models.ranking = JSON.parse(text); renderRanking(); }
-      if (key === "pages") { state.models._pages = JSON.parse(text); renderPagesList(); renderNavPageButtons(); }
+      if (key === "pages") {
+        state.models._pages = JSON.parse(text);
+        state.models.quotes = state.models._pages.quotes || state.models.quotes;
+        renderPagesList(); renderNavPageButtons();
+      }
     }
-    state.dirty = false;
-    state.dirtyFiles.clear();
-    $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
+    // Снимаем dirty только с ключей, которые пишутся в этот же файл:
+    // остальные несохранённые файлы (например, pages.json после создания главы) остаются dirty.
+    [...state.dirtyFiles].forEach(k => { if (dirtyKeyPath(k) === path) state.dirtyFiles.delete(k); });
+    state.dirty = state.dirtyFiles.size > 0;
     state.missingNoted = {};
-    s.className = "status ok";
-    if (LOCAL_PREVIEW) {
-      s.innerHTML = "Сохранено в файл <code>" + escapeHtml(path) + "</code> на этом ПК · сайт пересобран локально. " +
-        'Обновите вкладку с сайтом (F5), чтобы увидеть правки.';
+    if (state.dirtyFiles.size > 0) {
+      // Ещё есть несохранённые файлы — показываем индикатор и ждём следующего «Сохранить».
+      showDirtyState();
+      const rest = [...state.dirtyFiles].join(", ");
+      s.textContent = `Файл ${path} сохранён. Остались несохранённые файлы: ${rest} — откройте нужную вкладку и нажмите «Сохранить» снова.`;
     } else {
-      s.innerHTML = "Сохранено в ветку «" + (state.branch || getBranch()) + "»! Сайт пересоберётся автоматически и обновится на yamigiri.bloodpact.su за 1–2 минуты. " +
-        `<a href="${CONFIG.actionsUrl}" target="_blank" rel="noopener">Смотреть сборку →</a>`;
+      $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
+      s.className = "status ok";
+      if (LOCAL_PREVIEW) {
+        s.innerHTML = "Сохранено в файл <code>" + escapeHtml(path) + "</code> на этом ПК · сайт пересобран локально. " +
+          'Обновите вкладку с сайтом (F5), чтобы увидеть правки.';
+      } else {
+        s.innerHTML = "Сохранено в ветку «" + (state.branch || getBranch()) + "»! Сайт пересоберётся автоматически и обновится на yamigiri.bloodpact.su за 1–2 минуты. " +
+          `<a href="${CONFIG.actionsUrl}" target="_blank" rel="noopener">Смотреть сборку →</a>`;
+      }
     }
   } catch (e) {
+    // Поля и dirty-состояние не сбрасываем: правка остаётся в форме (в т.ч. при 409).
     s.className = "status err";
     if (e.status === 403) {
       s.textContent = "Нет прав на запись. Нужен доступ на запись к репозиторию (админ или коллаборатор) и токен с правами Contents: Read and write.";
     } else if (e.status === 409) {
-      s.textContent = "Конфликт версий: один из файлов изменился с момента загрузки. Обновите страницу и повторите.";
+      s.textContent = "Конфликт версий: один из файлов изменился с момента загрузки. Текст правки остался в форме — скопируйте его, обновите страницу и повторите.";
     } else {
       s.textContent = "Ошибка сохранения: " + e.message;
     }
   } finally {
-    btn.disabled = false;
+    btn.disabled = state.dirtyFiles.size > 0 ? (LOCAL_PREVIEW && !LOCAL_WRITE) : true;
   }
 });
 
 /* ================== ОТМЕНА ================== */
 $("#discard-btn").addEventListener("click", () => {
-  if (!confirm("Отменить все несохранённые изменения на текущей вкладке?")) return;
-  if (state.tab === "files") {
-    $("#file-reload").click();
-  } else if (state.tab === "squads" && state.raw.squads) {
-    state.models.squads = JSON.parse(state.raw.squads);
-    renderSquads();
-  } else if (state.tab === "ranking" && state.raw.ranking) {
-    state.models.ranking = JSON.parse(state.raw.ranking);
-    renderRanking();
-  } else if ((state.tab === "quotes" || state.tab === "pages") && state.raw.pages) {
-    state.models._pages = JSON.parse(state.raw.pages);
-    state.models.quotes = state.models._pages.quotes;
-    if (state.tab === "quotes") renderQuotes();
-    if (state.tab === "pages") renderPagesList();
-  } else if (state.raw[state.tab]) {
-    state.models[state.tab].html = state.raw[state.tab];
-    renderPageEditor(state.tab);
-  }
-  state.dirty = false; state.dirtyFiles.clear();
-  $("#save-btn").disabled = true; $("#discard-btn").disabled = true;
-  $("#save-status").textContent = "Изменения отменены.";
-  $("#save-status").className = "status";
+  if (!confirm("Отменить несохранённые изменения на текущей вкладке?")) return;
+  discardCurrentDraft();
 });
 
 // Запуск
